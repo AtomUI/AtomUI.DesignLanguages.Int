@@ -1,0 +1,13 @@
+This package contains Apache 2.0 wrapper/generated code and vector icon geometry derived from JetBrains Int UI icon resources.
+
+1. WRAPPER & GENERATED CODE LICENSE
+   Licensed under the Apache License, Version 2.0 (see LICENSE in the package root).
+
+2. ICON ARTWORK ATTRIBUTION
+   - IntelliJ Platform expui icons (JetBrains/intellij-community): Copyright JetBrains s.r.o., licensed under the Apache License, Version 2.0.
+   - Int UI Icons (Community) Figma file (node-id=955:20814): Copyright JetBrains s.r.o., licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+3. TRADEMARK & BRAND BOUNDARY DISCLAIMER
+   - Neither Apache License 2.0 nor CC BY 4.0 grants trademark rights.
+   - JetBrains flagship product logos and brand marks (including PyCharm, WebStorm, DataGrip, Aqua, DataSpell, Writerside, JetBrains Academy, CodeWithMe) are excluded from this package via brand-denylist.json.
+   - Any third-party technology, language, framework, or database icons included for nominative IDE/file-type/connector representation remain the trademarks and property of their respective owners. No affiliation, sponsorship, or endorsement is implied. Downstream consumers are responsible for complying with respective third-party brand guidelines.

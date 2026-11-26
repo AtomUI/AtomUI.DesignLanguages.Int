@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="IntGallery.Features.ShowCases.AlertsAndNotificationsPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Alerts, Banners &amp; Notifications"
+                    Category="Int UI · Feedback"
+                    Status="Grade A · Figma 3342:79586 · 3346:81444 · 51:7113"
+                    StatusTagColor="blue"
+                    Subtitle="Inline alerts, full-width editor banners, balloon notifications, toasts, and empty states."
+                    Description="Inspect status icons, surface fills, action areas, and dismiss controls across Info, Success, Warning, and Error."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Banners &amp; Inline Alerts"
+                                 Description="Four semantic banner states with status icons and closable affordance."
+                                 BadgeText="Figma · 3342:79586 · 3346:81444"
+                                 BadgeColor="blue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:Alert Type="Info" IsShowIcon="True" Message="SDK baseline pinned to AtomUI 6.3.0 and Avalonia 12.1.6." IsClosable="True" />
+                        <atom:Alert Type="Success" IsShowIcon="True" Message="All Int token schema checksums matched upstream control contracts." />
+                        <atom:Alert Type="Warning" IsShowIcon="True" Message="Compact density is active; verify minimum readable heights." IsClosable="True" />
+                        <atom:Alert Type="Error" IsShowIcon="True" Message="Missing value rule detected for ColorPickerToken." />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Balloon Notifications &amp; Messages"
+                                 Description="Trigger live WindowNotificationManager and WindowMessageManager overlays."
+                                 BadgeText="Figma · 51:7113"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button ButtonType="Primary" Content="Show Notification" Click="HandleShowNotificationClick" />
+                        <atom:Button Content="Show Toast Message" Click="HandleShowMessageClick" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Empty State"
+                                 Description="Clean empty placeholder for filtered lists, searches, and tool windows."
+                                 BadgeText="Empty"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <atom:Empty Description="No inspection issues found" />
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

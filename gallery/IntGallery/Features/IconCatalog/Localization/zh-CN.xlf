@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="IntGallery.Localization.IconCatalogPageLangResourceKind">
+    <unit id="SearchPlaceholder"><segment><source>Search Int UI icons by name...</source><target state="translated">按名称搜索 Int UI 图标...</target></segment></unit>
+    <unit id="EmptyTitle"><segment><source>No matching icons</source><target state="translated">没有匹配的图标</target></segment></unit>
+    <unit id="EmptyDescription"><segment><source>Try a different keyword or switch icon style.</source><target state="translated">尝试更换关键词或切换图标风格。</target></segment></unit>
+    <unit id="ResultsFormat"><segment><source>{0:N0} icons</source><target state="translated">共 {0:N0} 个图标</target></segment></unit>
+    <unit id="IconCopied"><segment><source>&lt;{0} /&gt; copied 🎉</source><target state="translated">已复制 &lt;{0} /&gt; 🎉</target></segment></unit>
+  </file>
+</xliff>

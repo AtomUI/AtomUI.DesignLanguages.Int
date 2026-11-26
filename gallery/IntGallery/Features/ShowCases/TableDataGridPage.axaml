@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:local="using:IntGallery.Features.ShowCases"
+             x:Class="IntGallery.Features.ShowCases.TableDataGridPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Table &amp; DataGrid"
+                    Category="Int UI · Data Display"
+                    Status="Grade A · Figma 8022:79218 (+ Grade B Pagination)"
+                    StatusTagColor="blue"
+                    Subtitle="Header sorting, 1px hairline borders, row selection, fixed-viewport scrolling, and pagination."
+                    Description="Exercises AtomUI.Desktop.Controls.DataGrid and its optional Themes.Int value package."
+                    Package="AtomUI.Desktop.Controls.DataGrid + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Standard Table &amp; Fixed-Viewport Scrollbar"
+                                 Description="Header, hairline borders, row height, selection, and pagination extension."
+                                 BadgeText="Figma · 8022:79218"
+                                 BadgeColor="blue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <atom:DataGrid Name="SpecTableGrid"
+                                   AutoGenerateColumns="False"
+                                   IsReadOnly="True"
+                                   PageSize="6"
+                                   Height="340">
+                        <atom:DataGrid.Columns>
+                            <atom:DataGridTextColumn Header="Component"
+                                                     FieldId="{x:Static local:TableDataGridPage.ComponentField}"
+                                                     Width="2*"
+                                                     Binding="{CompiledBinding Component, DataType=local:TableSampleRow}" />
+                            <atom:DataGridTextColumn Header="Figma Node"
+                                                     FieldId="{x:Static local:TableDataGridPage.NodeField}"
+                                                     Width="*"
+                                                     Binding="{CompiledBinding FigmaNode, DataType=local:TableSampleRow}" />
+                            <atom:DataGridTextColumn Header="Grade"
+                                                     FieldId="{x:Static local:TableDataGridPage.GradeField}"
+                                                     Width="*"
+                                                     Binding="{CompiledBinding Grade, DataType=local:TableSampleRow}" />
+                            <atom:DataGridTextColumn Header="Package"
+                                                     FieldId="{x:Static local:TableDataGridPage.PackageField}"
+                                                     Width="2*"
+                                                     Binding="{CompiledBinding Package, DataType=local:TableSampleRow}" />
+                        </atom:DataGrid.Columns>
+                    </atom:DataGrid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

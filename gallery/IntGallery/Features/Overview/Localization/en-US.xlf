@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="IntGallery.Localization.OverviewPageLangResourceKind">
+    <unit id="InstallTitle"><segment><source>Install &amp; Quick Start</source></segment></unit>
+    <unit id="InstallDescription"><segment><source>Select the Int packages you need. Commands track the pinned IntVersion baseline (AtomUI 6.3.0 / Avalonia 12.1.6).</source></segment></unit>
+    <unit id="DotNetCliTab"><segment><source>.NET CLI</source></segment></unit>
+    <unit id="PackageReferenceTab"><segment><source>PackageReference</source></segment></unit>
+    <unit id="QuickStartTab"><segment><source>UseInt() Setup</source></segment></unit>
+    <unit id="Copy"><segment><source>Copy</source></segment></unit>
+    <unit id="CommandCopied"><segment><source>Copied to clipboard</source></segment></unit>
+    <unit id="PackageMatrixTitle"><segment><source>Repository Package Matrix</source></segment></unit>
+    <unit id="PackageMatrixDescription"><segment><source>Eight sibling packages ship on the same IntVersion: the language core, four control value packages, Int UI icons, and embedded Inter / JetBrains Mono fonts.</source></segment></unit>
+    <unit id="QuickLinksTitle"><segment><source>References &amp; Resources</source></segment></unit>
+    <unit id="DesignBaselineTitle"><segment><source>Official Design Benchmarks</source></segment></unit>
+    <unit id="DesignBaselineDescription"><segment><source>All Showcase pages and visual verification scripts anchor directly to JetBrains Int UI Kit (6222:73687) and Int UI Icons (955:20814).</source></segment></unit>
+    <unit id="OpenIntUiKit"><segment><source>Int UI Kit (Figma)</source></segment></unit>
+    <unit id="OpenIntUiIcons"><segment><source>Int UI Icons (Figma)</source></segment></unit>
+    <unit id="RepositoryTitle"><segment><source>Project &amp; Ecosystem</source></segment></unit>
+    <unit id="RepositoryDescription"><segment><source>Explore source code, architecture docs, build pipelines, and AtomUI 6.3.0 documentation.</source></segment></unit>
+    <unit id="OpenGitHub"><segment><source>GitHub Repository</source></segment></unit>
+    <unit id="OpenAtomUI"><segment><source>AtomUI Website</source></segment></unit>
+  </file>
+</xliff>

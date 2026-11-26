@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/PackageMetaInfo.props" />
+    <PropertyGroup>
+        <TargetFrameworks>$(IntTargetFrameworks)</TargetFrameworks>
+        <Description>Int UI values for shared AtomUI controls.</Description>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="AtomUI.Controls" />
+        <PackageReference Include="AtomUI.Generator" PrivateAssets="all" />
+        <ProjectReference Include="../AtomUI.DesignLanguages.Int/AtomUI.DesignLanguages.Int.csproj" />
+    </ItemGroup>
+</Project>

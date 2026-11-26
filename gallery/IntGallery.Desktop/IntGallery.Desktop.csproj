@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/Output.App.props" />
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../IntGallery/IntGallery.csproj" />
+        <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Generator"
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"
+                          PrivateAssets="all" />
+        <PackageReference Include="Avalonia.Desktop" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(UsePublishedIntPackages)' == 'true'">
+        <PackageReference Include="AtomUI.DesignLanguages.Int" />
+        <PackageReference Include="AtomUI.Controls.Themes.Int" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.Int" />
+        <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" />
+        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid.Themes.Int" />
+    </ItemGroup>
+</Project>

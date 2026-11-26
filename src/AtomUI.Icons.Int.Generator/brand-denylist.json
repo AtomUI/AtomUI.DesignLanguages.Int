@@ -1,0 +1,25 @@
+{
+  "description": "Hard exclusion list for JetBrains flagship product logos and brand marks to comply with JetBrains Brand Guidelines and AtomUI.DesignLanguages.Int architecture boundaries.",
+  "sourceFigmaNode": "955:20814",
+  "excludedNamePatterns": [
+    "^jetbrains",
+    "^intellij",
+    "^pycharm",
+    "^webstorm",
+    "^datagrip",
+    "^dataspell",
+    "^writerside",
+    "^goland",
+    "^phpstorm",
+    "^rubymine",
+    "^clion",
+    "^rider",
+    "^appcode",
+    "^rustrover",
+    "^fleet",
+    "^aquaLogo",
+    "^mpsLogo",
+    "^codeWithMeLogo",
+    "^jetbrainsAcademy"
+  ]
+}

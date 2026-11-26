@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="IntGallery.Features.ShowCases.InputsAndSearchPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Inputs &amp; Search"
+                    Category="Int UI · Inputs"
+                    Status="Grade A · Figma 3622:84458 · 1114:53694"
+                    StatusTagColor="blue"
+                    Subtitle="Text fields, inline adornments, validation + focus retention, search, and multi-line inputs."
+                    Description="Type into the Error field to confirm Validated Focused retains both error border and focus semantics per INT-V04."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Standard &amp; Inline Adornments"
+                                 Description="Placeholder, inline prefix/suffix icons, clear button, and password reveal."
+                                 BadgeText="Figma · 3622:84458"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:LineEdit Name="DefaultInputSample" PlaceholderText="Project name..." Text="AtomUI.DesignLanguages.Int" IsAllowClear="True" />
+                        <atom:LineEdit PlaceholderText="Repository URL" InnerLeftContent="https://" InnerRightContent=".git" />
+                        <atom:LineEdit PlaceholderText="API Token" Text="secret-value" PasswordChar="•" IsEnableRevealButton="True" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Search &amp; Numeric Input"
+                                 Description="Inline search field with trigger and steppable numeric up/down."
+                                 BadgeText="Figma · 1114:53694"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:SearchEdit Name="SearchInputSample" PlaceholderText="Search files, symbols, or actions..." />
+                        <atom:LineEdit PlaceholderText="Filter expression" InnerLeftContent="{inticons:IntIconProvider Kind=GeneralFilterOutlined}" IsAllowClear="True" />
+                        <atom:NumericUpDown Value="13" Minimum="8" Maximum="32" Width="160" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Validation &amp; Focus Matrix"
+                                 Description="Default, Warning, Error (editable to verify Validated Focused), ReadOnly, and Disabled."
+                                 BadgeText="Validated Focused"
+                                 BadgeColor="red"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="10">
+                        <atom:LineEdit Grid.Row="0" Grid.Column="0" PlaceholderText="Default state" Text="Valid identifier" />
+                        <atom:LineEdit Grid.Row="0" Grid.Column="1" Status="Warning" Text="Deprecated target framework" />
+                        <atom:LineEdit Name="InputValidatedFocusedBox" Grid.Row="1" Grid.Column="0" Status="Error" Text="Invalid package version" AutomationProperties.Name="Error validation input" />
+                        <atom:LineEdit Grid.Row="1" Grid.Column="1" IsReadOnly="True" Text="Read-only resolved path" />
+                        <atom:LineEdit Grid.Row="2" Grid.Column="0" IsEnabled="False" Text="Disabled input value" />
+                        <atom:LineEdit Grid.Row="2" Grid.Column="1" IsEnabled="False" PlaceholderText="Disabled placeholder" />
+                    </Grid>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Multi-line TextArea"
+                                 Description="Scrollable multi-line text area with character count."
+                                 BadgeText="TextArea"
+                                 BadgeColor="blue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <atom:TextArea Height="88"
+                                   PlaceholderText="Commit message or release notes..."
+                                   Text="Align Int design language tokens with Figma 6222:73687."
+                                   IsShowCount="True"
+                                   MaxLength="200" />
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

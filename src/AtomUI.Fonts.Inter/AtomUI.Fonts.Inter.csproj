@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/PackageMetaInfo.props" />
+    <PropertyGroup>
+        <TargetFrameworks>$(IntTargetFrameworks)</TargetFrameworks>
+        <AtomUIRegistrationPackageId>$(AssemblyName)</AtomUIRegistrationPackageId>
+        <Description>Embedded Inter UI fonts for Avalonia and AtomUI Int design language.</Description>
+        <PackageLicenseExpression />
+        <PackageLicenseFile>PACKAGE-LICENSE.txt</PackageLicenseFile>
+    </PropertyGroup>
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/*.ttf" />
+        <PackageReference Include="AtomUI.Core" />
+        <PackageReference Include="AtomUI.Generator"
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"
+                          PrivateAssets="all" />
+        <None Include="FONT-LICENSE.txt;PACKAGE-LICENSE.txt;font-manifest.json" Pack="true" PackagePath="/" />
+    </ItemGroup>
+</Project>

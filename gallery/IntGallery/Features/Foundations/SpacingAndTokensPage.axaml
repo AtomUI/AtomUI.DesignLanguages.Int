@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:local="using:IntGallery.Features.Foundations"
+             x:Class="IntGallery.Features.Foundations.SpacingAndTokensPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Spacing, Metrics &amp; Token Inspector"
+                    Category="Int UI · Design Basics"
+                    Status="Grade A · Figma 7990:79465"
+                    StatusTagColor="blue"
+                    Subtitle="In-control, form, and outer spacing scales, corner radii, density heights, and live GlobalToken inspection."
+                    Description="Toggle Compact Mode from the Theme menu to observe INT-V03 &amp; INT-V05 metric shifts in real time."
+                    Package="AtomUI.DesignLanguages.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Spacing &amp; Corner Radius Scale"
+                                 Description="Visual rulers for Int spacing steps (4, 8, 12, 16, 20, 24 DIP) and crisp radii."
+                                 BadgeText="INT-V03"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                                <atom:TextBlock Text="4 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Border Grid.Column="1" Width="16" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                            </Grid>
+                            <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                                <atom:TextBlock Text="8 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Border Grid.Column="1" Width="32" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                            </Grid>
+                            <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                                <atom:TextBlock Text="12 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Border Grid.Column="1" Width="48" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                            </Grid>
+                            <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                                <atom:TextBlock Text="16 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Border Grid.Column="1" Width="64" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                            </Grid>
+                            <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                                <atom:TextBlock Text="24 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Border Grid.Column="1" Width="96" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                            </Grid>
+                        </StackPanel>
+                        <WrapPanel ItemSpacing="10" LineSpacing="8">
+                            <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusXS}" Padding="10,6">
+                                <atom:TextBlock Text="RadiusXS" FontSize="12" />
+                            </Border>
+                            <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusSM}" Padding="10,6">
+                                <atom:TextBlock Text="RadiusSM" FontSize="12" />
+                            </Border>
+                            <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadius}" Padding="10,6">
+                                <atom:TextBlock Text="Radius" FontSize="12" />
+                            </Border>
+                            <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusLG}" Padding="10,6">
+                                <atom:TextBlock Text="RadiusLG" FontSize="12" />
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Control Height &amp; Density Alignment"
+                                 Description="Inline alignment of primary button, input field, and combo box under active density."
+                                 BadgeText="INT-V05"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                            <atom:LineEdit Width="160" Text="Project name" />
+                            <atom:ComboBox Width="120" SelectedIndex="0">
+                                <atom:ComboBoxItem Content="Default" />
+                                <atom:ComboBoxItem Content="Compact" />
+                            </atom:ComboBox>
+                            <atom:Button ButtonType="Primary" Content="Apply" />
+                        </WrapPanel>
+                        <atom:TextBlock Name="ActiveThemeSummary"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                        TextWrapping="Wrap" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Live Shared Token Inspector"
+                                 Description="Filter resolved runtime GlobalToken values for the active theme variant."
+                                 BadgeText="Runtime Tokens"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:LineEdit Name="TokenFilterInput"
+                                       PlaceholderText="Filter token key (e.g. ColorBg, FontSize, BorderRadius, ControlHeight)..."
+                                       TextChanged="HandleTokenFilterChanged" />
+                        <atom:ScrollViewer MaxHeight="280" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl Name="TokenList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:TokenEntry">
+                                        <Border BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="0,6">
+                                            <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                                                <atom:TextBlock Text="{Binding Name}"
+                                                                FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
+                                                                FontSize="12" />
+                                                <atom:TextBlock Grid.Column="1"
+                                                                Text="{Binding Value}"
+                                                                FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
+                                                                FontSize="12"
+                                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </atom:ScrollViewer>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

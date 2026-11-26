@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AtomUI.DesignLanguages.Int/AtomUI.DesignLanguages.Int.csproj" />
+    <Project Path="src/AtomUI.Controls.Themes.Int/AtomUI.Controls.Themes.Int.csproj" />
+    <Project Path="src/AtomUI.Desktop.Controls.Themes.Int/AtomUI.Desktop.Controls.Themes.Int.csproj" />
+    <Project Path="src/AtomUI.Desktop.Controls.ColorPicker.Themes.Int/AtomUI.Desktop.Controls.ColorPicker.Themes.Int.csproj" />
+    <Project Path="src/AtomUI.Desktop.Controls.DataGrid.Themes.Int/AtomUI.Desktop.Controls.DataGrid.Themes.Int.csproj" />
+    <Project Path="src/AtomUI.Icons.Int/AtomUI.Icons.Int.csproj" />
+    <Project Path="src/AtomUI.Icons.Int.Generator/AtomUI.Icons.Int.Generator.csproj" />
+    <Project Path="src/AtomUI.Fonts.Inter/AtomUI.Fonts.Inter.csproj" />
+    <Project Path="src/AtomUI.Fonts.JetBrainsMono/AtomUI.Fonts.JetBrainsMono.csproj" />
+  </Folder>
+  <Folder Name="/gallery/">
+    <Project Path="gallery/IntGallery.Desktop/IntGallery.Desktop.csproj" />
+    <Project Path="gallery/IntGallery/IntGallery.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IntGallery.Tests/IntGallery.Tests.csproj" />
+  </Folder>
+</Solution>

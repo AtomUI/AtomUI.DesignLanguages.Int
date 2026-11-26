@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             xmlns:gallery="https://atomui.net/design-languages/int/gallery"
+             x:Class="IntGallery.Features.Community.CommunityPage">
+    <atom:ScrollViewer Name="CommunityScrollViewer"
+                       HorizontalScrollBarVisibility="Disabled"
+                       VerticalScrollBarVisibility="Auto"
+                       AllowAutoHide="False">
+        <StackPanel Name="CommunityContent"
+                    MaxWidth="920"
+                    Margin="28"
+                    Spacing="18"
+                    HorizontalAlignment="Center">
+            <atom:TextBlock Text="{gallery:CommunityPageLangResource PageTitle}"
+                            FontSize="28"
+                            FontWeight="Bold" />
+
+            <Border Name="CommunityAboutCard"
+                    Background="{atom:SharedTokenResource ColorBgContainer}"
+                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                    BorderThickness="1"
+                    BoxShadow="{atom:SharedTokenResource BoxShadowsTertiary}"
+                    CornerRadius="8"
+                    Padding="22">
+                <StackPanel Spacing="10">
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource AboutTitle}"
+                                    FontSize="19"
+                                    FontWeight="SemiBold" />
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource AboutDescription}"
+                                    Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                    TextWrapping="Wrap" />
+                    <WrapPanel ItemSpacing="12" LineSpacing="8">
+                        <atom:HyperLinkButton Name="CommunityGitHubLink"
+                                              Icon="{antdicons:AntDesignIconProvider Kind=GithubOutlined}"
+                                              Content="GitHub"
+                                              NavigateUri="https://github.com/qinware/AtomUI.DesignLanguages.Int" />
+                        <atom:HyperLinkButton Name="CommunityIssuesLink"
+                                              Icon="{antdicons:AntDesignIconProvider Kind=BugOutlined}"
+                                              Content="Issues"
+                                              NavigateUri="https://github.com/qinware/AtomUI.DesignLanguages.Int/issues" />
+                        <atom:HyperLinkButton Name="CommunityHomePageLink"
+                                              Icon="{antdicons:AntDesignIconProvider Kind=GlobalOutlined}"
+                                              Content="AtomUI"
+                                              NavigateUri="https://atomui.net" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Name="CommunityReferencesCard"
+                    Background="{atom:SharedTokenResource ColorBgContainer}"
+                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                    BorderThickness="1"
+                    BoxShadow="{atom:SharedTokenResource BoxShadowsTertiary}"
+                    CornerRadius="8"
+                    Padding="22">
+                <StackPanel Spacing="10">
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource DesignReferencesTitle}"
+                                    FontSize="19"
+                                    FontWeight="SemiBold" />
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource DesignReferencesDescription}"
+                                    Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                    TextWrapping="Wrap" />
+                    <WrapPanel ItemSpacing="12" LineSpacing="8">
+                        <atom:HyperLinkButton Content="Int UI Kit (6222:73687)"
+                                              NavigateUri="https://www.figma.com/design/YoomwBGFM2Nxzl4OPXhwcb/Int-UI-Kit--Community-?node-id=6222-73687" />
+                        <atom:HyperLinkButton Content="Int UI Icons (955:20814)"
+                                              NavigateUri="https://www.figma.com/design/OtpHeWjslCo6t286doylQe/Int-UI-Icons--Community-?node-id=955-20814" />
+                        <atom:HyperLinkButton Content="IntelliJ UI Guidelines"
+                                              NavigateUri="https://plugins.jetbrains.com/docs/intellij/ui-guidelines-welcome.html" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Name="CommunityNoticesCard"
+                    Background="{atom:SharedTokenResource ColorBgContainer}"
+                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="22">
+                <StackPanel Spacing="8">
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource NoticesTitle}"
+                                    FontSize="18"
+                                    FontWeight="SemiBold" />
+                    <atom:TextBlock Text="{gallery:CommunityPageLangResource NoticesDescription}"
+                                    Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                    TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </atom:ScrollViewer>
+</UserControl>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/PackageMetaInfo.props" />
+    <PropertyGroup>
+        <TargetFrameworks>$(IntTargetFrameworks)</TargetFrameworks>
+        <RootNamespace>AtomUI.Icons.Int</RootNamespace>
+        <Description>JetBrains Int UI icon package for Avalonia and AtomUI.</Description>
+        <PackageLicenseExpression />
+        <PackageLicenseFile>PACKAGE-LICENSE.txt</PackageLicenseFile>
+        <!-- Generated icon types are produced by AtomUI.Icons.Int.Generator without per-icon XML docs -->
+        <NoWarn>$(NoWarn);CS1591;CS1587</NoWarn>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="AtomUI.Core" />
+        <InternalsVisibleTo Include="IntGallery.Tests" />
+        <None Include="PACKAGE-LICENSE.txt" Pack="true" PackagePath="/" />
+    </ItemGroup>
+</Project>

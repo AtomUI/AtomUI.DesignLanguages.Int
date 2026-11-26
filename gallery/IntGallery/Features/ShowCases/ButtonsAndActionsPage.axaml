@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="IntGallery.Features.ShowCases.ButtonsAndActionsPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Buttons &amp; Actions"
+                    Category="Int UI · Actions"
+                    Status="Grade A · Figma 733:46953 · 1041:55439"
+                    StatusTagColor="blue"
+                    Subtitle="Default Primary &amp; Secondary, Split/Dropdown actions, Slim buttons, and Links."
+                    Description="Verify active, hovered, pressed, 2px focused ring, disabled, and split-action hit regions."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Primary &amp; Secondary Hierarchy"
+                                 Description="High-contrast Primary accent vs bordered Secondary neutral button."
+                                 BadgeText="Figma · 733:46953"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button Name="PrimaryButtonSample" ButtonType="Primary" Content="Apply" />
+                        <atom:Button Name="SecondaryButtonSample" Content="Cancel" />
+                        <atom:Button ButtonType="Primary" IsDanger="True" Content="Delete" />
+                        <atom:Button ButtonType="Text" Content="Text Action" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Split &amp; Dropdown Actions"
+                                 Description="Two-zone split button with divider and independent dropdown trigger."
+                                 BadgeText="Split Button"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:SplitButton Name="SplitButtonSample" Content="Build Project">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Rebuild Solution" />
+                                    <atom:MenuItem Header="Clean Outputs" />
+                                    <atom:MenuItem Header="Publish NativeAOT" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                        <atom:DropdownButton Name="DropdownButtonSample" Content="Run Target">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Debug · net10.0" />
+                                    <atom:MenuItem Header="Release · net10.0" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="State Matrix (Focused, Loading, Disabled)"
+                                 Description="Tab through controls to inspect 2px focus ring; click Toggle Loading to verify busy state."
+                                 BadgeText="INT-V04"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button ButtonType="Primary" Content="Primary Active" />
+                        <atom:Button ButtonType="Primary" IsEnabled="False" Content="Primary Disabled" />
+                        <atom:Button Content="Secondary Active" />
+                        <atom:Button IsEnabled="False" Content="Secondary Disabled" />
+                        <atom:Button Name="LoadingToggleButton" ButtonType="Primary" Content="Toggle Loading" Click="HandleToggleLoadingClick" />
+                        <atom:Button ButtonType="Primary" IsLoading="True" Content="Building..." />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Slim &amp; Icon Toolbar Buttons"
+                                 Description="Compact height buttons and inline Int icon actions."
+                                 BadgeText="Slim Button"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                        <atom:Button SizeType="Small" ButtonType="Primary" Content="Slim Primary" />
+                        <atom:Button SizeType="Small" Content="Slim Secondary" />
+                        <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralSearchOutlined}" Content="Find" />
+                        <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralSettingsOutlined}" AutomationProperties.Name="Settings" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Links"
+                                 Description="Inline action and external reference links across active and disabled states."
+                                 BadgeText="Figma · 1041:55439"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="14" LineSpacing="8">
+                        <atom:HyperLinkButton Content="Configure SDK..." NavigateUri="https://atomui.net" />
+                        <atom:HyperLinkButton Content="External Docs" Icon="{antdicons:AntDesignIconProvider Kind=ExportOutlined}" NavigateUri="https://plugins.jetbrains.com/docs/intellij/ui-guidelines-welcome.html" />
+                        <atom:HyperLinkButton Content="Disabled Link" IsEnabled="False" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

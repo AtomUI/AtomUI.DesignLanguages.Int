@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/PackageMetaInfo.props" />
+    <PropertyGroup>
+        <RootNamespace>AtomUI.Desktop.Controls.Themes.Int</RootNamespace>
+        <TargetFrameworks>$(IntTargetFrameworks)</TargetFrameworks>
+        <Description>Int UI values for AtomUI DataGrid controls.</Description>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid" />
+        <PackageReference Include="AtomUI.Generator" PrivateAssets="all" />
+        <ProjectReference Include="../AtomUI.Desktop.Controls.Themes.Int/AtomUI.Desktop.Controls.Themes.Int.csproj" />
+    </ItemGroup>
+</Project>

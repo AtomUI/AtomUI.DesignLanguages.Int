@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="IntGallery.Localization.OverviewPageLangResourceKind">
+    <unit id="InstallTitle"><segment><source>Install &amp; Quick Start</source><target state="translated">安装与快速开始</target></segment></unit>
+    <unit id="InstallDescription"><segment><source>Select the Int packages you need. Commands track the pinned IntVersion baseline (AtomUI 6.3.0 / Avalonia 12.1.6).</source><target state="translated">按需勾选 Int 生态包，安装片段自动跟踪当前 IntVersion 基线（AtomUI 6.3.0 / Avalonia 12.1.6）。</target></segment></unit>
+    <unit id="DotNetCliTab"><segment><source>.NET CLI</source><target state="translated">.NET CLI</target></segment></unit>
+    <unit id="PackageReferenceTab"><segment><source>PackageReference</source><target state="translated">PackageReference</target></segment></unit>
+    <unit id="QuickStartTab"><segment><source>UseInt() Setup</source><target state="translated">UseInt() 接入</target></segment></unit>
+    <unit id="Copy"><segment><source>Copy</source><target state="translated">复制</target></segment></unit>
+    <unit id="CommandCopied"><segment><source>Copied to clipboard</source><target state="translated">已复制到剪贴板</target></segment></unit>
+    <unit id="PackageMatrixTitle"><segment><source>Repository Package Matrix</source><target state="translated">仓库产品包矩阵</target></segment></unit>
+    <unit id="PackageMatrixDescription"><segment><source>Eight sibling packages ship on the same IntVersion: the language core, four control value packages, Int UI icons, and embedded Inter / JetBrains Mono fonts.</source><target state="translated">本仓同版本维护 8 个产品包：设计语言核心包、4 个控件取值包、Int UI 图标包，以及 Inter 与 JetBrains Mono 配套字体包。</target></segment></unit>
+    <unit id="QuickLinksTitle"><segment><source>References &amp; Resources</source><target state="translated">权威基准与资源</target></segment></unit>
+    <unit id="DesignBaselineTitle"><segment><source>Official Design Benchmarks</source><target state="translated">官方 Figma 设计基准</target></segment></unit>
+    <unit id="DesignBaselineDescription"><segment><source>All Showcase pages and visual verification scripts anchor directly to JetBrains Int UI Kit (6222:73687) and Int UI Icons (955:20814).</source><target state="translated">全部 Showcase 页面与真窗脚本视觉验收均严格锚定 Int UI Kit（6222:73687）与 Int UI Icons（955:20814）。</target></segment></unit>
+    <unit id="OpenIntUiKit"><segment><source>Int UI Kit (Figma)</source><target state="translated">Int UI Kit (Figma)</target></segment></unit>
+    <unit id="OpenIntUiIcons"><segment><source>Int UI Icons (Figma)</source><target state="translated">Int UI Icons (Figma)</target></segment></unit>
+    <unit id="RepositoryTitle"><segment><source>Project &amp; Ecosystem</source><target state="translated">源码与生态</target></segment></unit>
+    <unit id="RepositoryDescription"><segment><source>Explore source code, architecture docs, build pipelines, and AtomUI 6.3.0 documentation.</source><target state="translated">查看源码、架构文档、构建发布规范以及 AtomUI 6.3.0 官方文档。</target></segment></unit>
+    <unit id="OpenGitHub"><segment><source>GitHub Repository</source><target state="translated">GitHub 仓库</target></segment></unit>
+    <unit id="OpenAtomUI"><segment><source>AtomUI Website</source><target state="translated">AtomUI 官网</target></segment></unit>
+  </file>
+</xliff>

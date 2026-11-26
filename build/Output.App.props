@@ -1,0 +1,5 @@
+<Project>
+    <PropertyGroup>
+        <BaseOutputPath>$(IntArtifactsPath)App/$(MSBuildProjectName)/</BaseOutputPath>
+    </PropertyGroup>
+</Project>

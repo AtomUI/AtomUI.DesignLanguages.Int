@@ -1,0 +1,10 @@
+<Project>
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <IntTargetFrameworks>net10.0</IntTargetFrameworks>
+        <IntTargetFrameworks Condition="'$(Configuration)' == 'Release'">net8.0;net10.0;net11.0</IntTargetFrameworks>
+    </PropertyGroup>
+</Project>

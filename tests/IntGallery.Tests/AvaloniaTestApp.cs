@@ -1,0 +1,53 @@
+using AtomUI;
+using AtomUI.DesignLanguages.AntDesign;
+using AtomUI.Fonts.Inter;
+using AtomUI.Fonts.JetBrainsMono;
+using Avalonia;
+using Avalonia.Headless;
+using ReactiveUI.Avalonia;
+
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
+
+namespace IntGallery.Tests;
+
+internal static class AvaloniaTestApp
+{
+    private static int _initialized;
+
+    public static void EnsureInitialized()
+    {
+        if (Interlocked.CompareExchange(ref _initialized, 1, 0) != 0)
+        {
+            return;
+        }
+
+        try
+        {
+            BuildAvaloniaApp().SetupWithoutStarting();
+        }
+        catch
+        {
+            Volatile.Write(ref _initialized, 0);
+            throw;
+        }
+    }
+
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        return AppBuilder.Configure<TestApplication>()
+                         .UseSkia()
+                         .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+                         .UseReactiveUI(build =>
+                             build.ConfigureViewLocator(IntGalleryModule.RegisterViews))
+                         .WithAtomUIInterFont()
+                         .WithJetBrainsMonoFont()
+                         .UseAtomUI(builder =>
+                         {
+                             BaseGalleryApplication.ConfigureCore(builder);
+                             builder.UseAntDesign(static ant => ant.WithDefaultTheme(AntDesignThemes.DaybreakBlue));
+                             builder.WithInitialDesignLanguage<AntDesignLanguage>();
+                         });
+    }
+}
+
+internal sealed partial class TestApplication : Application;

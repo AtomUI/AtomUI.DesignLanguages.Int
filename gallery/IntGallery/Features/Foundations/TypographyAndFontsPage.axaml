@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="IntGallery.Features.Foundations.TypographyAndFontsPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Typography &amp; Companion Fonts"
+                    Category="Int UI · Design Basics"
+                    Status="Grade A · Figma 733:46971"
+                    StatusTagColor="blue"
+                    Subtitle="Embedded Inter (OFL 1.1) for UI and JetBrains Mono (OFL 1.1) for code."
+                    Description="Verifies INT-V01 scale (H1 20/24, H2 16/20, Default 13/16, Paragraph 13/18, Small 12/16, Code 13/22 &amp; 12/22) and live font package preview."
+                    Package="AtomUI.Fonts.Inter + AtomUI.Fonts.JetBrainsMono" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="UI Type Scale — Inter"
+                                 Description="Figma Medium weight maps to Regular at runtime per 733:46971 implementation note."
+                                 BadgeText="AtomUI.Fonts.Inter"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:TextBlock Text="H1 — 20 / 24 SemiBold · Meet the New UI" FontFamily="fonts:AtomUIInter#Inter" FontSize="20" LineHeight="24" FontWeight="SemiBold" />
+                        <atom:TextBlock Text="H2 — 16 / 20 SemiBold · Section Heading" FontFamily="fonts:AtomUIInter#Inter" FontSize="16" LineHeight="20" FontWeight="SemiBold" />
+                        <atom:TextBlock Text="Default — 13 / 16 Regular · Inputs, labels, trees, and tables" FontFamily="fonts:AtomUIInter#Inter" FontSize="13" LineHeight="16" FontWeight="Regular" />
+                        <atom:TextBlock Text="Default Semibold — 13 / 16 SemiBold · Dialog &amp; tool window headers" FontFamily="fonts:AtomUIInter#Inter" FontSize="13" LineHeight="16" FontWeight="SemiBold" />
+                        <atom:TextBlock Text="Paragraph — 13 / 18 Regular · Multi-line description and helper copy with comfortable line rhythm." FontFamily="fonts:AtomUIInter#Inter" FontSize="13" LineHeight="18" FontWeight="Regular" TextWrapping="Wrap" />
+                        <atom:TextBlock Text="Small — 12 / 16 Regular · Captions, shortcuts, secondary hints" FontFamily="fonts:AtomUIInter#Inter" FontSize="12" LineHeight="16" FontWeight="Regular" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Text="Small Semibold — 12 / 16 SemiBold · Group header &amp; badge labels" FontFamily="fonts:AtomUIInter#Inter" FontSize="12" LineHeight="16" FontWeight="SemiBold" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Editor Type Scale — JetBrains Mono"
+                                 Description="Default Code 13/22 and Small Code 12/22 across Regular, Bold, and Italic faces."
+                                 BadgeText="AtomUI.Fonts.JetBrainsMono"
+                                 BadgeColor="purple"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:TextBlock Text="Default Code 13/22 Regular: val a = 11 / 3 // != =&gt; === -&gt;" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="13" LineHeight="22" FontWeight="Regular" />
+                        <atom:TextBlock Text="Default Code 13/22 Bold: public sealed class IntLanguage" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="13" LineHeight="22" FontWeight="Bold" />
+                        <atom:TextBlock Text="Default Code 13/22 Italic: /* SIL OFL 1.1 embedded font */" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="13" LineHeight="22" FontStyle="Italic" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Text="Small Code 12/22 Regular: 0O 1lI [] {} () != === &lt;=&gt;" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" LineHeight="22" FontWeight="Regular" />
+                        <atom:TextBlock Text="Small Code 12/22 Bold: dotnet test tests/IntGallery.Tests" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" LineHeight="22" FontWeight="Bold" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Interactive Companion Font Preview"
+                                 Description="Switch between embedded Inter and JetBrains Mono packages, inspect weights and custom text."
+                                 BadgeText="AtomUI.Fonts"
+                                 BadgeColor="geekblue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="12" LineSpacing="8" VerticalAlignment="Center">
+                            <atom:Segmented Name="FontFamilySelector" SelectedIndex="0" SelectionChanged="HandleFontSelectionChanged">
+                                <atom:SegmentedItem Content="Inter (UI)" />
+                                <atom:SegmentedItem Content="JetBrains Mono (Code)" />
+                            </atom:Segmented>
+                            <atom:Segmented Name="FontWeightSelector" SelectedIndex="0" SelectionChanged="HandleFontSelectionChanged">
+                                <atom:SegmentedItem Content="Regular" />
+                                <atom:SegmentedItem Content="Medium" />
+                                <atom:SegmentedItem Content="SemiBold" />
+                                <atom:SegmentedItem Content="Bold" />
+                            </atom:Segmented>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <atom:TextBlock Text="Size:" VerticalAlignment="Center" />
+                                <atom:Slider Name="FontSizeSlider" Minimum="11" Maximum="32" Value="15" Width="160" ValueChanged="HandleFontSizeChanged" />
+                                <atom:TextBlock Name="FontSizeValueText" Text="15 px" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <atom:LineEdit Name="CustomPreviewInput"
+                                       Text="The quick brown fox jumps over 0123456789 != === -&gt; 中英文混排回退"
+                                       TextChanged="HandlePreviewTextChanged" />
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="16">
+                            <atom:TextBlock Name="LiveFontPreviewText"
+                                            Text="The quick brown fox jumps over 0123456789 != === -&gt; 中英文混排回退"
+                                            FontFamily="fonts:AtomUIInter#Inter"
+                                            FontSize="15"
+                                            TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>
