@@ -3,6 +3,20 @@
              xmlns:atom="https://atomui.net"
              xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
              x:Class="ThemeIntGallery.Features.Foundations.TypographyPage">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- Int UI Kit Light Blue 3 gives the Inter ribbon sufficient contrast with white text. -->
+                    <x:String x:Key="InterPackageRibbonColor">#3369D6</x:String>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <x:String x:Key="InterPackageRibbonColor">blue</x:String>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
         <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
             <gb:GalleryShowCaseHost.Header>
@@ -25,7 +39,7 @@
                 <gb:ShowCaseItem Title="UI Type Scale — Inter"
                                  Description="13px default body scale with Regular runtime weight and clean CJK fallback."
                                  BadgeText="AtomUI.Fonts.Inter"
-                                 BadgeColor="blue"
+                                 BadgeColor="{DynamicResource InterPackageRibbonColor}"
                                  IsZoomEnabled="True">
                     <StackPanel Spacing="10">
                         <atom:TextBlock Text="H1 — 20 / 24 SemiBold · Meet the New UI" FontFamily="fonts:AtomUIInter#Inter" FontSize="20" LineHeight="24" FontWeight="SemiBold" />
