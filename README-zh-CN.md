@@ -2,6 +2,12 @@
 
 [English](README.md)
 
+<p align="center">
+  <a href="resources/readme/tree-view.webp?raw=true"><img src="resources/readme/tree-view.webp" width="32%" alt="Int UI Gallery 的树视图"></a>
+  <a href="resources/readme/progress-bar.webp?raw=true"><img src="resources/readme/progress-bar.webp" width="32%" alt="Int UI Gallery 的进度条"></a>
+  <a href="resources/readme/notification.webp?raw=true"><img src="resources/readme/notification.webp" width="32%" alt="Int UI Gallery 的通知"></a>
+</p>
+
 本项目用于在 AtomUI 桌面应用中实现 Int UI 设计语言。首个目标版本采用 **AtomUI 6.3.0** 及 **Avalonia 12.1.6**。当前已建立工程规范、包工程结构与 Gallery 工程入口，语言与控件取值尚待实现。
 
 | 产品包 | 职责 |

@@ -2,6 +2,12 @@
 
 [简体中文](README-zh-CN.md)
 
+<p align="center">
+  <a href="resources/readme/tree-view.webp?raw=true"><img src="resources/readme/tree-view.webp" width="32%" alt="TreeView in the Int UI Gallery"></a>
+  <a href="resources/readme/progress-bar.webp?raw=true"><img src="resources/readme/progress-bar.webp" width="32%" alt="Progress Bar in the Int UI Gallery"></a>
+  <a href="resources/readme/notification.webp?raw=true"><img src="resources/readme/notification.webp" width="32%" alt="Notification in the Int UI Gallery"></a>
+</p>
+
 This project will bring the JetBrains Int UI design language to AtomUI desktop applications. Its initial baseline is **AtomUI 6.3.0** with **Avalonia 12.1.6**. The repository contains the engineering specification and project scaffolds.
 
 | Package | Purpose |
