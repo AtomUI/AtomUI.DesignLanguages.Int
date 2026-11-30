@@ -1,7 +1,7 @@
 <Project>
     <PropertyGroup>
-        <AtomUIVersion>6.3.1-local.2</AtomUIVersion>
+        <AtomUIVersion>6.3.1</AtomUIVersion>
         <AvaloniaVersion>12.2.0</AvaloniaVersion>
-        <IntVersion>6.3.1-local.2</IntVersion>
+        <IntVersion>6.3.1</IntVersion>
     </PropertyGroup>
 </Project>

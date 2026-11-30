@@ -94,7 +94,9 @@ public sealed class IconCatalogPageViewModel : ReactiveObject, IRoutableViewMode
         IconInfoRepository.GetObservable(IconInfoRepository.MatchedIconCountProperty)
                           .Subscribe(_ => UpdateLocalizedText())
                           .DisposeWith(_subscriptions);
-        Workspace.WhenAnyValue(workspace => workspace.IconTheme)
+        Workspace.Changed
+                 .Where(change => change.PropertyName == nameof(WorkspaceWindowViewModel.IconTheme))
+                 .Select(_ => Workspace.IconTheme)
                  .DistinctUntilChanged()
                  .Subscribe(theme =>
                  {

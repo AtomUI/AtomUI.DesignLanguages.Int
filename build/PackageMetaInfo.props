@@ -1,12 +1,12 @@
 <Project>
     <PropertyGroup>
-        <IsPackable>false</IsPackable>
+        <IsPackable>true</IsPackable>
         <Version>$(IntVersion)</Version>
         <PackageId>$(MSBuildProjectName)</PackageId>
         <Authors>Qinware</Authors>
         <PackageTags>AtomUI;Avalonia;Int UI;design language</PackageTags>
         <RepositoryType>git</RepositoryType>
-        <RepositoryUrl>https://github.com/qinware/AtomUI.DesignLanguages.Int</RepositoryUrl>
+        <RepositoryUrl>https://github.com/AtomUI/AtomUI.DesignLanguages.Int</RepositoryUrl>
         <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
         <PackageIcon>logo.png</PackageIcon>
         <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -15,9 +15,18 @@
         <NoWarn>$(NoWarn);CS1591</NoWarn>
     </PropertyGroup>
     <ItemGroup>
-        <None Include="$(MSBuildThisFileDirectory)../README.md" Visible="false" Pack="true" PackagePath="README.md" />
+        <None Include="$(MSBuildThisFileDirectory)../README.nuget.md" Visible="false" Pack="true" PackagePath="README.md" />
         <None Include="$(MSBuildThisFileDirectory)../LICENSE" Visible="false" Pack="true" PackagePath="/" />
         <None Include="$(MSBuildThisFileDirectory)../resources/logo.png" Visible="false" Pack="true" PackagePath="/" />
         <None Include="$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.md" Visible="false" Pack="true" PackagePath="/" />
     </ItemGroup>
+    <!-- Keep the Int value packages paired with the same language and token schema. -->
+    <Target Name="PinIntPackageDependencies" AfterTargets="_GetProjectReferenceVersions">
+        <ItemGroup>
+            <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)"
+                                            Condition="'%(_ProjectReferencesWithVersions.ProjectVersion)' == '$(IntVersion)'">
+                <ProjectVersion>[$(IntVersion)]</ProjectVersion>
+            </_ProjectReferencesWithVersions>
+        </ItemGroup>
+    </Target>
 </Project>

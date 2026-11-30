@@ -1,0 +1,120 @@
+name: Release Int NuGet packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_to_nuget:
+        description: Publish the verified packages to NuGet.org
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: int-nuget-release
+  cancel-in-progress: false
+
+env:
+  NUGET_SOURCE: https://api.nuget.org/v3/index.json
+  PACKAGE_DIR: .artifacts/nuget-release
+
+jobs:
+  build:
+    name: Build and verify Int packages
+    runs-on: macos-15
+    steps:
+      - name: Check publication source
+        if: inputs.publish_to_nuget
+        run: |
+          test "$GITHUB_REPOSITORY" = "AtomUI/AtomUI.DesignLanguages.Int"
+          test "$GITHUB_REF" = "refs/heads/release/6.0"
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Build, test and pack
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dotnet restore AtomUI.DesignLanguages.Int.slnx -p:Configuration=Release --source "$NUGET_SOURCE"
+          dotnet build AtomUI.DesignLanguages.Int.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
+          dotnet test tests/ThemeIntGallery.Tests/ThemeIntGallery.Tests.csproj -c Release --no-build --no-restore
+          dotnet pack AtomUI.DesignLanguages.Int.slnx -c Release --no-build --no-restore \
+            --output "$PACKAGE_DIR" -p:RepositoryCommit="$GITHUB_SHA" -p:DeterministicTimestamp=true
+          python3 scripts/verify_nuget_release.py verify "$PACKAGE_DIR" "$GITHUB_SHA"
+
+      - name: Build the NativeAOT Gallery from packages
+        run: |
+          project=gallery/ThemeIntGallery.Desktop/ThemeIntGallery.Desktop.csproj
+          options=(-p:UsePublishedIntPackages=true -p:PublishAot=true -p:IntArtifactsPath="$GITHUB_WORKSPACE/.artifacts/consumer/")
+          dotnet restore "$project" -p:Configuration=Release -r osx-arm64 "${options[@]}" \
+            --source "$NUGET_SOURCE" --source "$GITHUB_WORKSPACE/$PACKAGE_DIR"
+          dotnet publish "$project" -c Release -r osx-arm64 --no-restore "${options[@]}" \
+            --output "$RUNNER_TEMP/int-gallery"
+          test -x "$RUNNER_TEMP/int-gallery/ThemeIntGallery.Desktop"
+
+      - name: Upload verified packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: int-nuget-packages
+          path: ${{ env.PACKAGE_DIR }}/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  publish:
+    name: Publish to NuGet.org
+    needs: build
+    if: inputs.publish_to_nuget
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: int-nuget-packages
+          path: ${{ env.PACKAGE_DIR }}
+
+      - name: Verify artifacts and identify unpublished packages
+        id: pending
+        run: |
+          python3 scripts/verify_nuget_release.py pending "$PACKAGE_DIR" "$GITHUB_SHA" > "$RUNNER_TEMP/int-pending-packages"
+          if test -s "$RUNNER_TEMP/int-pending-packages"; then
+            echo "has_packages=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        if: steps.pending.outputs.has_packages == 'true'
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Sign in with NuGet Trusted Publishing
+        if: steps.pending.outputs.has_packages == 'true'
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: chinware
+
+      - name: Publish package files
+        if: steps.pending.outputs.has_packages == 'true'
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          while IFS= read -r package; do
+            dotnet nuget push "$package" --source "$NUGET_SOURCE" --api-key "$NUGET_API_KEY"
+          done < "$RUNNER_TEMP/int-pending-packages"
+
+      - name: Verify all published packages
+        run: python3 scripts/verify_nuget_release.py published "$PACKAGE_DIR" "$GITHUB_SHA"

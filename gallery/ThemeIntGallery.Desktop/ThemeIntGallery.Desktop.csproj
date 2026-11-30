@@ -5,6 +5,10 @@
         <TargetFramework>net10.0</TargetFramework>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+        <!-- Keep the ReactiveUI dependency analysis summaries visible during native publication. -->
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
+    </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../ThemeIntGallery/ThemeIntGallery.csproj" />
         <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign" />
