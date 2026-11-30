@@ -5,7 +5,8 @@
 | 来源 | 许可与用途 |
 | --- | --- |
 | [Int UI Kit](https://www.figma.com/community/file/1227732692272811382/int-ui-kit) · JetBrains（节点 `6222:73687` 及关联页） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。作为配色、排版、间距及组件状态基准。分发改编材料时保留署名、原始链接、许可和改动说明。 |
-| [Int UI Icons](https://www.figma.com/community/file/1227729570033544559/int-ui-icons) · JetBrains（节点 `955:20814`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。与 `IntelliJ Platform` Apache 2.0 `expui` 图标配合作为 `AtomUI.Icons.Int` 图标与分类来源；通过 `brand-denylist.json` 排除 JetBrains 产品标识。 |
+| [Int UI Icons](https://www.figma.com/community/file/1227729570033544559/int-ui-icons) · JetBrains（节点 `955:20814`） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。作为 `AtomUI.Icons.Int` 10 分区信息架构参照。 |
+| [IntelliJ Platform Icons](https://intellij-icons.jetbrains.design/) · JetBrains | Apache 2.0。作为 `AtomUI.Icons.Int` 全量 2,272 枚 New UI（`expui` / `newui`）矢量图标源（含 Light/Dark 共 4,490 个 SVG）；通过 `brand-denylist.json` 排除 15 项 JetBrains 产品标识。 |
 | [Jewel](https://github.com/JetBrains/jewel#license) · JetBrains | Apache 2.0。参考 Int UI 组件与运行时样式实现。复用源码按实际文件保留许可证、版权、修改说明及适用的 `NOTICE`。 |
 | [IntelliJ Platform](https://github.com/JetBrains/intellij-community/tree/c91871ae2864649d952825cff72569e3db0e7ac6/platform/platform-resources/src/themes) · JetBrains | Apache 2.0。参考固定提交的开源主题资源及 `expui` 图标。逐文件核对许可及第三方声明。 |
 | [Inter](https://github.com/rsms/inter/releases/tag/v4.1) · The Inter Project Authors | [SIL Open Font License 1.1](https://github.com/rsms/inter/blob/master/LICENSE.txt)。未修改的官方静态字体封装于 `src/AtomUI.Fonts.Inter`，附带原版 `FONT-LICENSE.txt` 与 `font-manifest.json`。 |

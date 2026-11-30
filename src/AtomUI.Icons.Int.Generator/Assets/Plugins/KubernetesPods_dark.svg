@@ -1,0 +1,11 @@
+<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license. -->
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="1.5" y="11.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="1.5" y="6.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="1.5" y="1.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="6.5" y="11.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="6.5" y="6.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="6.5" y="1.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="11.5" y="11.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+<rect x="11.5" y="6.5" width="3" height="3" rx="0.5" fill="#25324D" stroke="#548AF7"/>
+</svg>

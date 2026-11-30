@@ -1,6 +1,6 @@
 {
   "description": "Hard exclusion list for JetBrains flagship product logos and brand marks to comply with JetBrains Brand Guidelines and AtomUI.DesignLanguages.Int architecture boundaries.",
-  "sourceFigmaNode": "955:20814",
+  "upstreamSource": "https://intellij-icons.jetbrains.design/",
   "excludedNamePatterns": [
     "^jetbrains",
     "^intellij",
@@ -20,6 +20,49 @@
     "^aquaLogo",
     "^mpsLogo",
     "^codeWithMeLogo",
-    "^jetbrainsAcademy"
+    "^jetbrainsAcademy",
+    "^spaceToolWindow"
+  ],
+  "excludedExact": [
+    {
+      "set": "SettingsSyncIcons",
+      "section": "icons/expui",
+      "name": "jetBrains",
+      "reason": "JetBrains corporate logo"
+    },
+    {
+      "set": "MpsIcons57",
+      "section": "expUi",
+      "name": "MPS",
+      "reason": "JetBrains MPS product logo"
+    },
+    {
+      "set": "SpaceIcons",
+      "section": "icons/expui",
+      "name": "spaceToolWindow",
+      "reason": "JetBrains Space product logo"
+    },
+    {
+      "set": "SpaceIcons",
+      "section": "icons/expui",
+      "name": "spaceToolWindow@20x20",
+      "reason": "JetBrains Space product logo"
+    },
+    {
+      "set": "AppcodeIcons",
+      "section": "icons/expui",
+      "name": "appCodeProject",
+      "reason": "JetBrains AppCode product logo"
+    },
+    {
+      "set": "AppcodeIcons",
+      "section": "icons/expui",
+      "name": "appCodeWorkspace",
+      "reason": "JetBrains AppCode product logo"
+    }
+  ],
+  "excludedLLMLogoSections": [
+    "rebranding",
+    "previous"
   ]
 }
