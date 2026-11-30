@@ -6,11 +6,13 @@ using AtomUI.Controls;
 using AtomUI.Controls.Themes.Int;
 using AtomUI.DesignLanguages.Int;
 using AtomUI.Desktop.Controls;
+using AtomUI.Desktop.Controls.DesignTokens;
 using AtomUI.Desktop.Controls.Themes.Int;
 using AtomUI.Theme;
 using AtomUI.Theme.Configuration;
 using AtomUI.Theme.DesignTokens;
 using AtomUI.Theme.Languages;
+using AtomUI.Theme.Resources;
 using AtomUI.Theme.Schema;
 using Avalonia;
 using Avalonia.Animation;
@@ -25,11 +27,13 @@ using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using DesktopPopup = AtomUI.Desktop.Controls.Popup;
+using DesktopWindow = AtomUI.Desktop.Controls.Window;
 
 namespace ThemeIntGallery.Tests;
 
 /// <summary>
-/// Full automated AtomUI 6.3.1-local.1 Design Language Contract verification for <see cref="IntLanguage"/>
+/// Verifies the design language contract for <see cref="IntLanguage"/>
 /// and all four value packages (2 + 112 + 4 + 1 = 119 control token rules) across all 4 declared variants:
 /// Default × {Light, Dark} × {Default, Compact} × Desktop.
 /// </summary>
@@ -111,8 +115,10 @@ public sealed class IntDesignLanguageContractTests
     {
         var language = new IntLanguage();
         var intTokenProps = GetWritableTokenProperties(typeof(IntToken));
+        // Core supplies WindowFrameShadows before calling the language. Verify it through compiled resources below.
         var derivedGlobals = GlobalTokenSchema.Tokens
             .Where(static d => d.Stage is TokenStage.Map or TokenStage.Alias)
+            .Where(static d => d.Name != nameof(DesignToken.WindowFrameShadows))
             .ToArray();
         var controlRules = DiscoverAllControlRules();
 
@@ -181,6 +187,70 @@ public sealed class IntDesignLanguageContractTests
                         $"Pure failed: {ruleType.Name} mutated IntToken.{intTokenProps[i].Name} in {variant}.");
                 }
             }
+        }
+    }
+
+    [Theory]
+    [InlineData(ThemeAppearance.Light)]
+    [InlineData(ThemeAppearance.Dark)]
+    public void Window_frame_shadow_follows_compiled_defaults_and_overrides(ThemeAppearance appearance)
+    {
+        const string globalOverride = "0 2 9 0 #34000000";
+        const string windowOverride = "0 3 12 0 #45000000";
+        var defaultShadow = BoxShadows.Parse("0 6 16 0 #1A000000, 0 3 6 -4 #1F000000, 0 9 28 8 #12000000");
+        var cases = new (string? Global, string? Window)[]
+        {
+            (null, null), (globalOverride, null), (globalOverride, windowOverride),
+            (globalOverride, "none"), ("none", null), (null, null)
+        };
+
+        AvaloniaTestApp.EnsureInitialized();
+        var probe = new Border();
+        var scope = new ThemeConfigProvider { Child = probe };
+        var host = new Avalonia.Controls.Window { Content = scope };
+        BoxShadows? titleBarShadow = null;
+        BoxShadows? popupRootShadow = null;
+        BoxShadows? popupOverlayShadow = null;
+
+        try
+        {
+            host.Show();
+            foreach (var (global, window) in cases)
+            {
+                var config = new ThemeConfigBuilder().WithLanguage("Int").WithAppearance(appearance);
+                if (global is not null)
+                {
+                    config.WithToken(nameof(DesignToken.WindowFrameShadows), global);
+                }
+                if (window is not null)
+                {
+                    config.WithControl(WindowTokens.Identity, new ControlThemeConfigBuilder()
+                        .WithToken(nameof(WindowToken.FrameShadows), window).Build());
+                }
+
+                scope.Config = config.Build();
+                Dispatcher.UIThread.RunJobs();
+                var windowTokens = ControlTokenAccessor.Capture<DesktopWindow>(probe);
+                var popupTokens = ControlTokenAccessor.Capture<DesktopPopup>(probe);
+                var appliedGlobal = windowTokens.GetGlobal<BoxShadows>(SharedTokenKind.WindowFrameShadows);
+                var appliedFrame = windowTokens.GetOwn<BoxShadows, WindowTokenKind>(WindowTokenKind.FrameShadows);
+                var currentTitleBar = windowTokens.GetOwn<BoxShadows, WindowTokenKind>(WindowTokenKind.FullscreenPopoverShadows);
+                var currentPopupRoot = popupTokens.GetOwn<BoxShadows, PopupTokenKind>(PopupTokenKind.PopupRootShadow);
+                var currentPopupOverlay = popupTokens.GetOwn<BoxShadows, PopupTokenKind>(PopupTokenKind.OverlayHostShadow);
+
+                ValuesEqual(appliedGlobal, global is null ? defaultShadow : BoxShadows.Parse(global))
+                    .ShouldBeTrue($"{appearance}, global={global ?? "default"}: got {appliedGlobal}");
+                ValuesEqual(appliedFrame, window is null ? appliedGlobal : BoxShadows.Parse(window))
+                    .ShouldBeTrue($"{appearance}, global={global ?? "default"}, window={window ?? "default"}: got {appliedFrame}");
+                ValuesEqual(currentTitleBar, titleBarShadow ??= currentTitleBar).ShouldBeTrue();
+                ValuesEqual(currentPopupRoot, popupRootShadow ??= currentPopupRoot).ShouldBeTrue();
+                ValuesEqual(currentPopupOverlay, popupOverlayShadow ??= currentPopupOverlay).ShouldBeTrue();
+            }
+        }
+        finally
+        {
+            host.Close();
+            Dispatcher.UIThread.RunJobs();
         }
     }
 
@@ -454,7 +524,7 @@ public sealed class IntDesignLanguageContractTests
                 Dispatcher.UIThread.RunJobs();
             }
 
-            // Verify 6.3.1-local.1 Int UI control parity tokens (rectangular ToggleSwitch, bordered Segmented, vertical Separator)
+            // Verify Int UI control parity for ToggleSwitch, Segmented, and Separator.
             var lightDefault = new DesignVariant(IntStyles.Default, ThemeAppearance.Light, DesignDensity.Default, DesignIdiom.Desktop);
             var (lightGlobal, lightLang) = EvaluateLanguageAndGlobal(new IntLanguage(), lightDefault);
             var controlRules = DiscoverAllControlRules().ToDictionary(static r => r.ControlTokenType, static r => r.RuleType);

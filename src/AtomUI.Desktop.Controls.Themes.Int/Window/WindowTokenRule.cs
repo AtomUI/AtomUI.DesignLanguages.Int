@@ -26,7 +26,7 @@ internal sealed class WindowTokenRule : IControlTokenRule<IntToken, WindowToken>
         token.TitleBarHeight           = 40;
         token.FrameBorderActive        = isDark ? language.Gray5 : Color.FromArgb(0xA8, 0x26, 0x26, 0x26);
         token.FrameBorderInactive      = isDark ? language.Gray3 : Color.FromArgb(0x64, 0x26, 0x26, 0x26);
-        token.FrameShadows             = language.PopupShadow;
+        token.FrameShadows             = global.WindowFrameShadows;
         token.FullscreenPopoverShadows = language.PopupShadow;
     }
 }

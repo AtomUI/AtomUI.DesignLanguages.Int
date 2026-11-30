@@ -15,9 +15,9 @@ public static class GalleryVersionInfo
     public static string Version =>
         ReadMetadata(IntVersionMetadataKey)
         ?? typeof(GalleryVersionInfo).Assembly.GetName().Version?.ToString(3)
-        ?? "6.3.1-local.1";
+        ?? "6.3.1-local.2";
 
-    public static string AtomUIVersion => ReadMetadata(AtomUIVersionMetadataKey) ?? "6.3.1-local.1";
+    public static string AtomUIVersion => ReadMetadata(AtomUIVersionMetadataKey) ?? "6.3.1-local.2";
 
     public static string AvaloniaVersion => ReadMetadata(AvaloniaVersionMetadataKey) ?? "12.2.0";
 
