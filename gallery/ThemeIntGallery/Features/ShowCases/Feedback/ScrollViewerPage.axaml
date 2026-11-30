@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ScrollViewerPage"
+             x:DataType="local:ScrollViewerPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ScrollBarSpecimenTemplate" x:DataType="local:ScrollBarThemeSpecimen">
+            <Border BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="1" CornerRadius="6" Height="160">
+                <atom:ScrollViewer IsLiteMode="False" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible" AllowAutoHide="False">
+                    <Border Width="700" Height="340" Padding="12" Background="{atom:SharedTokenResource ColorBgContainer}">
+                        <StackPanel Spacing="6">
+                            <atom:TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                            <atom:TextBlock Text="{Binding ThumbPaletteSummary}" Foreground="{atom:SharedTokenResource ColorTextSecondary}" FontSize="12" />
+                            <atom:TextBlock Text="Hover and drag vertical or horizontal bars to verify hit target." Foreground="{atom:SharedTokenResource ColorTextTertiary}" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                </atom:ScrollViewer>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Scrollbar"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="8px rounded Int UI scrollbars (r=4): Light #D9D9D9 -> #7B7C7D, Dark #48494B -> #595A5C."
+                    Description="Dual-theme Vertical/Horizontal States board and live scrollable Select &amp; ListBox examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark Vertical &amp; Horizontal)"
+                                 Description="Hover either thumb to verify Light (#D9D9D9 -> #7B7C7D) and Dark (#48494B -> #595A5C) 8px pill geometry."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource ScrollBarSpecimenTemplate}"
+                                                LightDataContext="{Binding LightSpecimen}"
+                                                DarkDataContext="{Binding DarkSpecimen}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Font Size Selector &amp; Scrollable List"
+                                 Description="Click Size to open the live scrollable Select popup, or scroll and pick directly from the synced ListBox."
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                        <StackPanel Spacing="10" VerticalAlignment="Top">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <atom:TextBlock Text="Size:" VerticalAlignment="Center" />
+                                <atom:Select Name="FontSizeSelect"
+                                             Width="92"
+                                             DisplayPageSize="6"
+                                             OptionsSource="{Binding FontSizeOptions}"
+                                             SelectedOption="{Binding SelectedFontSizeOption, Mode=TwoWay}" />
+                            </StackPanel>
+                            <atom:TextBlock Name="FontSizePreviewText"
+                                            Text="{Binding ActiveSizeLabel}"
+                                            FontSize="12"
+                                            Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Height="176"
+                                MaxWidth="140"
+                                HorizontalAlignment="Left">
+                            <atom:ListBox Name="FontSizeListBox"
+                                          IsBorderless="True"
+                                          atom:ScrollViewer.IsLiteMode="False"
+                                          ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                          ScrollViewer.AllowAutoHide="False"
+                                          Width="128"
+                                          ItemsSource="{Binding FontSizes}"
+                                          SelectedIndex="{Binding SelectedFontSizeIndex, Mode=TwoWay}">
+                                <atom:ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <atom:TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                    </DataTemplate>
+                                </atom:ListBox.ItemTemplate>
+                            </atom:ListBox>
+                        </Border>
+                    </Grid>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Lite Mode ScrollViewer (5px Overlay Thumb)"
+                                 Description="Ultra-slim 5px pill indicator suited for dense sidebars and project trees."
+                                 BadgeText="IsLiteMode"
+                                 BadgeColor="purple"
+                                 IsZoomEnabled="True">
+                    <Border BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="1" CornerRadius="6" Height="176">
+                        <atom:ScrollViewer IsLiteMode="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Visible" AllowAutoHide="False">
+                            <Border Height="340" Padding="12" Background="{atom:SharedTokenResource ColorBgContainer}">
+                                <StackPanel Spacing="6">
+                                    <atom:TextBlock Text="Lite mode viewport (5px overlay thumb)" FontWeight="SemiBold" />
+                                    <atom:TextBlock Text="01 · AtomUI.DesignLanguages.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="02 · AtomUI.Controls.Themes.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="03 · AtomUI.Desktop.Controls.Themes.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="04 · AtomUI.Desktop.Controls.DataGrid.Themes.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="05 · AtomUI.Desktop.Controls.ColorPicker.Themes.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="06 · AtomUI.Icons.Int (2,272 icons)" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="07 · AtomUI.Fonts.Inter" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                    <atom:TextBlock Text="08 · AtomUI.Fonts.JetBrainsMono" FontFamily="fonts:JetBrainsMono#JetBrains Mono" FontSize="12" />
+                                </StackPanel>
+                            </Border>
+                        </atom:ScrollViewer>
+                    </Border>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

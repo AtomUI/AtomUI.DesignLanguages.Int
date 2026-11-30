@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.NotificationPage"
+             x:DataType="local:NotificationPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="NotificationBalloonStackTemplate" x:DataType="local:NotificationBalloonStackViewModel">
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="10" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:NotificationSampleItem">
+                        <atom:NotificationCard Width="NaN"
+                                               HorizontalAlignment="Stretch"
+                                               NotificationType="{Binding Type}"
+                                               Title="{Binding Title}"
+                                               Content="{Binding Description}"
+                                               NotificationClosed="HandlePreviewCardClosed">
+                            <atom:NotificationCard.Actions>
+                                <atom:ThemeConfigProvider Config="{x:Static controls:GalleryThemeConfigs.DarkSurface}">
+                                    <atom:HyperLinkButton Content="{Binding ActionText}"
+                                                          Padding="0"
+                                                          HorizontalAlignment="Left"
+                                                          Command="{Binding InvokeActionCommand}" />
+                                </atom:ThemeConfigProvider>
+                            </atom:NotificationCard.Actions>
+                        </atom:NotificationCard>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Notification"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="High-contrast dark balloon notifications (#27282E Light / #393B40 Dark) and live toast stacks."
+                    Description="Real AtomUI NotificationCard balloons in Light and Dark themes, clickable actions &amp; close buttons, plus live WindowNotificationManager triggers."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark Balloons)"
+                                 Description="Real AtomUI NotificationCard instances across Light (#27282E) and Dark (#393B40): click action links or close buttons to test live behavior."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <controls:DualThemeShowcase Orientation="Horizontal"
+                                                    ShowcaseTemplate="{StaticResource NotificationBalloonStackTemplate}"
+                                                    LightDataContext="{Binding LightBalloons}"
+                                                    DarkDataContext="{Binding DarkBalloons}" />
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <atom:Button Name="RestoreBalloonsButton"
+                                         SizeType="Small"
+                                         Content="Restore Closed Balloons"
+                                         IsVisible="{Binding CanRestoreBalloons}"
+                                         Command="{Binding RestoreBalloonsCommand}" />
+                            <atom:TextBlock Name="BalloonActionStatusText"
+                                            Text="{Binding StatusText}"
+                                            FontSize="12"
+                                            VerticalAlignment="Center"
+                                            Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Live Balloon Notifications"
+                                 Description="Trigger live bottom-right Int UI dark NotificationCard overlays across all four semantic severities."
+                                 BadgeText="Live Overlay"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button ButtonType="Primary" Content="Info Notification" Click="HandleShowInfoNotificationClick" />
+                        <atom:Button Content="Success Notification" Click="HandleShowSuccessNotificationClick" />
+                        <atom:Button Content="Warning Notification" Click="HandleShowWarningNotificationClick" />
+                        <atom:Button IsDanger="True" Content="Error Notification" Click="HandleShowErrorNotificationClick" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Toast Messages (MessageCard)"
+                                 Description="Trigger transient WindowMessageManager pills anchored at the top edge of the window."
+                                 BadgeText="MessageCard"
+                                 BadgeColor="purple"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button ButtonType="Primary" Content="Info Toast" Click="HandleShowInfoMessageClick" />
+                        <atom:Button Content="Success Toast" Click="HandleShowSuccessMessageClick" />
+                        <atom:Button Content="Warning Toast" Click="HandleShowWarningMessageClick" />
+                        <atom:Button IsDanger="True" Content="Error Toast" Click="HandleShowErrorMessageClick" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.ShortcutAndCodePage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Shortcut &amp; Code Sample"
+                    Category="Int UI · Data Display"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Keyboard shortcut keycaps, inline &amp; outlined JetBrains Mono code samples, and cross-platform key notation."
+                    Description="Light/Dark keycap pills, JetBrains Mono code badges, macOS vs Windows/Linux notation, and Tip of the Day."
+                    Package="AtomUI.DesignLanguages.Int + AtomUI.Fonts.JetBrainsMono" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Shortcut &amp; Code Sample (Light &amp; Dark)"
+                                 Description="Keycap pills and JetBrains Mono inline/outline code tokens across Light and Dark surfaces."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Shortcut:" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                        <Border Background="{atom:SharedTokenResource ColorFillSecondary}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                            <atom:TextBlock Text="⌘" FontSize="12" FontWeight="SemiBold" />
+                                        </Border>
+                                        <Border Background="{atom:SharedTokenResource ColorFillSecondary}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                            <atom:TextBlock Text="⇧" FontSize="12" FontWeight="SemiBold" />
+                                        </Border>
+                                        <Border Background="{atom:SharedTokenResource ColorFillSecondary}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                            <atom:TextBlock Text="F" FontSize="12" FontWeight="SemiBold" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Code:" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                        <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                            <atom:TextBlock Text="find string" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                                        </Border>
+                                        <Border Background="{atom:SharedTokenResource ColorFillSecondary}" CornerRadius="4" Padding="6,2">
+                                            <atom:TextBlock Text="builder.UseInt()" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Platform Notation"
+                                 Description="Cross-platform keycap symbols between macOS and Windows / Linux."
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="20" RowSpacing="8">
+                        <atom:TextBlock Grid.Row="0" Grid.Column="0" Text="Key" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="0" Grid.Column="1" Text="macOS" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="0" Grid.Column="2" Text="Windows / Linux" FontWeight="SemiBold" />
+
+                        <atom:TextBlock Grid.Row="1" Grid.Column="0" Text="Command / Control" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Grid.Row="1" Grid.Column="1" Text="⌘" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="1" Grid.Column="2" Text="Ctrl" FontWeight="SemiBold" />
+
+                        <atom:TextBlock Grid.Row="2" Grid.Column="0" Text="Alt / Option" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Grid.Row="2" Grid.Column="1" Text="⌥" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="2" Grid.Column="2" Text="Alt" FontWeight="SemiBold" />
+
+                        <atom:TextBlock Grid.Row="3" Grid.Column="0" Text="Shift" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Grid.Row="3" Grid.Column="1" Text="⇧" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="3" Grid.Column="2" Text="Shift" FontWeight="SemiBold" />
+
+                        <atom:TextBlock Grid.Row="4" Grid.Column="0" Text="Control (macOS)" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Grid.Row="4" Grid.Column="1" Text="⌃" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="4" Grid.Column="2" Text="N/A" Foreground="{atom:SharedTokenResource ColorTextTertiary}" />
+
+                        <atom:TextBlock Grid.Row="5" Grid.Column="0" Text="Return / Enter" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:TextBlock Grid.Row="5" Grid.Column="1" Text="⏎" FontWeight="SemiBold" />
+                        <atom:TextBlock Grid.Row="5" Grid.Column="2" Text="Enter" FontWeight="SemiBold" />
+                    </Grid>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Tip of the Day"
+                                 Description="Shortcuts and inline code samples composed inside an IDE onboarding tip."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="16">
+                        <StackPanel Spacing="10">
+                            <atom:TextBlock Text="Comment and uncomment code" FontSize="15" FontWeight="SemiBold" />
+                            <atom:TextBlock Text="Use shortcuts to comment and uncomment lines and blocks of code:" Foreground="{atom:SharedTokenResource ColorTextSecondary}" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Border Background="{atom:SharedTokenResource ColorFillSecondary}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                    <atom:TextBlock Text="⌘ /" FontSize="12" FontWeight="SemiBold" />
+                                </Border>
+                                <atom:TextBlock Text=": for single line comments" VerticalAlignment="Center" />
+                                <Border Background="{atom:SharedTokenResource ColorFillSecondary}" CornerRadius="4" Padding="6,2">
+                                    <atom:TextBlock Text="// comment" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Border Background="{atom:SharedTokenResource ColorFillSecondary}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                    <atom:TextBlock Text="⌥ ⌘ /" FontSize="12" FontWeight="SemiBold" />
+                                </Border>
+                                <atom:TextBlock Text=": for block comments" VerticalAlignment="Center" />
+                                <Border Background="{atom:SharedTokenResource ColorFillSecondary}" CornerRadius="4" Padding="6,2">
+                                    <atom:TextBlock Text="/* comment */" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

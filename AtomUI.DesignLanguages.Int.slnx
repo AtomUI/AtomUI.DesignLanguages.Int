@@ -11,10 +11,10 @@
     <Project Path="src/AtomUI.Fonts.JetBrainsMono/AtomUI.Fonts.JetBrainsMono.csproj" />
   </Folder>
   <Folder Name="/gallery/">
-    <Project Path="gallery/IntGallery.Desktop/IntGallery.Desktop.csproj" />
-    <Project Path="gallery/IntGallery/IntGallery.csproj" />
+    <Project Path="gallery/ThemeIntGallery.Desktop/ThemeIntGallery.Desktop.csproj" />
+    <Project Path="gallery/ThemeIntGallery/ThemeIntGallery.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/IntGallery.Tests/IntGallery.Tests.csproj" />
+    <Project Path="tests/ThemeIntGallery.Tests/ThemeIntGallery.Tests.csproj" />
   </Folder>
 </Solution>

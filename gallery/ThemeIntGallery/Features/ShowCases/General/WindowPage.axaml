@@ -1,0 +1,207 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.WindowPage"
+             x:DataType="local:WindowPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="MiniIdeChromeTemplate" x:DataType="local:MiniIdeWindowViewModel">
+            <controls:RoundedFrame BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1"
+                                   CornerRadius="8"
+                                   Background="{atom:SharedTokenResource ColorBgContainer}">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top"
+                            Height="36"
+                            Background="{atom:SharedTokenResource ColorBgLayout}"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            BorderThickness="0,0,0,1"
+                            Padding="10,0">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <atom:DropdownButton ButtonType="Text"
+                                                 SizeType="Small"
+                                                 VerticalAlignment="Center"
+                                                 Icon="{inticons:IntIconProvider Kind=GeneralVcs}"
+                                                 Content="{Binding BranchName}">
+                                <atom:DropdownButton.DropdownFlyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="release/6.0" Command="{Binding SelectBranchCommand}" CommandParameter="release/6.0" />
+                                        <atom:MenuItem Header="main" Command="{Binding SelectBranchCommand}" CommandParameter="main" />
+                                        <atom:MenuItem Header="feature/int-ui" Command="{Binding SelectBranchCommand}" CommandParameter="feature/int-ui" />
+                                    </atom:MenuFlyout>
+                                </atom:DropdownButton.DropdownFlyout>
+                            </atom:DropdownButton>
+                            <atom:TextBlock Grid.Column="1"
+                                            Text="AtomUI.Int"
+                                            FontWeight="SemiBold"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                                <atom:Button ButtonType="Text"
+                                             SizeType="Small"
+                                             VerticalAlignment="Center"
+                                             Icon="{inticons:IntIconProvider Kind=RunRun}"
+                                             atom:ToolTip.Tip="Run ThemeIntGallery"
+                                             Command="{Binding RunCommand}" />
+                                <atom:Button ButtonType="Text"
+                                             SizeType="Small"
+                                             VerticalAlignment="Center"
+                                             Icon="{inticons:IntIconProvider Kind=GeneralSettings}"
+                                             atom:ToolTip.Tip="Open Sample Window"
+                                             Click="HandleOpenSampleWindowClick" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Grid ColumnDefinitions="138,*">
+                        <Border Background="{atom:SharedTokenResource ColorBgLayout}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="0,0,1,0"
+                                Padding="6">
+                            <StackPanel Spacing="4">
+                                <atom:TextBlock Text="Project" FontWeight="SemiBold" FontSize="12" Margin="4,0" />
+                                <atom:ListBox IsBorderless="True"
+                                              SizeType="Small"
+                                              ItemsSource="{Binding Files}"
+                                              SelectedItem="{Binding SelectedFile, Mode=TwoWay}">
+                                    <atom:ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="local:ProjectFileItem">
+                                            <atom:TextBlock Text="{Binding FileName}" VerticalAlignment="Center" />
+                                        </DataTemplate>
+                                    </atom:ListBox.ItemTemplate>
+                                </atom:ListBox>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Padding="10">
+                            <atom:TextBlock Text="{Binding EditorPreview}"
+                                            FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
+                                            FontSize="12"
+                                            TextWrapping="Wrap" />
+                        </Border>
+                    </Grid>
+                </DockPanel>
+            </controls:RoundedFrame>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Window"
+                    Category="Int UI · General"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Int desktop window chrome with invariant 40 DIP title bar, active/inactive frame borders, and custom add-ons."
+                    Description="Interactive Light/Dark window chrome previews and real AtomUI Window launchers for focus/blur, caption controls, and add-ons."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes: Main Window &amp; Tool Window (Light &amp; Dark)"
+                                 Description="Interactive Light and Dark IDE chrome: switch Git branches, pick files in the Project ListBox, or run toolbar actions."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource MiniIdeChromeTemplate}"
+                                                LightDataContext="{Binding LightPreview}"
+                                                DarkDataContext="{Binding DarkPreview}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Standard Window (Active / Inactive Check)"
+                                 Description="Opens a real Int Window to inspect active vs inactive title bar tint and frame border contrast."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:TextBlock Text="Focus and blur the spawned window to verify active/inactive chrome states and caption button hover highlights."
+                                        TextWrapping="Wrap"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:Button Name="OpenSampleWindowButton"
+                                     ButtonType="Primary"
+                                     HorizontalAlignment="Left"
+                                     Icon="{inticons:IntIconProvider Kind=ActionsMoveToWindow}"
+                                     Content="Open Sample Window"
+                                     Click="HandleOpenSampleWindowClick" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Utility &amp; Pinned Caption Variants"
+                                 Description="Verify centered title alignment, reduced caption controls, and pin-on-top caption button."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:Button Content="Centered Utility Window"
+                                     Click="HandleOpenUtilityWindowClick" />
+                        <atom:Button Content="Window with Pin Caption"
+                                     Click="HandleOpenPinnedWindowClick" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Title Bar Add-On Composition Preview"
+                                 Description="Launch a window with title bar LeftAddOn and RightAddOn actions, or click the interactive 40 DIP header bar below."
+                                 BadgeText="40 DIP TitleBar"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <atom:Button ButtonType="Primary"
+                                     HorizontalAlignment="Left"
+                                     Icon="{inticons:IntIconProvider Kind=ToolwindowsDebug}"
+                                     Content="Open Window with TitleBar Toolbar"
+                                     Click="HandleOpenToolbarWindowClick" />
+                        <controls:RoundedFrame BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                               BorderThickness="1"
+                                               CornerRadius="8"
+                                               Background="{atom:SharedTokenResource ColorBgContainer}">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Top"
+                                        Height="40"
+                                        Background="{atom:SharedTokenResource ColorBgLayout}"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="12,0">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <atom:DropdownButton ButtonType="Text"
+                                                             SizeType="Small"
+                                                             VerticalAlignment="Center"
+                                                             Icon="{inticons:IntIconProvider Kind=GeneralVcs}"
+                                                             Content="{Binding HeaderBranch}">
+                                            <atom:DropdownButton.DropdownFlyout>
+                                                <atom:MenuFlyout>
+                                                    <atom:MenuItem Header="release/6.0" Command="{Binding SelectHeaderBranchCommand}" CommandParameter="release/6.0" />
+                                                    <atom:MenuItem Header="main" Command="{Binding SelectHeaderBranchCommand}" CommandParameter="main" />
+                                                    <atom:MenuItem Header="feature/int-ui" Command="{Binding SelectHeaderBranchCommand}" CommandParameter="feature/int-ui" />
+                                                </atom:MenuFlyout>
+                                            </atom:DropdownButton.DropdownFlyout>
+                                        </atom:DropdownButton>
+                                        <atom:TextBlock Grid.Column="1"
+                                                        Text="AtomUI.DesignLanguages.Int — Main Window"
+                                                        FontSize="12"
+                                                        FontWeight="SemiBold"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                            <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=BuildBuild}" AutomationProperties.Name="Build" atom:ToolTip.Tip="Build Solution" Command="{Binding TriggerHeaderActionCommand}" CommandParameter="Build Solution" />
+                                            <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=RunRun}" AutomationProperties.Name="Run" atom:ToolTip.Tip="Run Gallery" Command="{Binding TriggerHeaderActionCommand}" CommandParameter="Run Gallery" />
+                                            <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" AutomationProperties.Name="Settings" atom:ToolTip.Tip="Open Settings Window" Click="HandleOpenUtilityWindowClick" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Padding="16">
+                                    <atom:TextBlock Text="{Binding HeaderStatus}"
+                                                    Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                </Border>
+                            </DockPanel>
+                        </controls:RoundedFrame>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

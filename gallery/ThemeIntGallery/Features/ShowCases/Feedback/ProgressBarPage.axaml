@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ProgressBarPage"
+             x:DataType="local:ProgressBarPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ProgressBarStatesTemplate">
+            <StackPanel Spacing="14">
+                <StackPanel Spacing="4">
+                    <atom:TextBlock Text="Indexing..." Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    <atom:ProgressBar Value="75" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <atom:TextBlock Text="Scanning files to index..." Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    <atom:ProgressBar IsIndeterminate="True" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Progress Bar"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="4px rounded capsule progress bars (Light track #DFE1E5, Dark track #43454A, primary fill #3574F0)."
+                    Description="Dual-theme Regular &amp; Indeterminate Themes board, interactive progress controls, and Status bar example."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes (Light &amp; Dark Regular &amp; Indeterminate)"
+                                 Description="Exact 4px track height (r=2): Light #DFE1E5 track and Dark #43454A track with #3574F0 progress fill."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource ProgressBarStatesTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content Variations"
+                                 Description="Interactive progress bars: click Stop/Resume buttons or step progress with +15% / Reset."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <atom:TextBlock Text="{Binding IndexingLabel}" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                            <atom:ProgressBar Grid.Column="1" Value="{Binding IndexingValue}" Status="{Binding IndexingStatus}" VerticalAlignment="Center" />
+                            <atom:Button Grid.Column="2" SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=ProgressStop}" AutomationProperties.Name="Stop indexing" atom:ToolTip.Tip="Stop / Resume indexing" Command="{Binding ToggleIndexingCommand}" />
+                        </Grid>
+                        <StackPanel Spacing="4">
+                            <atom:TextBlock Text="{Binding CompileTitle}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <atom:ProgressBar Value="{Binding CompileValue}" Status="{Binding CompileStatus}" VerticalAlignment="Center" />
+                                <atom:Button Grid.Column="1" SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=ProgressStop}" AutomationProperties.Name="Cancel compile" atom:ToolTip.Tip="Cancel / Restart compile" Command="{Binding ToggleCompileCommand}" />
+                            </Grid>
+                            <atom:TextBlock Text="{Binding CompileHint}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <atom:Button SizeType="Small" Content="+15% Step" Command="{Binding StepProgressCommand}" />
+                            <atom:Button SizeType="Small" Content="Reset" Command="{Binding ResetProgressCommand}" />
+                        </StackPanel>
+                        <atom:ProgressBar Value="100" Status="Success" />
+                        <atom:ProgressBar Value="38" Status="Exception" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Examples (Status Bar &amp; Circular / Skeleton)"
+                                 Description="IDE bottom status bar progress strip paired with circular status indicators and Skeleton placeholder."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                            <Grid ColumnDefinitions="*,140,Auto" ColumnSpacing="10">
+                                <atom:TextBlock Text="release/6.0 · UTF-8 · LF" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                <atom:ProgressBar Grid.Column="1" Value="{Binding IndexingValue}" Status="{Binding IndexingStatus}" VerticalAlignment="Center" />
+                                <atom:TextBlock Grid.Column="2" Text="{Binding StatusBarText}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <WrapPanel ItemSpacing="16" LineSpacing="10" VerticalAlignment="Center">
+                            <atom:CircleProgress Value="75" SizeType="Small" />
+                            <atom:CircleProgress Value="100" Status="Success" SizeType="Small" />
+                            <atom:CircleProgress Value="35" Status="Exception" SizeType="Small" />
+                        </WrapPanel>
+                        <atom:Skeleton IsActive="True" IsLoading="True" IsShowAvatar="True" IsShowTitle="True" IsShowParagraph="True" ParagraphRows="2" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

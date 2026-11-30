@@ -1,0 +1,202 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:showcases="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.SplitterPage"
+             x:DataType="showcases:SplitterPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Splitter"
+                    Category="Int UI · Layout"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Resizable horizontal and vertical split panes with 1px hairline border and 16 DIP drag handle."
+                    Description="Drag splitter handles to inspect hover accent rail, active drag tint, min/max size constraints, and live project-tree selection."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Horizontal Tool Window Composition"
+                                 Description="1px hairline border, drag handle, live project tree pane, and synced JetBrains Mono editor pane."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:Splitter Orientation="Vertical"
+                                       BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                       BorderThickness="1"
+                                       CornerRadius="8"
+                                       Height="240">
+                            <DockPanel atom:Splitter.DefaultSize="220"
+                                       atom:Splitter.MinSize="160"
+                                       Background="{atom:SharedTokenResource ColorBgContainer}">
+                                <Border DockPanel.Dock="Top"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="10,6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <atom:TextBlock Text="Project" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <atom:DropdownButton Grid.Column="1"
+                                                             ButtonType="Text"
+                                                             SizeType="Small"
+                                                             IsShowOpenIndicator="False"
+                                                             VerticalAlignment="Center"
+                                                             Icon="{inticons:IntIconProvider Kind=GeneralSettings}"
+                                                             AutomationProperties.Name="Tool window options">
+                                            <atom:DropdownButton.DropdownFlyout>
+                                                <atom:MenuFlyout>
+                                                    <atom:MenuItem Header="Expand Workspace" Command="{Binding InvokeOptionCommand}" CommandParameter="ExpandAll" />
+                                                    <atom:MenuItem Header="Collapse Workspace" Command="{Binding InvokeOptionCommand}" CommandParameter="CollapseAll" />
+                                                    <atom:MenuItem Header="Focus Program.cs" Command="{Binding InvokeOptionCommand}" CommandParameter="OpenEntryPoint" />
+                                                </atom:MenuFlyout>
+                                            </atom:DropdownButton.DropdownFlyout>
+                                        </atom:DropdownButton>
+                                    </Grid>
+                                </Border>
+                                <atom:TreeView Name="SplitterWorkspaceTree"
+                                               Margin="4"
+                                               ItemsSource="{Binding WorkspaceNodes}"
+                                               SelectedItem="{Binding SelectedNode, Mode=TwoWay}">
+                                    <atom:TreeView.ItemTemplate>
+                                        <TreeDataTemplate DataType="showcases:SplitterWorkspaceNode" ItemsSource="{Binding Children}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <atom:IconPresenter Icon="{Binding IconKind, Converter={x:Static controls:IntIconKindToIconConverter.Instance}}"
+                                                                    Width="14"
+                                                                    Height="14"
+                                                                    VerticalAlignment="Center" />
+                                                <atom:TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </TreeDataTemplate>
+                                    </atom:TreeView.ItemTemplate>
+                                </atom:TreeView>
+                            </DockPanel>
+                            <DockPanel Background="{atom:SharedTokenResource ColorBgLayout}">
+                                <Border DockPanel.Dock="Top"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="12,6"
+                                        Background="{atom:SharedTokenResource ColorBgContainer}">
+                                    <atom:TextBlock Name="SplitterEditorTitle"
+                                                    Text="{Binding ActiveDocumentTitle}"
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    VerticalAlignment="Center" />
+                                </Border>
+                                <Border Padding="14">
+                                    <atom:TextBlock Name="SplitterEditorCode"
+                                                    Text="{Binding ActiveDocumentCode}"
+                                                    FontFamily="fonts:JetBrainsMono#JetBrains Mono"
+                                                    FontSize="13"
+                                                    LineHeight="22"
+                                                    TextWrapping="Wrap" />
+                                </Border>
+                            </DockPanel>
+                        </atom:Splitter>
+                        <atom:TextBlock Name="SplitterStatusText"
+                                        Text="{Binding ToolWindowStatusText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Vertical Editor &amp; Terminal Split"
+                                 Description="Top-to-bottom vertical splitter pairing an editor surface with a bottom terminal console."
+                                 IsZoomEnabled="True">
+                    <atom:Splitter Orientation="Horizontal"
+                                   BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1"
+                                   CornerRadius="8"
+                                   Height="220">
+                        <DockPanel atom:Splitter.DefaultSize="110"
+                                   atom:Splitter.MinSize="72"
+                                   Background="{atom:SharedTokenResource ColorBgContainer}">
+                            <Border DockPanel.Dock="Top"
+                                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="10,6">
+                                <atom:TextBlock Text="Editor" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </Border>
+                            <Border Padding="12">
+                                <atom:TextBlock Text="public sealed class SplitterTokenRule : IControlTokenRule&lt;IntToken, SplitterToken&gt;"
+                                                FontFamily="fonts:JetBrainsMono#JetBrains Mono"
+                                                FontSize="12"
+                                                TextWrapping="Wrap" />
+                            </Border>
+                        </DockPanel>
+                        <DockPanel atom:Splitter.MinSize="72"
+                                   Background="{atom:SharedTokenResource ColorBgLayout}">
+                            <Border DockPanel.Dock="Top"
+                                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="10,6"
+                                    Background="{atom:SharedTokenResource ColorBgContainer}">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <atom:TextBlock Text="Terminal" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <Border Padding="12">
+                                <atom:TextBlock Text="$ dotnet test --no-build&#10;Passed! - Failed: 0, Passed: 42"
+                                                FontFamily="fonts:JetBrainsMono#JetBrains Mono"
+                                                FontSize="12"
+                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </Border>
+                        </DockPanel>
+                    </atom:Splitter>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Multi-Pane Lazy Resize"
+                                 Description="Three-column horizontal splitter with IsLazy enabled to defer layout until pointer release."
+                                 BadgeText="IsLazy"
+                                 BadgeColor="purple"
+                                 IsZoomEnabled="True">
+                    <atom:Splitter Orientation="Vertical"
+                                   IsLazy="True"
+                                   BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1"
+                                   CornerRadius="8"
+                                   Height="220">
+                        <DockPanel atom:Splitter.DefaultSize="110"
+                                   atom:Splitter.MinSize="80"
+                                   Background="{atom:SharedTokenResource ColorBgContainer}">
+                            <Border Padding="12">
+                                <StackPanel Spacing="4">
+                                    <atom:TextBlock Text="Outline" FontWeight="SemiBold" FontSize="12" />
+                                    <atom:TextBlock Text="Min 80 DIP" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                        <DockPanel atom:Splitter.MinSize="100"
+                                   Background="{atom:SharedTokenResource ColorBgLayout}">
+                            <Border Padding="12">
+                                <StackPanel Spacing="4">
+                                    <atom:TextBlock Text="Main Canvas" FontWeight="SemiBold" FontSize="12" />
+                                    <atom:TextBlock Text="Drag handles to preview lazy resize boundary." FontSize="12" TextWrapping="Wrap" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                        <DockPanel atom:Splitter.DefaultSize="110"
+                                   atom:Splitter.MinSize="80"
+                                   Background="{atom:SharedTokenResource ColorBgContainer}">
+                            <Border Padding="12">
+                                <StackPanel Spacing="4">
+                                    <atom:TextBlock Text="Inspector" FontWeight="SemiBold" FontSize="12" />
+                                    <atom:TextBlock Text="Min 80 DIP" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </atom:Splitter>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

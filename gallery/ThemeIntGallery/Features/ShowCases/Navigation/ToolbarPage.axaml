@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ToolbarPage"
+             x:DataType="local:ToolbarPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ToolbarStripTemplate" x:DataType="local:ToolbarPageViewModel">
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" atom:ToolTip.Tip="Refresh (⌘R)" Command="{Binding InvokeActionCommand}" CommandParameter="Refresh" />
+                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralFilter}" atom:ToolTip.Tip="Filter" Command="{Binding InvokeActionCommand}" CommandParameter="Filter" />
+                <atom:Separator Orientation="Vertical" Margin="2,0" />
+                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralCopy}" atom:ToolTip.Tip="Copy" Command="{Binding InvokeActionCommand}" CommandParameter="Copy" />
+                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" atom:ToolTip.Tip="Settings" Command="{Binding InvokeActionCommand}" CommandParameter="Settings" />
+                <atom:DropdownButton SizeType="Small" ButtonType="Text" IsShowOpenIndicator="False" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralMoreVertical}" atom:ToolTip.Tip="More">
+                    <atom:DropdownButton.DropdownFlyout>
+                        <atom:MenuFlyout>
+                            <atom:MenuItem Header="Customize Toolbar..." Command="{Binding InvokeActionCommand}" CommandParameter="Customize Toolbar..." />
+                            <atom:MenuItem Header="Reset Toolbar Layout" Command="{Binding InvokeActionCommand}" CommandParameter="Reset Toolbar Layout" />
+                        </atom:MenuFlyout>
+                    </atom:DropdownButton.DropdownFlyout>
+                </atom:DropdownButton>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Toolbar"
+                    Category="Int UI · Navigation"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Horizontal, vertical, and floating toolbars with Int icon buttons, separators, dropdowns, and inline search."
+                    Description="Dual-theme toolbar icon hover/pressed rhythm, separators, dropdowns, and tool window / dialog examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes (Light &amp; Dark Toolbar)"
+                                 Description="Compact 26px toolbar action strip with subtle hover/pressed background fills."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <controls:DualThemeShowcase Orientation="Horizontal"
+                                                    ShowcaseTemplate="{StaticResource ToolbarStripTemplate}" />
+                        <atom:TextBlock Text="{Binding LastActionText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content Variations"
+                                 Description="Toolbar with separators, text buttons, dropdowns, inline search field, and floating elevation."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" Content="Reload" Command="{Binding InvokeActionCommand}" CommandParameter="Reload" />
+                            <atom:DropdownButton SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Content="{Binding ActiveScope}">
+                                <atom:DropdownButton.DropdownFlyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="All Projects" Command="{Binding SelectScopeCommand}" CommandParameter="All" />
+                                        <atom:MenuItem Header="Open Files" Command="{Binding SelectScopeCommand}" CommandParameter="Open Files" />
+                                        <atom:MenuItem Header="Changed Files" Command="{Binding SelectScopeCommand}" CommandParameter="Changed" />
+                                    </atom:MenuFlyout>
+                                </atom:DropdownButton.DropdownFlyout>
+                            </atom:DropdownButton>
+                            <atom:Separator Orientation="Vertical" />
+                            <atom:SearchEdit Width="170" SizeType="Small" VerticalAlignment="Center" PlaceholderText="Filter..." IsAllowClear="True" />
+                        </StackPanel>
+
+                        <Border Background="{atom:SharedTokenResource ColorBgElevated}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                BorderThickness="1"
+                                BoxShadow="{atom:SharedTokenResource BoxShadowsTertiary}"
+                                CornerRadius="6"
+                                Padding="6,4"
+                                HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralCopy}" atom:ToolTip.Tip="Copy" Command="{Binding InvokeActionCommand}" CommandParameter="Floating Copy" />
+                                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSearch}" atom:ToolTip.Tip="Find Usages" Command="{Binding InvokeActionCommand}" CommandParameter="Find Usages" />
+                                <atom:Separator Orientation="Vertical" Margin="2,0" />
+                                <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" atom:ToolTip.Tip="Configure Floating Toolbar" Command="{Binding InvokeActionCommand}" CommandParameter="Configure Floating Toolbar" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Examples (Vertical &amp; Tool Window Bar)"
+                                 Description="Vertical tool window gutter toolbar paired with a framed table action header."
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="4">
+                            <StackPanel Spacing="4">
+                                <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" atom:ToolTip.Tip="Refresh Gutter" Command="{Binding InvokeActionCommand}" CommandParameter="Gutter Refresh" />
+                                <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralFilter}" atom:ToolTip.Tip="Filter Gutter" Command="{Binding InvokeActionCommand}" CommandParameter="Gutter Filter" />
+                                <atom:Separator Margin="2,2" />
+                                <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" atom:ToolTip.Tip="Gutter Settings" Command="{Binding InvokeActionCommand}" CommandParameter="Gutter Settings" />
+                            </StackPanel>
+                        </Border>
+                        <controls:RoundedFrame Grid.Column="1"
+                                               Background="{atom:SharedTokenResource ColorBgContainer}"
+                                               BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                               BorderThickness="1"
+                                               CornerRadius="6">
+                            <StackPanel>
+                                <Border Padding="8,5" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,0,0,1">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <atom:TextBlock Text="Project" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                                            <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" atom:ToolTip.Tip="Refresh Project" Command="{Binding InvokeActionCommand}" CommandParameter="Project Refresh" />
+                                            <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" atom:ToolTip.Tip="Project Options" Command="{Binding InvokeActionCommand}" CommandParameter="Project Options" />
+                                            <atom:Button SizeType="Small" ButtonType="Text" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralMoreVertical}" atom:ToolTip.Tip="More Options" Command="{Binding InvokeActionCommand}" CommandParameter="More Project Options" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <Border Padding="12,10">
+                                    <atom:TextBlock Text="Tool window header toolbar aligns 16px Int icons on a single 34px bar."
+                                                    TextWrapping="Wrap"
+                                                    Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                </Border>
+                            </StackPanel>
+                        </controls:RoundedFrame>
+                    </Grid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.SplitButtonPage"
+             x:DataType="local:SplitButtonPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="SplitButton"
+                    Category="Int UI · General"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Dual-zone action button with inset 1px divider and independent flyout menu trigger."
+                    Description="Verify primary vs secondary click zones, inset inner separator contrast, flyout gap, and disabled states."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Default, Primary &amp; Danger Split Buttons"
+                                 Description="Two-zone split actions with subtle inset separator on solid surfaces."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:SplitButton Name="SplitButtonSample" Content="Build Project" Command="{Binding InvokePrimaryCommand}" CommandParameter="Build Project">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Rebuild Solution" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Rebuild Solution" />
+                                    <atom:MenuItem Header="Clean Outputs" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Clean Outputs" />
+                                    <atom:MenuItem Header="Publish NativeAOT" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Publish NativeAOT" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                        <atom:SplitButton IsPrimaryButtonType="True" Content="Deploy Release" Command="{Binding InvokePrimaryCommand}" CommandParameter="Deploy Release">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Deploy to Staging" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Deploy to Staging" />
+                                    <atom:MenuItem Header="Deploy to Production" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Deploy to Production" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                        <atom:SplitButton IsPrimaryButtonType="True" IsDanger="True" Content="Purge Cache" Command="{Binding InvokePrimaryCommand}" CommandParameter="Purge Cache">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Invalidate Indices" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Invalidate Indices" />
+                                    <atom:MenuItem Header="Clear NuGet Cache" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Clear NuGet Cache" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Sizes &amp; Icon Integration"
+                                 Description="Large, Middle, and Small (Slim) split buttons paired with Int icons."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:SplitButton SizeType="Large"
+                                          IsPrimaryButtonType="True"
+                                          Icon="{inticons:IntIconProvider Kind=BuildBuild}"
+                                          Content="Build"
+                                          Command="{Binding InvokePrimaryCommand}"
+                                          CommandParameter="Build">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Build Debug" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Build Debug" />
+                                    <atom:MenuItem Header="Build Release" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Build Release" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                        <atom:SplitButton SizeType="Middle"
+                                          Icon="{inticons:IntIconProvider Kind=RunRun}"
+                                          Content="Run Tests"
+                                          Command="{Binding InvokePrimaryCommand}"
+                                          CommandParameter="Run Tests">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Run Unit Tests" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Run Unit Tests" />
+                                    <atom:MenuItem Header="Run With Coverage" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Run With Coverage" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                        <atom:SplitButton SizeType="Small"
+                                          Icon="{inticons:IntIconProvider Kind=VcsCommit}"
+                                          Content="Commit"
+                                          Command="{Binding InvokePrimaryCommand}"
+                                          CommandParameter="Commit">
+                            <atom:SplitButton.Flyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Commit &amp; Push" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Commit &amp; Push" />
+                                    <atom:MenuItem Header="Amend Last Commit" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Amend Last Commit" />
+                                </atom:MenuFlyout>
+                            </atom:SplitButton.Flyout>
+                        </atom:SplitButton>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Interactive Hit Regions &amp; Disabled States"
+                                 Description="Click the main action vs chevron arrow to inspect independent feedback alongside disabled buttons."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+                            <atom:SplitButton IsPrimaryButtonType="True"
+                                              Content="Run Active Configuration"
+                                              Command="{Binding InvokePrimaryCommand}"
+                                              CommandParameter="Run Active Configuration">
+                                <atom:SplitButton.Flyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="Run Debug · net10.0" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Run Debug · net10.0" />
+                                        <atom:MenuItem Header="Run Release · net10.0" Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Run Release · net10.0" />
+                                        <atom:MenuSeparator />
+                                        <atom:MenuItem Header="Edit Configurations..." Command="{Binding InvokeFlyoutItemCommand}" CommandParameter="Edit Configurations..." />
+                                    </atom:MenuFlyout>
+                                </atom:SplitButton.Flyout>
+                            </atom:SplitButton>
+                            <atom:SplitButton Content="Secondary Disabled" IsEnabled="False" />
+                            <atom:SplitButton IsPrimaryButtonType="True" Content="Primary Disabled" IsEnabled="False" />
+                        </WrapPanel>
+                        <atom:TextBlock Name="SplitActionStatus"
+                                        Text="{Binding LastActionText}"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

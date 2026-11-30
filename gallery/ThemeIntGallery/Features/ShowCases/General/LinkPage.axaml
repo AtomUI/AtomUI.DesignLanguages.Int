@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.LinkPage"
+             x:DataType="local:LinkPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="LinkStatesTemplate" x:DataType="local:LinkPageViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                    <atom:HyperLinkButton Content="Default"
+                                          Command="{Binding InvokeActionCommand}"
+                                          CommandParameter="Default action link clicked." />
+                    <atom:HyperLinkButton Content="External"
+                                          Icon="{inticons:IntIconProvider Kind=IdeExternalLink}"
+                                          NavigateUri="https://atomui.net" />
+                    <atom:DropdownButton ButtonType="Link" Content="Dropdown">
+                        <atom:DropdownButton.DropdownFlyout>
+                            <atom:MenuFlyout>
+                                <atom:MenuItem Header="Configure SDK..." Command="{Binding InvokeActionCommand}" CommandParameter="Dropdown link selected: Configure SDK..." />
+                                <atom:MenuItem Header="Download Sources" Command="{Binding InvokeActionCommand}" CommandParameter="Dropdown link selected: Download Sources" />
+                                <atom:MenuItem Header="Open Documentation" Command="{Binding InvokeActionCommand}" CommandParameter="Dropdown link selected: Open Documentation" />
+                            </atom:MenuFlyout>
+                        </atom:DropdownButton.DropdownFlyout>
+                    </atom:DropdownButton>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                    <atom:HyperLinkButton Content="Disabled" IsEnabled="False" />
+                    <atom:HyperLinkButton Content="External" Icon="{inticons:IntIconProvider Kind=IdeExternalLink}" IsEnabled="False" />
+                    <atom:DropdownButton ButtonType="Link" Content="Dropdown" IsEnabled="False" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Link"
+                    Category="Int UI · General"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Default action links, external navigation links, and dropdown links in Int Light (#315FBD) and Int Dark (#548AF7)."
+                    Description="Dual-theme Active/Hovered/Disabled states, live dropdown menus, and contextual banner/notification examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Hover links to inspect underline reveal, click Dropdown links to open live menus, and compare Light #315FBD vs Dark #548AF7."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <controls:DualThemeShowcase Orientation="Horizontal"
+                                                    ShowcaseTemplate="{StaticResource LinkStatesTemplate}" />
+                        <atom:TextBlock Name="LinkActionStatusText"
+                                        Text="{Binding StatusText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content Variations"
+                                 Description="Action link, external documentation link, and link with inline dropdown menu options."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <atom:HyperLinkButton Content="Configure SDK..."
+                                                  Command="{Binding InvokeActionCommand}"
+                                                  CommandParameter="Opened Configure SDK dialog." />
+                            <atom:TextBlock Text="Triggers an in-app action or dialog" VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <atom:HyperLinkButton Content="Int UI Guidelines"
+                                                  Icon="{inticons:IntIconProvider Kind=IdeExternalLink}"
+                                                  NavigateUri="https://plugins.jetbrains.com/docs/intellij/ui-guidelines-welcome.html" />
+                            <atom:TextBlock Text="Navigates to an external web resource" VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <atom:DropdownButton ButtonType="Link" Content="More actions">
+                                <atom:DropdownButton.DropdownFlyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="Download JDK 21..." Command="{Binding InvokeActionCommand}" CommandParameter="More actions selected: Download JDK 21..." />
+                                        <atom:MenuItem Header="Add SDK from disk..." Command="{Binding InvokeActionCommand}" CommandParameter="More actions selected: Add SDK from disk..." />
+                                        <atom:MenuItem Header="Project Structure..." Command="{Binding InvokeActionCommand}" CommandParameter="More actions selected: Project Structure..." />
+                                    </atom:MenuFlyout>
+                                </atom:DropdownButton.DropdownFlyout>
+                            </atom:DropdownButton>
+                            <atom:TextBlock Text="Link with options popup" VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Examples (Banner &amp; Notification)"
+                                 Description="Links used as inline actions inside real AtomUI Alert banners and dark NotificationCard balloons."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <atom:Alert Type="Info" IsShowIcon="True" Message="Interactive lesson available">
+                            <atom:Alert.ExtraAction>
+                                <atom:HyperLinkButton Content="Open lesson"
+                                                      Command="{Binding InvokeActionCommand}"
+                                                      CommandParameter="Opened interactive Int UI lesson." />
+                            </atom:Alert.ExtraAction>
+                        </atom:Alert>
+                        <ItemsControl ItemsSource="{Binding NotificationCards}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:LinkNotificationExampleItem">
+                                    <atom:NotificationCard Width="NaN"
+                                                           HorizontalAlignment="Stretch"
+                                                           NotificationType="{Binding Type}"
+                                                           Title="{Binding Title}"
+                                                           Content="{Binding Description}"
+                                                           NotificationClosed="HandleNotificationCardClosed">
+                                        <atom:NotificationCard.Actions>
+                                            <atom:ThemeConfigProvider Config="{x:Static controls:GalleryThemeConfigs.DarkSurface}">
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <atom:HyperLinkButton Content="View commits" Padding="0" Command="{Binding ViewCommitsCommand}" />
+                                                    <atom:HyperLinkButton Content="Configure" Padding="0" Command="{Binding ConfigureCommand}" />
+                                                </StackPanel>
+                                            </atom:ThemeConfigProvider>
+                                        </atom:NotificationCard.Actions>
+                                    </atom:NotificationCard>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <atom:Button SizeType="Small"
+                                     HorizontalAlignment="Left"
+                                     Content="Restore Notification Card"
+                                     IsVisible="{Binding CanRestoreNotification}"
+                                     Command="{Binding RestoreNotificationCommand}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

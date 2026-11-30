@@ -1,0 +1,116 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gallery="https://atomui.net/design-languages/int/gallery"
+             xmlns:workspaceviews="using:ThemeIntGallery.Workspace.Views"
+             xmlns:viewModels="using:ThemeIntGallery.Workspace.ViewModels"
+             x:Class="ThemeIntGallery.Workspace.Views.WorkspaceWindow"
+             x:DataType="viewModels:WorkspaceWindowViewModel"
+             Icon="/Assets/gallery-logo.png"
+             Title="{x:Null}"
+             IsPinCaptionButtonVisible="True"
+             IsFullScreenCaptionButtonVisible="True"
+             WindowState="Normal"
+             WindowStartupLocation="CenterScreen"
+             Height="900"
+             MinHeight="720"
+             Width="1300"
+             MinWidth="1040">
+    <atom:Window.Resources>
+        <atom:Menu x:Key="WorkspaceTitleBarMenu">
+            <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemSettings}">
+                <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemWindowOptions}">
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableFullScreen}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.FullScreen}" />
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnablePin}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.Pin}" />
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableMinimize}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.Minimize}" />
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableMaximize}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.Maximize}" />
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableMove}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.Move}" />
+                    <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemEnableResize}"
+                                   ToggleType="CheckBox"
+                                   IsChecked="True"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.Resize}" />
+                </atom:MenuItem>
+            </atom:MenuItem>
+            <atom:MenuItem Name="ThemeMenuRoot"
+                           Header="{gallery:WorkspaceWindowLangResource MenuItemTheme}">
+                <atom:MenuItem Name="BrandColorMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemBrandColor}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.BrandColor}" />
+                <atom:MenuItem Name="NeutralColorMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemNeutralColor}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.NeutralColor}" />
+                <atom:MenuSeparator />
+                <atom:MenuItem Name="AppearanceMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemAppearance}">
+                    <atom:MenuItem Name="LightModeMenuItem"
+                                   Header="{gallery:WorkspaceWindowLangResource MenuItemLightMode}"
+                                   ToggleType="Radio"
+                                   GroupName="ThemeAppearance"
+                                   IsChecked="{Binding IsLightAppearanceMode}"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.LightMode}" />
+                    <atom:MenuItem Name="DarkModeMenuItem"
+                                   Header="{gallery:WorkspaceWindowLangResource MenuItemDarkMode}"
+                                   ToggleType="Radio"
+                                   GroupName="ThemeAppearance"
+                                   IsChecked="{Binding IsDarkAppearanceMode}"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.DarkMode}" />
+                    <atom:MenuItem Name="FollowSystemMenuItem"
+                                   Header="{gallery:WorkspaceWindowLangResource MenuItemFollowSystem}"
+                                   ToggleType="Radio"
+                                   GroupName="ThemeAppearance"
+                                   IsChecked="{Binding IsSystemAppearanceMode}"
+                                   Tag="{x:Static workspaceviews:WindowMenuItemKind.FollowSystem}" />
+                </atom:MenuItem>
+                <atom:MenuItem Name="CompactModeMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemCompactMode}"
+                               ToggleType="CheckBox"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.Compact}" />
+                <atom:MenuItem Name="OtherThemesMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemOtherThemes}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.OtherThemes}" />
+                <atom:MenuItem Name="EnableMotionMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemEnableMotion}"
+                               ToggleType="CheckBox"
+                               IsChecked="False"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.Motion}" />
+                <atom:MenuItem Name="EnableWaveSpiritMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemEnableWaveSpirit}"
+                               ToggleType="CheckBox"
+                               IsChecked="False"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.WaveSpirit}" />
+            </atom:MenuItem>
+            <atom:MenuItem Header="{gallery:WorkspaceWindowLangResource MenuItemLanguage}">
+                <atom:MenuItem Header="English"
+                               ToggleType="Radio"
+                               IsChecked="{Binding IsEnUS}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.LanguageEnUS}" />
+                <atom:MenuItem Header="简体中文"
+                               ToggleType="Radio"
+                               IsChecked="{Binding IsZhCN}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.LanguageZhCN}" />
+            </atom:MenuItem>
+        </atom:Menu>
+    </atom:Window.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <Border Name="TitleBarBottomSeparator"
+                Height="1"
+                Background="{atom:SharedTokenResource ColorBorderSecondary}"
+                IsHitTestVisible="False" />
+        <Grid Name="ShellHost" Grid.Row="1" />
+    </Grid>
+</atom:Window>

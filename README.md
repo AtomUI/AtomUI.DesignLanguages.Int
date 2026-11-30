@@ -22,7 +22,7 @@ Applications reference the value packages for the control packages they enable, 
 Run the desktop Gallery from the repository root.
 
 ```sh
-dotnet run --project gallery/IntGallery.Desktop
+dotnet run --project gallery/ThemeIntGallery.Desktop
 ```
 
 The Gallery provides an overview, 3 Design Basics pages (Colors, Typography & Fonts, Spacing & Tokens), 12 focused component Showcase pages anchored to Figma Int UI Kit (`6222:73687`), a categorized Icons catalog following `MaterialIconsPackages` (`955:20814`), and community/attribution links. It uses the published AtomUI Ant Design theme while the Int language and control values are being implemented.

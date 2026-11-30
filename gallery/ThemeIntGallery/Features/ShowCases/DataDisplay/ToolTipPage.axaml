@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ToolTipPage"
+             x:DataType="local:ToolTipPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ToolTipTriggerTemplate">
+            <StackPanel Spacing="12">
+                <atom:ArrowDecoratedBox IsArrowVisible="False"
+                                        Background="{atom:SharedTokenResource ColorBgSpotlight}"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Padding="8,8"
+                                        HorizontalAlignment="Left"
+                                        atom:ToolTip.Tip="Real AtomUI ToolTip uses the spotlight dark surface across Light and Dark.">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <atom:TextBlock Text="Build Solution" Foreground="{atom:SharedTokenResource ColorTextLightSolid}" />
+                        <atom:TextBlock Text="⌘F9" Foreground="{atom:SharedTokenResource ColorTextLightSolid}" Opacity="0.65" />
+                    </StackPanel>
+                </atom:ArrowDecoratedBox>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="Hover Standard ToolTip" atom:ToolTip.Tip="Build Solution (⌘F9)" Click="HandleToggleButtonToolTipClick" />
+                    <atom:Button ButtonType="Primary" Content="Hover Action Hint" atom:ToolTip.Tip="Run verification checks against the active Int theme." Click="HandleToggleButtonToolTipClick" />
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="GotItWalkthroughTemplate" x:DataType="local:OnboardingWalkthroughViewModel">
+            <Border Background="{atom:SharedTokenResource ColorBgSpotlight}"
+                    BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16,12"
+                    BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}">
+                <StackPanel Spacing="8">
+                    <atom:TextBlock Text="{Binding Title}" Foreground="{atom:SharedTokenResource ColorTextLightSolid}" FontWeight="SemiBold" />
+                    <atom:TextBlock Text="{Binding Body}" Foreground="{atom:SharedTokenResource ColorTextLightSolid}" Opacity="0.85" TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                        <atom:TextBlock Text="{Binding StepCounterText}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextLightSolid}" Opacity="0.65" VerticalAlignment="Center" />
+                        <atom:Button Grid.Column="1" SizeType="Small" ButtonType="Primary" Content="{Binding ButtonText}" Command="{Binding AdvanceCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Tooltip"
+                    Category="Int UI · Data Display"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Standard dark Tooltip (#27282E Light / #393B40 Dark), Editor diagnostic tooltips, and Got It onboarding callouts."
+                    Description="Live hover &amp; toggleable AtomUI ToolTips, interactive Editor quick-fix diagnostics, and real AtomUI Tour / Got It onboarding."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Name="ToolTipThemesCard"
+                                 Title="Tooltip Themes &amp; Live Triggers (Light &amp; Dark)"
+                                 Description="#27282E (Light) / #393B40 (Dark) dark surface with white label and muted shortcut text; hover or click buttons to toggle live ToolTip."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource ToolTipTriggerTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Name="EditorDiagnosticsCard"
+                                 Title="Tooltip: Editor (Error / Warning / Info / Success)"
+                                 Description="Interactive diagnostic editor tooltips with clickable quick-fix actions and live dropdown menu."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <Border Background="{atom:SharedTokenResource ColorErrorBg}" BorderBrush="{atom:SharedTokenResource ColorErrorBorder}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel Spacing="4">
+                                <atom:TextBlock Name="ErrorDiagnosticTitle" Text="{Binding ErrorDiagnosticTitle}" />
+                                <atom:HyperLinkButton Name="ErrorQuickFixLink" Content="{Binding ErrorQuickFixLabel}" Padding="0" Command="{Binding ToggleErrorQuickFixCommand}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{atom:SharedTokenResource ColorWarningBg}" BorderBrush="{atom:SharedTokenResource ColorWarningBorder}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel Spacing="4">
+                                <atom:TextBlock Text="{Binding WarningDiagnosticTitle}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <atom:HyperLinkButton Content="Inspect Compact mode rule" Padding="0" Command="{Binding InspectCompactRuleCommand}" />
+                                    <atom:TextBlock Text="·" Foreground="{atom:SharedTokenResource ColorTextTertiary}" VerticalAlignment="Center" />
+                                    <atom:DropdownButton ButtonType="Link" SizeType="Small" Content="More actions (⌥⇧⏎)">
+                                        <atom:DropdownButton.DropdownFlyout>
+                                            <atom:MenuFlyout>
+                                                <atom:MenuItem Header="Remove unused parameter 'density'" Command="{Binding ApplyWarningActionCommand}" CommandParameter="Remove unused parameter 'density'" />
+                                                <atom:MenuItem Header="Suppress warning for method" Command="{Binding ApplyWarningActionCommand}" CommandParameter="Suppress warning for method" />
+                                                <atom:MenuItem Header="Reset diagnostics" Command="{Binding ResetDiagnosticsCommand}" />
+                                            </atom:MenuFlyout>
+                                        </atom:DropdownButton.DropdownFlyout>
+                                    </atom:DropdownButton>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{atom:SharedTokenResource ColorSuccessBg}" BorderBrush="{atom:SharedTokenResource ColorSuccessBorder}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <atom:TextBlock Text="{Binding DiagnosticSummaryText}" />
+                        </Border>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Name="GotItCard"
+                                 Title="Tooltip: Got It &amp; Live Guided Tour"
+                                 Description="Interactive 3-step Got It onboarding callouts across Light &amp; Dark plus a live AtomUI Tour overlay launcher."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <atom:Button Name="StartGuidedTourButton"
+                                     ButtonType="Primary"
+                                     SizeType="Small"
+                                     HorizontalAlignment="Left"
+                                     Content="Start Live Guided Tour (AtomUI Tour)"
+                                     Command="{Binding StartLiveTourCommand}" />
+                        <controls:DualThemeShowcase Orientation="Vertical"
+                                                    PanePadding="14"
+                                                    ShowcaseTemplate="{StaticResource GotItWalkthroughTemplate}"
+                                                    LightDataContext="{Binding LightWalkthrough}"
+                                                    DarkDataContext="{Binding DarkWalkthrough}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+
+        <atom:Tour Name="LiveGotItTour"
+                   IsOpen="{Binding IsLiveTourOpen, Mode=TwoWay}">
+            <atom:TourStep Target="{Binding #ToolTipThemesCard}"
+                           Title="Live ToolTip Surfaces"
+                           Description="Hover or click either button to inspect dark spotlight ToolTips (#27282E Light / #393B40 Dark)." />
+            <atom:TourStep Target="{Binding #EditorDiagnosticsCard}"
+                           Title="Interactive Editor Diagnostics"
+                           Description="Apply quick fixes in place or open the inspection action dropdown menu." />
+            <atom:TourStep Target="{Binding #StartGuidedTourButton}"
+                           Title="Onboarding Complete"
+                           Description="AtomUI Tour renders guided multi-step callouts natively inside the window overlay layer." />
+        </atom:Tour>
+    </Grid>
+</UserControl>

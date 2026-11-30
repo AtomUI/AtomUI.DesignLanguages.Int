@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="ThemeIntGallery.Localization.IconCatalogPageLangResourceKind">
+    <unit id="SearchPlaceholder"><segment><source>Search Int UI icons by name...</source></segment></unit>
+    <unit id="EmptyTitle"><segment><source>No matching icons</source></segment></unit>
+    <unit id="EmptyDescription"><segment><source>Try a different keyword or switch icon style.</source></segment></unit>
+    <unit id="ResultsFormat"><segment><source>{0:N0} icons</source></segment></unit>
+    <unit id="IconCopied"><segment><source>&lt;{0} /&gt; copied 🎉</source></segment></unit>
+  </file>
+</xliff>

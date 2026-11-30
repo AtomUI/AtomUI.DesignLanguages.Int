@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:showcases="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.SeparatorPage"
+             x:DataType="showcases:SeparatorPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Separator"
+                    Category="Int UI · Layout"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="1px hairline horizontal group headers, dashed/dotted dividers, and vertical toolbar separators."
+                    Description="Verify Int group header typography, left/center/right title alignment, hairline rail tone, and vertical toolbar spacing."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Group Header Titles"
+                                 Description="Int title + horizontal 1px hairline rail across Left, Center, Right, and Plain styles."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:Separator Title="Build &amp; Deployment" TitlePosition="Left" />
+                        <atom:TextBlock Text="Left-aligned SemiBold group header used in Int preferences and inspector panes."
+                                        TextWrapping="Wrap"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:Separator Title="Diagnostics" TitlePosition="Center" />
+                        <atom:Separator Title="Metadata" TitlePosition="Right" />
+                        <atom:Separator Title="Plain Caption" TitlePosition="Left" IsPlain="True" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Line Variants &amp; Block Margins"
+                                 Description="Solid, Dashed, and Dotted hairlines across Small, Middle, and Large density margins."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="6">
+                        <atom:TextBlock Text="Solid (Default · Middle)" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:Separator Variant="Solid" SizeType="Middle" />
+                        <atom:TextBlock Text="Dashed (Small)" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:Separator Variant="Dashed" SizeType="Small" />
+                        <atom:TextBlock Text="Dotted (Large)" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:Separator Variant="Dotted" SizeType="Large" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Vertical Toolbar &amp; Inline Separators"
+                                 Description="Vertical hairline group dividers inside an Int toolbar action strip and inline text row."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="8,6"
+                                HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=BuildBuild}" AutomationProperties.Name="Build" atom:ToolTip.Tip="Build Project" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Build Project." />
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=RunRun}" AutomationProperties.Name="Run" atom:ToolTip.Tip="Run Configuration" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Run Configuration." />
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=RunDebug}" AutomationProperties.Name="Debug" atom:ToolTip.Tip="Debug Configuration" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Debug Configuration." />
+                                <atom:Separator Orientation="Vertical" VerticalAlignment="Stretch" Margin="2,0" />
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSearch}" AutomationProperties.Name="Search" atom:ToolTip.Tip="Search Everywhere" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Search Everywhere." />
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralFilter}" AutomationProperties.Name="Filter" atom:ToolTip.Tip="Toggle Filter" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Toggle Filter." />
+                                <atom:Separator Orientation="Vertical" VerticalAlignment="Stretch" Margin="2,0" />
+                                <atom:Button ButtonType="Text" SizeType="Small" VerticalAlignment="Center" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" AutomationProperties.Name="Settings" atom:ToolTip.Tip="Settings" Command="{Binding InvokeActionCommand}" CommandParameter="Toolbar action triggered: Settings." />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                            <atom:HyperLinkButton Content="Overview" VerticalAlignment="Center" Command="{Binding InvokeActionCommand}" CommandParameter="Inline link selected: Overview." />
+                            <atom:Separator Orientation="Vertical" />
+                            <atom:HyperLinkButton Content="Token Contract" VerticalAlignment="Center" Command="{Binding InvokeActionCommand}" CommandParameter="Inline link selected: Token Contract." />
+                            <atom:Separator Orientation="Vertical" />
+                            <atom:HyperLinkButton Content="Release Notes" VerticalAlignment="Center" Command="{Binding InvokeActionCommand}" CommandParameter="Inline link selected: Release Notes." />
+                        </StackPanel>
+                        <atom:TextBlock Name="SeparatorStatusText"
+                                        Text="{Binding ActionStatusText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

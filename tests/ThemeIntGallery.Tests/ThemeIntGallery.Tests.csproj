@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <IsPackable>false</IsPackable>
+        <RootNamespace>ThemeIntGallery.Tests</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Headless" />
+        <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
+        <PackageReference Include="AtomUI.Generator"
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"
+                          PrivateAssets="all" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="Shouldly" />
+        <PackageReference Include="xunit.v3" />
+        <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../gallery/ThemeIntGallery/ThemeIntGallery.csproj" />
+        <ProjectReference Include="../../src/AtomUI.DesignLanguages.Int/AtomUI.DesignLanguages.Int.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Controls.Themes.Int/AtomUI.Controls.Themes.Int.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Desktop.Controls.Themes.Int/AtomUI.Desktop.Controls.Themes.Int.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Desktop.Controls.ColorPicker.Themes.Int/AtomUI.Desktop.Controls.ColorPicker.Themes.Int.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Desktop.Controls.DataGrid.Themes.Int/AtomUI.Desktop.Controls.DataGrid.Themes.Int.csproj" />
+    </ItemGroup>
+</Project>

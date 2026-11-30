@@ -1,0 +1,177 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.MenuPage"
+             x:DataType="local:MenuPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ContextMenuSurfaceTemplate" x:DataType="local:MenuPageViewModel">
+            <Border CornerRadius="{atom:PopupTokenResource PopupCornerRadius}"
+                    BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}"
+                    HorizontalAlignment="Center">
+                <atom:MenuFlyoutPresenter IsArrowVisible="False" Width="260">
+                    <atom:MenuItem Header="Find Usages"
+                                   Icon="{inticons:IntIconProvider Kind=GeneralSearch}"
+                                   InputGesture="Alt+F7"
+                                   Command="{Binding InvokeCommand}"
+                                   CommandParameter="Find Usages" />
+                    <atom:MenuItem Header="Refactor" Icon="{inticons:IntIconProvider Kind=ActionsReformatCode}">
+                        <atom:MenuItem Header="Rename..."
+                                       InputGesture="Shift+F6"
+                                       Command="{Binding InvokeCommand}"
+                                       CommandParameter="Refactor → Rename..." />
+                        <atom:MenuItem Header="Extract Method..."
+                                       InputGesture="Ctrl+Alt+M"
+                                       Command="{Binding InvokeCommand}"
+                                       CommandParameter="Refactor → Extract Method..." />
+                        <atom:MenuItem Header="Inline Variable..."
+                                       InputGesture="Ctrl+Alt+N"
+                                       Command="{Binding InvokeCommand}"
+                                       CommandParameter="Refactor → Inline Variable..." />
+                    </atom:MenuItem>
+                    <atom:MenuSeparator />
+                    <atom:MenuItem Header="Settings..."
+                                   Icon="{inticons:IntIconProvider Kind=GeneralSettings}"
+                                   InputGesture="Ctrl+Alt+S"
+                                   Command="{Binding InvokeCommand}"
+                                   CommandParameter="Settings..." />
+                    <atom:MenuItem Header="Disabled Action" IsEnabled="False" />
+                </atom:MenuFlyoutPresenter>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Context Menu &amp; Menu Bar"
+                    Category="Int UI · Navigation"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Desktop Menu bar and ContextMenu with icons, right-aligned shortcut column, submenus, and checkable items."
+                    Description="Live interactive Light/Dark MenuFlyoutPresenter surfaces, right-click ContextMenu with shortcuts &amp; submenus, and desktop Menu bar."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes (Light &amp; Dark Context Menu)"
+                                 Description="Live interactive MenuFlyoutPresenter controls in Light and Dark: hover items, expand Refactor submenu, and click any action."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <controls:DualThemeShowcase Orientation="Horizontal"
+                                                    ShowcaseTemplate="{StaticResource ContextMenuSurfaceTemplate}" />
+                        <atom:TextBlock Name="DualThemeMenuFeedbackText"
+                                        Text="{Binding LastCommandText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="ContextMenu with Shortcuts &amp; Submenus"
+                                 Description="Right-click to verify icons, right-aligned InputGesture column, nested submenu, checkbox toggle, danger, and disabled items."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                            BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="18">
+                        <Border.ContextMenu>
+                            <atom:ContextMenu>
+                                <atom:MenuItem Header="Find Usages" Icon="{inticons:IntIconProvider Kind=GeneralSearch}" InputGesture="Alt+F7" Command="{Binding InvokeCommand}" CommandParameter="Find Usages" />
+                                <atom:MenuItem Header="Refactor" Icon="{inticons:IntIconProvider Kind=ActionsReformatCode}">
+                                    <atom:MenuItem Header="Rename..." InputGesture="Shift+F6" Command="{Binding InvokeCommand}" CommandParameter="Rename..." />
+                                    <atom:MenuItem Header="Extract Method..." InputGesture="Ctrl+Alt+M" Command="{Binding InvokeCommand}" CommandParameter="Extract Method..." />
+                                    <atom:MenuItem Header="Inline Variable..." InputGesture="Ctrl+Alt+N" Command="{Binding InvokeCommand}" CommandParameter="Inline Variable..." />
+                                </atom:MenuItem>
+                                <atom:MenuSeparator />
+                                <atom:MenuItem Header="Soft-Wrap" ToggleType="CheckBox" IsChecked="True" Command="{Binding InvokeCommand}" CommandParameter="Soft-Wrap" />
+                                <atom:MenuItem Header="Show Whitespace" ToggleType="CheckBox" Command="{Binding InvokeCommand}" CommandParameter="Show Whitespace" />
+                                <atom:MenuSeparator />
+                                <atom:MenuItem Header="Delete Permanently" IsDanger="True" Command="{Binding InvokeCommand}" CommandParameter="Delete Permanently" />
+                                <atom:MenuItem Header="Disabled Action" IsEnabled="False" />
+                            </atom:ContextMenu>
+                        </Border.ContextMenu>
+                        <StackPanel Spacing="6">
+                            <atom:TextBlock Text="Right-click this surface to open the Int ContextMenu"
+                                            FontWeight="SemiBold" />
+                            <atom:TextBlock Text="Includes icons, right-aligned shortcut gestures, nested submenus, checkable toggles, and separators."
+                                            TextWrapping="Wrap"
+                                            Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                    </Border>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Application Menu Bar"
+                                 Description="Top-level desktop menu bar with hover/selected pills, nested commands, and shortcuts."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="8,4">
+                        <atom:Menu>
+                            <atom:MenuItem Header="File">
+                                <atom:MenuItem Header="New Project..." Icon="{inticons:IntIconProvider Kind=GeneralAdd}" InputGesture="Ctrl+Shift+N" Command="{Binding InvokeCommand}" CommandParameter="New Project..." />
+                                <atom:MenuItem Header="Open Workspace..." Icon="{inticons:IntIconProvider Kind=NodesFolder}" InputGesture="Ctrl+O" Command="{Binding InvokeCommand}" CommandParameter="Open Workspace..." />
+                                <atom:MenuSeparator />
+                                <atom:MenuItem Header="Settings..." Icon="{inticons:IntIconProvider Kind=GeneralSettings}" InputGesture="Ctrl+Alt+S" Command="{Binding InvokeCommand}" CommandParameter="Settings..." />
+                            </atom:MenuItem>
+                            <atom:MenuItem Header="Navigate">
+                                <atom:MenuItem Header="Go to Class..." InputGesture="Ctrl+N" Command="{Binding InvokeCommand}" CommandParameter="Go to Class..." />
+                                <atom:MenuItem Header="Go to File..." InputGesture="Ctrl+Shift+N" Command="{Binding InvokeCommand}" CommandParameter="Go to File..." />
+                                <atom:MenuItem Header="Recent Files" InputGesture="Ctrl+E" Command="{Binding InvokeCommand}" CommandParameter="Recent Files" />
+                            </atom:MenuItem>
+                            <atom:MenuItem Header="Build">
+                                <atom:MenuItem Header="Build Solution" Icon="{inticons:IntIconProvider Kind=BuildBuild}" InputGesture="Ctrl+F9" Command="{Binding InvokeCommand}" CommandParameter="Build Solution" />
+                                <atom:MenuItem Header="Run" Icon="{inticons:IntIconProvider Kind=RunRun}" InputGesture="Shift+F10" Command="{Binding InvokeCommand}" CommandParameter="Run" />
+                                <atom:MenuItem Header="Debug" Icon="{inticons:IntIconProvider Kind=RunDebug}" InputGesture="Shift+F9" Command="{Binding InvokeCommand}" CommandParameter="Debug" />
+                            </atom:MenuItem>
+                        </atom:Menu>
+                    </Border>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Compact Menu Density &amp; Command Feedback"
+                                 Description="Small size menu bar for compact tool windows with live selection feedback."
+                                 BadgeText="Compact"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="8,4"
+                                HorizontalAlignment="Left">
+                            <atom:Menu SizeType="Small">
+                                <atom:MenuItem Header="VCS">
+                                    <atom:MenuItem Header="Commit..." Icon="{inticons:IntIconProvider Kind=VcsCommit}" Command="{Binding InvokeCommand}" CommandParameter="Commit..." />
+                                    <atom:MenuItem Header="Branches..." Icon="{inticons:IntIconProvider Kind=GeneralVcs}" Command="{Binding InvokeCommand}" CommandParameter="Branches..." />
+                                    <atom:MenuItem Header="Show Diff" Icon="{inticons:IntIconProvider Kind=VcsDiff}" Command="{Binding InvokeCommand}" CommandParameter="Show Diff" />
+                                </atom:MenuItem>
+                                <atom:MenuItem Header="View">
+                                    <atom:MenuItem Header="Compact Mode" ToggleType="CheckBox" Command="{Binding InvokeCommand}" CommandParameter="Compact Mode" />
+                                    <atom:MenuItem Header="Status Bar" ToggleType="CheckBox" IsChecked="True" Command="{Binding InvokeCommand}" CommandParameter="Status Bar" />
+                                </atom:MenuItem>
+                            </atom:Menu>
+                        </Border>
+                        <atom:TextBlock Name="LastMenuCommandText"
+                                        Text="{Binding LastCommandText}"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

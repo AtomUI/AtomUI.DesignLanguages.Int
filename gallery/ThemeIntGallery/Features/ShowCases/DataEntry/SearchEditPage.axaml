@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.SearchEditPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="SearchEdit"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Inline search and filter inputs, clear action, prefix and suffix adornments, and AutoComplete suggestions."
+                    Description="Verify search trigger alignment, clear button visibility, inline filter icons, and autocomplete popup filtering."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Search Field States (Light &amp; Dark)"
+                                 Description="28 DIP Search field across Default, Validated Error, and Disabled states in Light and Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="10">
+                                    <atom:SearchEdit Text="IntToken" PlaceholderText="Search..." IsAllowClear="True" />
+                                    <atom:SearchEdit Status="Error" Text="[invalid regex" IsAllowClear="True" />
+                                    <atom:SearchEdit PlaceholderText="Disabled search..." IsEnabled="False" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Search and Clearable Filter"
+                                 Description="Standard SearchEdit fields with inline clear button, labeled trigger, and disabled state."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:SearchEdit Name="SearchInputSample" PlaceholderText="Search files, symbols, or actions..." IsAllowClear="True" />
+                        <atom:SearchEdit Text="IntToken" PlaceholderText="Filter tokens..." SearchButtonText="Find" IsAllowClear="True" />
+                        <atom:SearchEdit PlaceholderText="Disabled search input..." IsEnabled="False" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Prefix, Suffix, and Compact Size"
+                                 Description="Inline leading filter icons, trailing syntax hints, and compact toolbar search height."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:SearchEdit PlaceholderText="Filter expression..." InnerLeftContent="{inticons:IntIconProvider Kind=GeneralFilter}" IsAllowClear="True" />
+                        <atom:LineEdit PlaceholderText="Regex scope filter" InnerLeftContent="{inticons:IntIconProvider Kind=GeneralSearch}" InnerRightContent=".*" IsAllowClear="True" />
+                        <atom:SearchEdit SizeType="Small" PlaceholderText="Compact toolbar search (24px)..." IsAllowClear="True" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="AutoComplete Suggestions"
+                                 Description="Type-ahead candidate popup sharing Int input geometry and keyboard highlight rows."
+                                 BadgeText="AutoComplete"
+                                 BadgeColor="blue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <atom:AutoComplete Grid.Column="0"
+                                           PlaceholderText="Type a token or package name..."
+                                           IsAllowClear="True"
+                                           HorizontalAlignment="Stretch">
+                            <atom:AutoComplete.Options>
+                                <atom:AutoCompleteOption Header="AtomUI.DesignLanguages.Int" />
+                                <atom:AutoCompleteOption Header="AtomUI.Desktop.Controls.Themes.Int" />
+                                <atom:AutoCompleteOption Header="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" />
+                                <atom:AutoCompleteOption Header="AtomUI.Desktop.Controls.DataGrid.Themes.Int" />
+                                <atom:AutoCompleteOption Header="AtomUI.Icons.Int" />
+                            </atom:AutoComplete.Options>
+                        </atom:AutoComplete>
+                        <atom:AutoComplete Grid.Column="1"
+                                           PlaceholderText="Disabled autocomplete..."
+                                           IsEnabled="False"
+                                           HorizontalAlignment="Stretch" />
+                    </Grid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.GroupBoxPage"
+             x:DataType="local:GroupBoxPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="GroupHeaderStatesTemplate">
+            <StackPanel Spacing="14">
+                <atom:Separator Title="UI Options" TitlePosition="Left" />
+                <atom:GroupBox HeaderTitle="Editor Behavior">
+                    <StackPanel Spacing="6">
+                        <atom:CheckBox Content="Show line numbers" IsChecked="True" />
+                        <atom:CheckBox Content="Highlight current line" IsChecked="True" />
+                    </StackPanel>
+                </atom:GroupBox>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Group Header"
+                    Category="Int UI · Layout"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Section headers with 1px Int separator rule (#EBECF0 Light / #393B40 Dark), expandable sections, and GroupBox frames."
+                    Description="Dual-theme States, interactive Content (Expandable, Reset layout link, Icon), and Settings Examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark Group Header)"
+                                 Description="Real AtomUI Separator group header and GroupBox across Light and Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource GroupHeaderStatesTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Expandable, With Link &amp; With Icon"
+                                 Description="Interactive Int UI composition and layout variations; click Reset layout to restore default states."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <atom:Expander Header="Advanced Settings" IsExpanded="{Binding IsAdvancedExpanded, Mode=TwoWay}">
+                            <StackPanel Spacing="6" Margin="0,6,0,0">
+                                <atom:CheckBox Content="Enable NativeAOT static token trimming" IsChecked="{Binding EnableTrimming, Mode=TwoWay}" />
+                                <atom:CheckBox Content="Log unresolved token diagnostics" IsChecked="{Binding LogDiagnostics, Mode=TwoWay}" />
+                            </StackPanel>
+                        </atom:Expander>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <inticons:GeneralSettings Width="16" Height="16" VerticalAlignment="Center" />
+                            <atom:Separator Grid.Column="1" Title="Accessibility" TitlePosition="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <atom:Separator Title="Tool Windows" TitlePosition="Left" />
+                            <atom:HyperLinkButton Grid.Column="1" Content="Reset layout" Padding="0" VerticalAlignment="Center" Command="{Binding ResetLayoutCommand}" />
+                        </Grid>
+                        <atom:TextBlock Text="{Binding StatusText}"
+                                        FontSize="12"
+                                        TextWrapping="Wrap"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Preferences Section"
+                                 Description="Preferences sections grouping related checkboxes under real AtomUI Separator headers."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="6">
+                            <atom:Separator Title="Accessibility" TitlePosition="Left" />
+                            <atom:CheckBox Content="Support screen readers" IsChecked="{Binding SupportScreenReaders, Mode=TwoWay}" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <atom:Separator Title="UI Options" TitlePosition="Left" />
+                            <atom:CheckBox Content="Show tree indent guides" IsChecked="{Binding ShowIndentGuides, Mode=TwoWay}" />
+                            <atom:CheckBox Content="Smooth scrolling" IsChecked="{Binding SmoothScrolling, Mode=TwoWay}" />
+                            <atom:CheckBox Content="Use smaller indents in trees" IsChecked="{Binding SmallerTreeIndents, Mode=TwoWay}" />
+                            <atom:CheckBox Content="Show tool window bars" IsChecked="{Binding ShowToolWindowBars, Mode=TwoWay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

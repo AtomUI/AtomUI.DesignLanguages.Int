@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.SegmentedPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Segmented Control"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="1px-bordered mutually exclusive segmented options with Light (#F7F8FA/#FFFFFF) and Dark (#2B2D30/#393B40) surfaces."
+                    Description="Dual-theme Active/Disabled States board and New Project dialog example."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Active and Disabled Segmented controls across Int UI Light and Dark themes."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Vertical">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Active" Width="64" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                        <atom:Segmented SelectedIndex="0">
+                                            <atom:SegmentedItem Content="Java" />
+                                            <atom:SegmentedItem Content="Kotlin" />
+                                            <atom:SegmentedItem Content="Groovy" />
+                                            <atom:SegmentedItem Content="JavaScript" />
+                                            <atom:SegmentedItem Content="Python" />
+                                        </atom:Segmented>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Disabled" Width="64" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                        <atom:Segmented SelectedIndex="0" IsEnabled="False">
+                                            <atom:SegmentedItem Content="Java" />
+                                            <atom:SegmentedItem Content="Kotlin" />
+                                            <atom:SegmentedItem Content="Groovy" />
+                                            <atom:SegmentedItem Content="JavaScript" />
+                                            <atom:SegmentedItem Content="Python" />
+                                        </atom:Segmented>
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: New Project Wizard"
+                                 Description="Real AtomUI composition following Int UI guidelines."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="1" CornerRadius="8" Padding="16">
+                        <Grid ColumnDefinitions="92,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                            <atom:TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" VerticalAlignment="Center" />
+                            <atom:LineEdit Grid.Row="0" Grid.Column="1" Text="untitled" />
+
+                            <atom:TextBlock Grid.Row="1" Grid.Column="0" Text="Location:" VerticalAlignment="Center" />
+                            <atom:LineEdit Grid.Row="1" Grid.Column="1" Text="~/IdeaProjects" />
+
+                            <atom:TextBlock Grid.Row="2" Grid.Column="0" Text="Language:" VerticalAlignment="Center" />
+                            <atom:Segmented Grid.Row="2" Grid.Column="1" SelectedIndex="0" HorizontalAlignment="Left">
+                                <atom:SegmentedItem Content="Java" />
+                                <atom:SegmentedItem Content="Kotlin" />
+                                <atom:SegmentedItem Content="Groovy" />
+                                <atom:SegmentedItem Content="C#" />
+                            </atom:Segmented>
+
+                            <atom:TextBlock Grid.Row="3" Grid.Column="0" Text="Build system:" VerticalAlignment="Center" />
+                            <atom:Segmented Grid.Row="3" Grid.Column="1" SelectedIndex="0" HorizontalAlignment="Left">
+                                <atom:SegmentedItem Content="IntelliJ" />
+                                <atom:SegmentedItem Content="Maven" />
+                                <atom:SegmentedItem Content="Gradle" />
+                            </atom:Segmented>
+
+                            <atom:CheckBox Grid.Row="4" Grid.Column="1" Content="Add sample code" IsChecked="True" />
+                        </Grid>
+                    </Border>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Icon &amp; Small Segments"
+                                 Description="Compact Small size and Int icon segments for toolbars and view switchers."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <atom:Segmented SelectedIndex="0" HorizontalAlignment="Left">
+                            <atom:SegmentedItem Content="Files" Icon="{inticons:IntIconProvider Kind=FileTypesText}" />
+                            <atom:SegmentedItem Content="Code" Icon="{inticons:IntIconProvider Kind=ActionsReformatCode}" />
+                            <atom:SegmentedItem Content="Settings" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" />
+                        </atom:Segmented>
+                        <atom:Segmented SizeType="Small" SelectedIndex="1" HorizontalAlignment="Left">
+                            <atom:SegmentedItem Content="Default" />
+                            <atom:SegmentedItem Content="Compact" />
+                            <atom:SegmentedItem Content="Minimal" />
+                        </atom:Segmented>
+                        <atom:Segmented SizeType="Small" SelectedIndex="0" HorizontalAlignment="Left">
+                            <atom:SegmentedItem Icon="{inticons:IntIconProvider Kind=BuildBuild}" AutomationProperties.Name="Build view" />
+                            <atom:SegmentedItem Icon="{inticons:IntIconProvider Kind=RunRun}" AutomationProperties.Name="Run view" />
+                            <atom:SegmentedItem Icon="{inticons:IntIconProvider Kind=RunDebug}" AutomationProperties.Name="Debug view" />
+                        </atom:Segmented>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

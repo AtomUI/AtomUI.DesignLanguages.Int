@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.LineEditPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Input Field"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="28 DIP LineEdit &amp; TextArea (r=4): Light #FFFFFF/#C9CCD6, Dark #2B2D30/#4E5157, 2px focus &amp; validation rings."
+                    Description="Dual-theme Default/Validated/Disabled States, Content with labels/hints/inline icons, and form Example."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Default, Validated (Error &amp; Warning), and Disabled states; focus any field to verify the 2px #3574F0 / #DB3B4B ring."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="10">
+                                    <atom:LineEdit Text="Active input text" PlaceholderText="Default" />
+                                    <atom:LineEdit Status="Error" Text="Invalid SDK path" />
+                                    <atom:LineEdit Status="Warning" Text="Deprecated target framework" />
+                                    <atom:LineEdit IsEnabled="False" Text="Disabled input" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Labels, Hints, Inline Icons &amp; TextArea"
+                                 Description="Label + placeholder, helper hint, inline clear/action icon, and multi-line TextArea."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <StackPanel Spacing="4">
+                            <atom:TextBlock Text="Project name:" />
+                            <atom:LineEdit PlaceholderText="Enter project identifier..." IsAllowClear="True" />
+                            <atom:TextBlock Text="Project will be created in ~/Projects/untitled" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <atom:TextBlock Text="Commit message (TextArea):" />
+                            <atom:TextArea Height="72" Text="Align Int UI input field fill (#2B2D30 Dark / #FFFFFF Light) and 2px focus outline across Light and Dark themes." />
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Form Field Grid &amp; Sizes"
+                                 Description="Compact 24 DIP, Default 28 DIP, and Large 32 DIP heights aligned inside a form grid."
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="88,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <atom:TextBlock Grid.Row="0" Grid.Column="0" Text="Small (24px):" VerticalAlignment="Center" />
+                        <atom:LineEdit Grid.Row="0" Grid.Column="1" SizeType="Small" Text="net10.0" />
+
+                        <atom:TextBlock Grid.Row="1" Grid.Column="0" Text="Default (28px):" VerticalAlignment="Center" />
+                        <atom:LineEdit Grid.Row="1" Grid.Column="1" SizeType="Middle" Text="AtomUI.DesignLanguages.Int" />
+
+                        <atom:TextBlock Grid.Row="2" Grid.Column="0" Text="Large (32px):" VerticalAlignment="Center" />
+                        <atom:LineEdit Grid.Row="2" Grid.Column="1" SizeType="Large" Text="6.3.0" />
+
+                        <atom:TextBlock Grid.Row="3" Grid.Column="0" Text="With Icon:" VerticalAlignment="Center" />
+                        <atom:LineEdit Grid.Row="3" Grid.Column="1" InnerLeftContent="{inticons:IntIconProvider Kind=NodesFolder}" Text="~/Projects/AtomUI" />
+                    </Grid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

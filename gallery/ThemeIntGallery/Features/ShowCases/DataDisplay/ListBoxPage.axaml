@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.ListBoxPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="ListBox"
+                    Category="Int UI · Data Display"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="ListBox and ListView selection rows, hover contrast, selection indicators, and disabled entries."
+                    Description="Inspect active, hovered, selected, inactive, and disabled list rows across ListBox and ListView."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="ListBox Selection Rows"
+                                 Description="Compact scrollable list rows with selection, hover contrast, and disabled state."
+                                 IsZoomEnabled="True">
+                    <atom:ListBox Name="SimpleListSample" SelectedIndex="0" Height="180">
+                        <atom:ListBoxItem Content="Int Light (Default)" />
+                        <atom:ListBoxItem Content="Int Dark (Default)" />
+                        <atom:ListBoxItem Content="Int Light (Compact)" />
+                        <atom:ListBoxItem Content="Int Dark (Compact)" />
+                        <atom:ListBoxItem Content="Disabled Entry" IsEnabled="False" />
+                    </atom:ListBox>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="ListView Selection Rows"
+                                 Description="ListView rows with leading selection indicator accent and keyboard focus."
+                                 BadgeText="ListView"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <atom:ListView Name="SampleListView" SelectedIndex="1" IsShowSelectedIndicator="True" Height="180">
+                        <atom:ListItemData Content="AtomUI.DesignLanguages.Int" />
+                        <atom:ListItemData Content="AtomUI.Desktop.Controls.Themes.Int" />
+                        <atom:ListItemData Content="AtomUI.Desktop.Controls.DataGrid.Themes.Int" />
+                        <atom:ListItemData Content="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" />
+                        <atom:ListItemData Content="Legacy Theme (Disabled)" IsEnabled="False" />
+                    </atom:ListView>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Compact Density and Focus Transition"
+                                 Description="Compare compact Small list rows and inspect inactive selection when focus leaves the list."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <Border Grid.Column="0"
+                                Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="8">
+                            <atom:ListBox Name="CompactListSample" SizeType="Small" IsBorderless="True" SelectedIndex="0" Height="140">
+                                <atom:ListBoxItem Content="Program.cs" />
+                                <atom:ListBoxItem Content="App.axaml" />
+                                <atom:ListBoxItem Content="IntLanguage.cs" />
+                                <atom:ListBoxItem Content="IntGlobalToken.cs" />
+                            </atom:ListBox>
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="10">
+                            <atom:TextBlock Text="Focus Sink (Test Inactive Selection)" FontWeight="SemiBold" />
+                            <atom:LineEdit Name="ListInactiveFocusSink" PlaceholderText="Click here to blur the list..." />
+                            <atom:TextBlock Text="Selected list rows transition cleanly from active accent selection to subtle neutral inactive styling."
+                                            TextWrapping="Wrap"
+                                            Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                    </Grid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

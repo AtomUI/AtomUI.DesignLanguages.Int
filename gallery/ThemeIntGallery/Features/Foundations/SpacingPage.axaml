@@ -1,0 +1,120 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:foundations="using:ThemeIntGallery.Features.Foundations"
+             x:Class="ThemeIntGallery.Features.Foundations.SpacingPage"
+             x:DataType="foundations:SpacingPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Spacing"
+                    Category="Int UI · Design Basics"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="In-control, form, and outer spacing scales, corner radii, and Default vs Compact density alignment."
+                    Description="Toggle Compact Mode from the Theme menu or apply the inline density preview below to observe 28 DIP vs 24 DIP alignment."
+                    Package="AtomUI.DesignLanguages.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Spacing Scale"
+                                 Description="Visual rulers for Int spacing steps (4, 8, 12, 16, 20, 24 DIP)."
+                                 BadgeText="4px Grid"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="4 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="16" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="8 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="32" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="12 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="48" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="16 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="64" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="20 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="80" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                        <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">
+                            <atom:TextBlock Text="24 DIP" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            <Border Grid.Column="1" Width="96" Height="10" Background="{atom:SharedTokenResource ColorPrimary}" CornerRadius="2" HorizontalAlignment="Left" />
+                        </Grid>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Corner Radius Ladder"
+                                 Description="XS (2 DIP), SM (3 DIP), Default (4 DIP), and LG (8 DIP / 6 DIP Compact)."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusXS}" Padding="14,10">
+                            <atom:TextBlock Text="RadiusXS (2)" FontSize="12" />
+                        </Border>
+                        <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusSM}" Padding="14,10">
+                            <atom:TextBlock Text="RadiusSM (3)" FontSize="12" />
+                        </Border>
+                        <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadius}" Padding="14,10">
+                            <atom:TextBlock Text="Radius (4)" FontSize="12" />
+                        </Border>
+                        <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="{atom:SharedTokenResource BorderRadiusLG}" Padding="14,10">
+                            <atom:TextBlock Text="RadiusLG (8/6)" FontSize="12" />
+                        </Border>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Control Height &amp; Density Alignment"
+                                 Description="Inline baseline alignment of input field, combo box, and primary button under Default (28) and Compact (24) density."
+                                 BadgeText="28 / 24 DIP"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                            <atom:LineEdit Width="180"
+                                           SizeType="{Binding PreviewSizeType}"
+                                           Text="{Binding ProjectName, Mode=TwoWay}" />
+                            <atom:ComboBox Name="DensityPreviewComboBox"
+                                           Width="140"
+                                           SizeType="{Binding PreviewSizeType}"
+                                           SelectedIndex="{Binding SelectedDensityIndex, Mode=TwoWay}">
+                                <atom:ComboBoxItem Content="Default (28)" />
+                                <atom:ComboBoxItem Content="Compact (24)" />
+                            </atom:ComboBox>
+                            <atom:Button ButtonType="Primary"
+                                         SizeType="{Binding PreviewSizeType}"
+                                         Content="Apply"
+                                         Command="{Binding ApplyCommand}" />
+                            <atom:Button SizeType="{Binding PreviewSizeType}"
+                                         Content="Cancel"
+                                         Command="{Binding CancelCommand}" />
+                        </WrapPanel>
+                        <atom:TextBlock Name="DensityActionFeedback"
+                                        Text="{Binding ActionFeedback}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                        TextWrapping="Wrap" />
+                        <atom:TextBlock Name="ActiveThemeSummary"
+                                        Text="{Binding ActiveThemeSummary}"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                        TextWrapping="Wrap" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.ColorPickerPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="ColorPicker"
+                    Category="Int UI · Data Entry"
+                    Status="Optional Package"
+                    StatusTagColor="purple"
+                    Subtitle="Optional ColorPicker trigger, hex label display, gradient picker, and disabled harmonization with Int geometry."
+                    Description="Validates AtomUI.Desktop.Controls.ColorPicker.Themes.Int trigger height, border radius, popup elevation, and disabled contrast."
+                    Package="AtomUI.Desktop.Controls.ColorPicker + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="ColorPicker Trigger and Hex Display"
+                                 Description="Compact swatch trigger, visible hex text display, and clearable swatch."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="12" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:ColorPicker Name="PrimaryColorPicker" Value="#3574F0" />
+                        <atom:ColorPicker Value="#3574F0" IsTextVisible="True" />
+                        <atom:ColorPicker Value="#57965C" IsTextVisible="True" IsClearEnabled="True" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Sizes and Disabled States"
+                                 Description="Default and Small trigger sizes alongside disabled swatch and disabled hex label."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="12" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:ColorPicker SizeType="Small" Value="#3574F0" IsTextVisible="True" />
+                        <atom:ColorPicker Value="#57965C" IsEnabled="False" />
+                        <atom:ColorPicker Value="#E05555" IsTextVisible="True" IsEnabled="False" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Gradient ColorPicker"
+                                 Description="Multi-stop gradient trigger harmonized with Int border, surface, and disabled tokens."
+                                 BadgeText="GradientColorPicker"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="12" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:GradientColorPicker />
+                        <atom:GradientColorPicker IsTextVisible="True" />
+                        <atom:GradientColorPicker IsEnabled="False" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

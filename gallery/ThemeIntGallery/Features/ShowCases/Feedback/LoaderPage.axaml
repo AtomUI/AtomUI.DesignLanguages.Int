@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.LoaderPage"
+             x:DataType="local:LoaderPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="LoaderSizesTemplate">
+            <StackPanel Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <atom:Spin IsSpinning="True" SizeType="Small" HorizontalAlignment="Center" />
+                    <atom:TextBlock Text="Small (16px)" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </StackPanel>
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <atom:Spin IsSpinning="True" SizeType="Middle" HorizontalAlignment="Center" />
+                    <atom:TextBlock Text="Default" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </StackPanel>
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <atom:Spin IsSpinning="True" SizeType="Large" HorizontalAlignment="Center" />
+                    <atom:TextBlock Text="Big (34px)" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Loader"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Small (16px) inline activity loaders and large (34px) startup/overlay spinners across Light and Dark."
+                    Description="Dual-theme small &amp; big loader states plus interactive IDE startup, action swap, and scanning examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Small (16 DIP) inline loader and Large (34 DIP) overlay loader across Int Light and Int Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource LoaderSizesTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: IDE Startup Overlay"
+                                 Description="A big loader displayed centered on top of an overlay while initializing a project or tool window."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Height="130">
+                            <atom:Spin IsSpinning="{Binding IsStartupSpinning}" SizeType="Large" Tip="Loading project model..." HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <atom:CheckBox Content="Show startup spinner" IsChecked="{Binding IsStartupSpinning, Mode=TwoWay}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Inline Action Swap &amp; Find in Files"
+                                 Description="Click Reload or toggle scanning to inspect inline loader state swaps."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <atom:Button SizeType="Small" ButtonType="Primary" IsLoading="{Binding IsCheckingBusy}" Content="Checking..." Command="{Binding ToggleCheckingCommand}" />
+                            <atom:Button SizeType="Small" IsLoading="{Binding IsSyncingBusy}" Content="Syncing Gradle" Command="{Binding ToggleSyncingCommand}" />
+                            <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" Content="{Binding ReloadButtonText}" Command="{Binding ToggleScanCommand}" />
+                        </StackPanel>
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12,10">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <atom:Spin IsSpinning="{Binding IsScanning}" SizeType="Small" VerticalAlignment="Center" />
+                                <atom:TextBlock Grid.Column="1" Text="{Binding ScanStatusText}" VerticalAlignment="Center" />
+                                <atom:TextBlock Grid.Column="2" Text="{Binding ScanMatchesText}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextTertiary}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

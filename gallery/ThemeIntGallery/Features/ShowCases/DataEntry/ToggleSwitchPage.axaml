@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ToggleSwitchPage"
+             x:DataType="local:ToggleSwitchPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ToggleStatesTemplate">
+            <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <atom:ToggleSwitch IsChecked="True" OnContent="ON" OffContent="OFF" />
+                <atom:ToggleSwitch IsChecked="False" OnContent="ON" OffContent="OFF" />
+                <atom:ToggleSwitch IsChecked="True" IsEnabled="False" OnContent="ON" OffContent="OFF" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Toggle"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="53×20 (r=3) rectangular Int UI toggles with green ON (#208A3C Light / #57965C Dark), neutral OFF, and inline ON/OFF labels."
+                    Description="Dual-theme On/Off States board, interactive Search Everywhere Actions example, and Sizes/Loading/Disabled states."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="20px Int UI toggles with green ON fill (#208A3C Light / #57965C Dark) and neutral OFF track."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource ToggleStatesTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Search Everywhere / Actions"
+                                 Description="Interactive Actions popup using real TabStrip scopes, selectable ListBox rows, and live ToggleSwitches."
+                                 IsZoomEnabled="True">
+                    <controls:RoundedFrame Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8">
+                        <StackPanel>
+                            <Border Padding="8,2,8,0" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,0,0,1">
+                                <atom:TabStrip Name="ActionsScopeTabs"
+                                               SizeType="Small"
+                                               SelectedIndex="{Binding SelectedScopeIndex, Mode=TwoWay}">
+                                    <atom:TabStripItem Content="All" />
+                                    <atom:TabStripItem Content="Editor" />
+                                    <atom:TabStripItem Content="Actions" />
+                                </atom:TabStrip>
+                            </Border>
+                            <atom:ListBox Name="ActionsListBox"
+                                          IsBorderless="True"
+                                          Margin="4"
+                                          ItemsSource="{Binding FilteredActions}"
+                                          SelectedItem="{Binding SelectedAction, Mode=TwoWay}">
+                                <atom:ListBox.Styles>
+                                    <Style Selector="atom|ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </atom:ListBox.Styles>
+                                <atom:ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:ToggleActionItem">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <atom:TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                                            <atom:ToggleSwitch Grid.Column="1"
+                                                               IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                               OnContent="ON"
+                                                               OffContent="OFF" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </atom:ListBox.ItemTemplate>
+                            </atom:ListBox>
+                            <Border Background="{atom:SharedTokenResource ColorBgLayout}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,1,0,0" Padding="10,5">
+                                <atom:TextBlock Name="ActionsSummaryText"
+                                                Text="{Binding SummaryText}"
+                                                FontSize="12"
+                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </Border>
+                        </StackPanel>
+                    </controls:RoundedFrame>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Sizes, Loading &amp; Disabled"
+                                 Description="Default (20px) vs Small (16px) track heights, loading spinners, and disabled states."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="14" LineSpacing="8" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch SizeType="Middle" IsChecked="True" />
+                                <atom:TextBlock Text="Default" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch SizeType="Small" IsChecked="True" />
+                                <atom:TextBlock Text="Small" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <WrapPanel ItemSpacing="14" LineSpacing="8" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch IsChecked="True" IsLoading="True" />
+                                <atom:TextBlock Text="Loading (On)" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch IsChecked="False" IsLoading="True" />
+                                <atom:TextBlock Text="Loading (Off)" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <WrapPanel ItemSpacing="14" LineSpacing="8" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch IsChecked="True" IsEnabled="False" />
+                                <atom:TextBlock Text="Disabled On" VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextDisabled}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:ToggleSwitch IsChecked="False" IsEnabled="False" />
+                                <atom:TextBlock Text="Disabled Off" VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextDisabled}" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="ThemeIntGallery.Localization.OverviewPageLangResourceKind">
+    <unit id="InstallTitle">
+      <segment>
+        <source>Install AtomUI Int UI</source>
+        <target state="translated">安装 AtomUI Int UI</target>
+      </segment>
+    </unit>
+    <unit id="InstallDescription">
+      <segment>
+        <source>Add the JetBrains Int UI design language and companion packages to an AtomUI Avalonia application.</source>
+        <target state="translated">将 JetBrains Int UI 设计语言及配套包添加到 AtomUI Avalonia 应用。</target>
+      </segment>
+    </unit>
+    <unit id="DotNetCliTab">
+      <segment>
+        <source>.NET CLI</source>
+        <target state="translated">.NET CLI</target>
+      </segment>
+    </unit>
+    <unit id="PackageReferenceTab">
+      <segment>
+        <source>PackageReference</source>
+        <target state="translated">PackageReference</target>
+      </segment>
+    </unit>
+    <unit id="PackageManagerTab">
+      <segment>
+        <source>Package Manager</source>
+        <target state="translated">包管理器</target>
+      </segment>
+    </unit>
+    <unit id="QuickStartTab">
+      <segment>
+        <source>Quick Start</source>
+        <target state="translated">快速接入</target>
+      </segment>
+    </unit>
+    <unit id="Copy">
+      <segment>
+        <source>Copy</source>
+        <target state="translated">复制</target>
+      </segment>
+    </unit>
+    <unit id="CommandCopied">
+      <segment>
+        <source>Copied to clipboard</source>
+        <target state="translated">已复制到剪贴板</target>
+      </segment>
+    </unit>
+    <unit id="LearningLinksTitle">
+      <segment>
+        <source>Keep learning</source>
+        <target state="translated">继续学习</target>
+      </segment>
+    </unit>
+    <unit id="LearningLinksDescription">
+      <segment>
+        <source>After installing the packages, continue with the AtomUI manual, API reference, or Int UI design kit.</source>
+        <target state="translated">安装完成后，可以从用户手册、API 参考和 Int UI 设计规范继续深入。</target>
+      </segment>
+    </unit>
+    <unit id="UserManualTitle">
+      <segment>
+        <source>User Manual</source>
+        <target state="translated">用户手册</target>
+      </segment>
+    </unit>
+    <unit id="UserManualDescription">
+      <segment>
+        <source>Learn the AtomUI project concepts, getting started flow, and practical development guidance.</source>
+        <target state="translated">了解项目理念、快速入门和开发实践。</target>
+      </segment>
+    </unit>
+    <unit id="ApiDocsTitle">
+      <segment>
+        <source>API Documentation</source>
+        <target state="translated">API 文档</target>
+      </segment>
+    </unit>
+    <unit id="ApiDocsDescription">
+      <segment>
+        <source>Look up AtomUI OSS types, members, and versioned API details.</source>
+        <target state="translated">查询 AtomUI OSS 类型、成员和版本化接口说明。</target>
+      </segment>
+    </unit>
+    <unit id="IntDesignKitTitle">
+      <segment>
+        <source>Int UI Design Kit</source>
+        <target state="translated">Int UI 设计规范</target>
+      </segment>
+    </unit>
+    <unit id="IntDesignKitDescription">
+      <segment>
+        <source>Explore the official JetBrains Int UI design kit, color system, typography, and component specs.</source>
+        <target state="translated">查阅 JetBrains Int UI 官方设计套件、色彩体系、排版规范与组件基准。</target>
+      </segment>
+    </unit>
+    <unit id="IntRepositoryTitle">
+      <segment>
+        <source>Int UI Repository</source>
+        <target state="translated">Int UI 代码仓库</target>
+      </segment>
+    </unit>
+    <unit id="IntRepositoryDescription">
+      <segment>
+        <source>Browse package source code, modular architecture specs, and release acceptance criteria on GitHub.</source>
+        <target state="translated">在 GitHub 浏览设计语言源码、模块化设计文档与发布验收标准。</target>
+      </segment>
+    </unit>
+    <unit id="OpenLearningLink">
+      <segment>
+        <source>Open</source>
+        <target state="translated">打开链接</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

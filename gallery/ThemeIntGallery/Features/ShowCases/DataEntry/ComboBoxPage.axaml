@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:showcases="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ComboBoxPage"
+             x:DataType="showcases:ComboBoxPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Combo Box"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="28 DIP editable &amp; selectable ComboBox with Int Light (#FFFFFF) / Dark (#2B2D30) surfaces and 24px popup rows."
+                    Description="Dual-theme Default/Validated/Disabled States, Content with labels &amp; hints, and live dropdown Example."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Default, Validated (Error / Warning), and Disabled ComboBox states across Int Light and Int Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                LightDataContext="{Binding LightBoard}"
+                                                DarkDataContext="{Binding DarkBoard}">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate x:DataType="showcases:ComboBoxThemeBoardViewModel">
+                                <StackPanel Spacing="10">
+                                    <atom:ComboBox SelectedIndex="{Binding SelectedThemeIndex, Mode=TwoWay}">
+                                        <atom:ComboBoxItem Content="Int UI Light" />
+                                        <atom:ComboBoxItem Content="Int UI Dark" />
+                                        <atom:ComboBoxItem Content="High Contrast" />
+                                    </atom:ComboBox>
+                                    <atom:ComboBox Status="Error" SelectedIndex="0">
+                                        <atom:ComboBoxItem Content="Invalid SDK target" />
+                                        <atom:ComboBoxItem Content="net10.0" />
+                                    </atom:ComboBox>
+                                    <atom:ComboBox IsEnabled="False" SelectedIndex="0">
+                                        <atom:ComboBoxItem Content="Disabled value" />
+                                    </atom:ComboBox>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Label &amp; Hint"
+                                 Description="Labelled ComboBox with inline hint text and compact/large sizes."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <StackPanel Spacing="4">
+                            <atom:TextBlock Text="Target SDK:" />
+                            <atom:ComboBox SelectedIndex="1">
+                                <atom:ComboBoxItem Content=".NET 8.0 LTS" />
+                                <atom:ComboBoxItem Content=".NET 10.0" />
+                                <atom:ComboBoxItem Content=".NET 11.0" />
+                            </atom:ComboBox>
+                            <atom:TextBlock Text="Controls the runtime target used for local verification." FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <atom:ComboBox SizeType="Small" Width="130" SelectedIndex="0">
+                                <atom:ComboBoxItem Content="Small (24px)" />
+                                <atom:ComboBoxItem Content="Compact" />
+                            </atom:ComboBox>
+                            <atom:ComboBox SizeType="Large" Width="150" SelectedIndex="0">
+                                <atom:ComboBoxItem Content="Large (32px)" />
+                                <atom:ComboBoxItem Content="Spacious" />
+                            </atom:ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Font Family &amp; Size"
+                                 Description="Font family and size selectors in a typography preferences layout."
+                                 IsZoomEnabled="True">
+                    <Grid ColumnDefinitions="72,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <atom:TextBlock Grid.Row="0" Grid.Column="0" Text="Font:" VerticalAlignment="Center" />
+                        <atom:ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="0">
+                            <atom:ComboBoxItem Content="Inter" />
+                            <atom:ComboBoxItem Content="JetBrains Mono" />
+                            <atom:ComboBoxItem Content="SF Pro Text" />
+                        </atom:ComboBox>
+                        <atom:TextBlock Grid.Row="1" Grid.Column="0" Text="Size:" VerticalAlignment="Center" />
+                        <atom:ComboBox Grid.Row="1" Grid.Column="1" Width="96" HorizontalAlignment="Left" SelectedIndex="2">
+                            <atom:ComboBoxItem Content="11" />
+                            <atom:ComboBoxItem Content="12" />
+                            <atom:ComboBoxItem Content="13" />
+                            <atom:ComboBoxItem Content="14" />
+                            <atom:ComboBoxItem Content="16" />
+                        </atom:ComboBox>
+                    </Grid>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

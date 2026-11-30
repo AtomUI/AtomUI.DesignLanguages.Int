@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:showcases="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.RadioButtonPage"
+             x:DataType="showcases:RadioButtonPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Radio Button"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="16×16 circular RadioButton indicators across Unselected, Selected, Focused, and Disabled states."
+                    Description="Dual-theme States board, Horizontal/Vertical group Content, and IDE Settings Examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Unselected, Selected, Disabled Unselected, and Disabled Selected states across Int Light and Int Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                LightDataContext="{Binding LightRadioGroup}"
+                                                DarkDataContext="{Binding DarkRadioGroup}">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate x:DataType="showcases:RadioThemeBoardViewModel">
+                                <StackPanel Spacing="10">
+                                    <Grid ColumnDefinitions="110,Auto" ColumnSpacing="20">
+                                        <atom:RadioButton Grid.Column="0"
+                                                          GroupName="{Binding ActiveGroupName}"
+                                                          Content="Unselected"
+                                                          IsChecked="{Binding IsUnselectedChecked, Mode=TwoWay}" />
+                                        <atom:RadioButton Grid.Column="1"
+                                                          GroupName="{Binding ActiveGroupName}"
+                                                          Content="Selected"
+                                                          IsChecked="{Binding IsSelectedChecked, Mode=TwoWay}" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="110,Auto" ColumnSpacing="20">
+                                        <atom:RadioButton Grid.Column="0"
+                                                          GroupName="{Binding DisabledGroupName}"
+                                                          Content="Disabled"
+                                                          IsChecked="{Binding IsDisabledUnselectedChecked, Mode=OneWay}"
+                                                          IsEnabled="False" />
+                                        <atom:RadioButton Grid.Column="1"
+                                                          GroupName="{Binding DisabledGroupName}"
+                                                          Content="Disabled"
+                                                          IsChecked="{Binding IsDisabledSelectedChecked, Mode=OneWay}"
+                                                          IsEnabled="False" />
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Horizontal &amp; Vertical Groups with Hints"
+                                 Description="Inline horizontal radio rows, vertical stacks, right hints, and secondary bottom descriptions."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <StackPanel Orientation="Horizontal" Spacing="18">
+                            <atom:RadioButton GroupName="HorizontalGroup" Content="Default" IsChecked="True" />
+                            <atom:RadioButton GroupName="HorizontalGroup" Content="Compact" />
+                            <atom:RadioButton GroupName="HorizontalGroup" Content="System" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <atom:RadioButton GroupName="HintGroup" Content="Native macOS title bar" IsChecked="True" />
+                                <atom:TextBlock Text="Recommended" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextTertiary}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Spacing="2">
+                                <atom:RadioButton GroupName="HintGroup" Content="Custom merged main toolbar" />
+                                <atom:TextBlock Margin="24,0,0,0" Text="Merges menu, project switcher, and run widget into a single 40 DIP header." FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Examples: IDE Preferences"
+                                 Description="'Open project in' and 'When the current tab is closed, activate:'."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <StackPanel Spacing="6">
+                            <atom:TextBlock Text="Open project in" FontWeight="SemiBold" />
+                            <atom:RadioButton GroupName="OpenProjectIn" Content="New window" IsChecked="True" />
+                            <atom:RadioButton GroupName="OpenProjectIn" Content="Current window" />
+                            <atom:RadioButton GroupName="OpenProjectIn" Content="Ask" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <atom:TextBlock Text="When the current tab is closed, activate:" FontWeight="SemiBold" />
+                            <atom:RadioButton GroupName="CloseTabActivate" Content="Most recently opened tab" IsChecked="True" />
+                            <atom:RadioButton GroupName="CloseTabActivate" Content="Tab on the left" />
+                        </StackPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

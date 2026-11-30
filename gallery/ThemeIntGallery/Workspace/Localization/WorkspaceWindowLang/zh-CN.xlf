@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" trgLang="zh-CN" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="ThemeIntGallery.Localization.WorkspaceWindowLangResourceKind">
+    <unit id="MenuItemSettings"><segment><source>Settings</source><target state="translated">设置</target></segment></unit>
+    <unit id="MenuItemTheme"><segment><source>Theme</source><target state="translated">主题</target></segment></unit>
+    <unit id="MenuItemLanguage"><segment><source>Language</source><target state="translated">语言</target></segment></unit>
+    <unit id="MenuItemWindowOptions"><segment><source>Window Options</source><target state="translated">窗口选项</target></segment></unit>
+    <unit id="MenuItemEnableFullScreen"><segment><source>Enable FullScreen</source><target state="translated">开启全屏</target></segment></unit>
+    <unit id="MenuItemEnablePin"><segment><source>Enable Pin</source><target state="translated">开启窗口固定</target></segment></unit>
+    <unit id="MenuItemEnableMinimize"><segment><source>Enable Minimize</source><target state="translated">开启最小化</target></segment></unit>
+    <unit id="MenuItemEnableMaximize"><segment><source>Enable Maximize</source><target state="translated">开启最大化</target></segment></unit>
+    <unit id="MenuItemEnableMove"><segment><source>Enable Move</source><target state="translated">开启窗口移动</target></segment></unit>
+    <unit id="MenuItemEnableResize"><segment><source>Enable Resize</source><target state="translated">开启窗口设置大小</target></segment></unit>
+    <unit id="MenuItemBrandColor"><segment><source>Brand Color</source><target state="translated">品牌色</target></segment></unit>
+    <unit id="MenuItemBrandColorReset"><segment><source>Reset Brand Color</source><target state="translated">重置品牌色</target></segment></unit>
+    <unit id="MenuItemBrandColorFixedHint"><segment><source>This design language uses a fixed brand color</source><target state="translated">此设计语言使用固定品牌色</target></segment></unit>
+    <unit id="MenuItemBrandColorNoLanguageHint"><segment><source>This theme declares no design language, so its brand color cannot be changed</source><target state="translated">此主题未声明设计语言，无法更换品牌色</target></segment></unit>
+    <unit id="MenuItemNeutralColor"><segment><source>Neutral Color</source><target state="translated">中性色</target></segment></unit>
+    <unit id="MenuItemNeutralColorReset"><segment><source>Reset Neutral Color</source><target state="translated">重置中性色</target></segment></unit>
+    <unit id="MenuItemNeutralColorFixedHint"><segment><source>The current design language does not accept a neutral color</source><target state="translated">当前设计语言不支持中性色</target></segment></unit>
+    <unit id="MenuItemNeutralColorNoLanguageHint"><segment><source>The current theme belongs to no design language</source><target state="translated">当前主题不属于任何设计语言</target></segment></unit>
+    <unit id="MenuItemAppearance"><segment><source>Appearance</source><target state="translated">外观模式</target></segment></unit>
+    <unit id="MenuItemLightMode"><segment><source>Light Mode</source><target state="translated">明亮模式</target></segment></unit>
+    <unit id="MenuItemDarkMode"><segment><source>Dark Mode</source><target state="translated">暗黑模式</target></segment></unit>
+    <unit id="MenuItemFollowSystem"><segment><source>Follow System</source><target state="translated">跟随系统</target></segment></unit>
+    <unit id="MenuItemCompactMode"><segment><source>Compact Mode</source><target state="translated">紧凑模式</target></segment></unit>
+    <unit id="MenuItemOtherThemes"><segment><source>Other Themes</source><target state="translated">其他主题</target></segment></unit>
+    <unit id="MenuItemEnableMotion"><segment><source>Enable Motion</source><target state="translated">开启动效</target></segment></unit>
+    <unit id="MenuItemEnableWaveSpirit"><segment><source>Enable WaveSpirit</source><target state="translated">开启波浪动画</target></segment></unit>
+    <unit id="NavigationOverview"><segment><source>Overview</source><target state="translated">概览</target></segment></unit>
+    <unit id="NavigationCommunity"><segment><source>Community</source><target state="translated">社区</target></segment></unit>
+    <unit id="NavigationDesignBasics"><segment><source>Design Basics</source><target state="translated">设计基础</target></segment></unit>
+    <unit id="NavigationIcons"><segment><source>Icons</source><target state="translated">图标</target></segment></unit>
+    <unit id="NavigationComponents"><segment><source>Components</source><target state="translated">组件</target></segment></unit>
+    <unit id="NavigationColors"><segment><source>Colors</source><target state="translated">色彩</target></segment></unit>
+    <unit id="NavigationTypography"><segment><source>Typography</source><target state="translated">排版</target></segment></unit>
+    <unit id="NavigationSpacing"><segment><source>Spacing</source><target state="translated">间距</target></segment></unit>
+    <unit id="NavigationTokens"><segment><source>Tokens</source><target state="translated">Token 检视</target></segment></unit>
+    <unit id="NavigationGroupGeneral"><segment><source>General</source><target state="translated">通用</target></segment></unit>
+    <unit id="NavigationGroupLayout"><segment><source>Layout</source><target state="translated">布局</target></segment></unit>
+    <unit id="NavigationGroupNavigation"><segment><source>Navigation</source><target state="translated">导航</target></segment></unit>
+    <unit id="NavigationGroupDataEntry"><segment><source>Data Entry</source><target state="translated">数据录入</target></segment></unit>
+    <unit id="NavigationGroupDataDisplay"><segment><source>Data Display</source><target state="translated">数据展示</target></segment></unit>
+    <unit id="NavigationGroupFeedback"><segment><source>Feedback</source><target state="translated">反馈</target></segment></unit>
+    <unit id="NavigationButton"><segment><source>Button</source><target state="translated">按钮</target></segment></unit>
+    <unit id="NavigationLink"><segment><source>Link</source><target state="translated">链接</target></segment></unit>
+    <unit id="NavigationSplitButton"><segment><source>SplitButton</source><target state="translated">拆分按钮</target></segment></unit>
+    <unit id="NavigationDropdownButton"><segment><source>DropdownButton</source><target state="translated">下拉按钮</target></segment></unit>
+    <unit id="NavigationWindow"><segment><source>Window</source><target state="translated">窗口</target></segment></unit>
+    <unit id="NavigationSeparator"><segment><source>Separator</source><target state="translated">分割线</target></segment></unit>
+    <unit id="NavigationSplitter"><segment><source>Splitter</source><target state="translated">分隔面板</target></segment></unit>
+    <unit id="NavigationGroupBox"><segment><source>GroupBox</source><target state="translated">分组框</target></segment></unit>
+    <unit id="NavigationTabControl"><segment><source>TabControl</source><target state="translated">标签页</target></segment></unit>
+    <unit id="NavigationMenu"><segment><source>Menu</source><target state="translated">菜单</target></segment></unit>
+    <unit id="NavigationToolbar"><segment><source>Toolbar</source><target state="translated">工具栏</target></segment></unit>
+    <unit id="NavigationBreadcrumb"><segment><source>Breadcrumb</source><target state="translated">面包屑</target></segment></unit>
+    <unit id="NavigationLineEdit"><segment><source>LineEdit</source><target state="translated">输入框</target></segment></unit>
+    <unit id="NavigationSearchEdit"><segment><source>SearchEdit</source><target state="translated">搜索框</target></segment></unit>
+    <unit id="NavigationComboBox"><segment><source>ComboBox</source><target state="translated">组合框</target></segment></unit>
+    <unit id="NavigationSelect"><segment><source>Select</source><target state="translated">选择器</target></segment></unit>
+    <unit id="NavigationCheckBox"><segment><source>CheckBox</source><target state="translated">复选框</target></segment></unit>
+    <unit id="NavigationRadioButton"><segment><source>RadioButton</source><target state="translated">单选框</target></segment></unit>
+    <unit id="NavigationToggleSwitch"><segment><source>ToggleSwitch</source><target state="translated">开关</target></segment></unit>
+    <unit id="NavigationSegmented"><segment><source>Segmented</source><target state="translated">分段控制器</target></segment></unit>
+    <unit id="NavigationDatePicker"><segment><source>DatePicker</source><target state="translated">日期选择</target></segment></unit>
+    <unit id="NavigationColorPicker"><segment><source>ColorPicker</source><target state="translated">颜色选择</target></segment></unit>
+    <unit id="NavigationTreeView"><segment><source>TreeView</source><target state="translated">树形控件</target></segment></unit>
+    <unit id="NavigationListBox"><segment><source>ListBox</source><target state="translated">列表框</target></segment></unit>
+    <unit id="NavigationDataGrid"><segment><source>DataGrid</source><target state="translated">数据表格</target></segment></unit>
+    <unit id="NavigationTag"><segment><source>Tag</source><target state="translated">标签</target></segment></unit>
+    <unit id="NavigationShortcutAndCode"><segment><source>Shortcut and Code</source><target state="translated">快捷键与代码</target></segment></unit>
+    <unit id="NavigationToolTip"><segment><source>ToolTip</source><target state="translated">文字提示</target></segment></unit>
+    <unit id="NavigationAlert"><segment><source>Alert</source><target state="translated">警告弹窗</target></segment></unit>
+    <unit id="NavigationBanner"><segment><source>Banner</source><target state="translated">横幅提示</target></segment></unit>
+    <unit id="NavigationNotification"><segment><source>Notification</source><target state="translated">通知提醒</target></segment></unit>
+    <unit id="NavigationPopup"><segment><source>Popup</source><target state="translated">浮层弹窗</target></segment></unit>
+    <unit id="NavigationDialog"><segment><source>Dialog</source><target state="translated">对话框</target></segment></unit>
+    <unit id="NavigationProgressBar"><segment><source>ProgressBar</source><target state="translated">进度条</target></segment></unit>
+    <unit id="NavigationLoader"><segment><source>Loader</source><target state="translated">加载指示器</target></segment></unit>
+    <unit id="NavigationScrollViewer"><segment><source>ScrollViewer</source><target state="translated">滚动条</target></segment></unit>
+    <unit id="NavigationIconThemeAuto"><segment><source>Auto</source><target state="translated">跟随主题</target></segment></unit>
+    <unit id="NavigationIconThemeLight"><segment><source>Light</source><target state="translated">浅色</target></segment></unit>
+    <unit id="NavigationIconThemeDark"><segment><source>Dark</source><target state="translated">深色</target></segment></unit>
+    <unit id="CollapseNavigation"><segment><source>Collapse navigation</source><target state="translated">收起导航</target></segment></unit>
+    <unit id="ExpandNavigation"><segment><source>Expand navigation</source><target state="translated">展开导航</target></segment></unit>
+    <unit id="IconCategoryDatabase"><segment><source>Database</source><target state="translated">数据库</target></segment></unit>
+    <unit id="IconCategoryEditor"><segment><source>Editor</source><target state="translated">编辑器</target></segment></unit>
+    <unit id="IconCategoryFilesAndNodes"><segment><source>Files</source><target state="translated">文件</target></segment></unit>
+    <unit id="IconCategoryGeneral"><segment><source>General</source><target state="translated">通用</target></segment></unit>
+    <unit id="IconCategoryIdes"><segment><source>IDEs</source><target state="translated">IDE 功能</target></segment></unit>
+    <unit id="IconCategoryLearn"><segment><source>Learn</source><target state="translated">学习引导</target></segment></unit>
+    <unit id="IconCategoryPlugins"><segment><source>Plugins</source><target state="translated">插件生态</target></segment></unit>
+    <unit id="IconCategoryRunDebugTerminalBuild"><segment><source>Run</source><target state="translated">运行构建</target></segment></unit>
+    <unit id="IconCategorySystemAndMisc"><segment><source>System</source><target state="translated">系统</target></segment></unit>
+    <unit id="IconCategoryVcs"><segment><source>VCS</source><target state="translated">版本控制</target></segment></unit>
+  </file>
+</xliff>

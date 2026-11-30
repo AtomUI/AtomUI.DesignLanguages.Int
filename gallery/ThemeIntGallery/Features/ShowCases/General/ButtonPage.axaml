@@ -1,0 +1,215 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.ButtonPage"
+             x:DataType="local:ButtonPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="DefaultButtonsTemplate" x:DataType="local:ButtonPageViewModel">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <atom:Button ButtonType="Primary" Content="Apply" MinWidth="72" Command="{Binding RecordActionCommand}" CommandParameter="Apply" />
+                    <atom:Button ButtonType="Primary" IsDanger="True" Content="Delete" MinWidth="72" Command="{Binding RecordActionCommand}" CommandParameter="Delete" />
+                    <atom:Button ButtonType="Primary" IsLoading="True" Content="Building..." />
+                    <atom:Button ButtonType="Primary" IsEnabled="False" Content="Disabled" MinWidth="72" />
+                    <atom:TextBlock Text="Primary" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <atom:Button Content="Cancel" MinWidth="72" Command="{Binding RecordActionCommand}" CommandParameter="Cancel" />
+                    <atom:Button ButtonType="Dashed" Content="Dashed" MinWidth="72" Command="{Binding RecordActionCommand}" CommandParameter="Dashed" />
+                    <atom:Button ButtonType="Text" Content="Text Action" Command="{Binding RecordActionCommand}" CommandParameter="Text Action" />
+                    <atom:Button IsEnabled="False" Content="Disabled" MinWidth="72" />
+                    <atom:TextBlock Text="Secondary" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="SplitAndSlimButtonsTemplate" x:DataType="local:ButtonPageViewModel">
+            <StackPanel Spacing="12">
+                <WrapPanel ItemSpacing="10" LineSpacing="8">
+                    <atom:SplitButton IsPrimaryButtonType="True" Content="Test and Push" Command="{Binding RecordActionCommand}" CommandParameter="Test and Push">
+                        <atom:SplitButton.Flyout>
+                            <atom:MenuFlyout>
+                                <atom:MenuItem Header="Compile and Push" Command="{Binding RecordActionCommand}" CommandParameter="Compile and Push" />
+                                <atom:MenuItem Header="Push" Command="{Binding RecordActionCommand}" CommandParameter="Push" />
+                                <atom:MenuItem Header="Force Push" Command="{Binding RecordActionCommand}" CommandParameter="Force Push" />
+                            </atom:MenuFlyout>
+                        </atom:SplitButton.Flyout>
+                    </atom:SplitButton>
+                    <atom:SplitButton Content="Secondary" Command="{Binding RecordActionCommand}" CommandParameter="Secondary">
+                        <atom:SplitButton.Flyout>
+                            <atom:MenuFlyout>
+                                <atom:MenuItem Header="Option A" Command="{Binding RecordActionCommand}" CommandParameter="Option A" />
+                                <atom:MenuItem Header="Option B" Command="{Binding RecordActionCommand}" CommandParameter="Option B" />
+                            </atom:MenuFlyout>
+                        </atom:SplitButton.Flyout>
+                    </atom:SplitButton>
+                    <atom:SplitButton IsPrimaryButtonType="True" IsEnabled="False" Content="Disabled" />
+                </WrapPanel>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button SizeType="Small" Content="Replace" Command="{Binding ReplaceOneCommand}" />
+                    <atom:Button SizeType="Small" Content="Replace All" Command="{Binding ReplaceAllCommand}" />
+                    <atom:Button SizeType="Small" Content="Exclude" Command="{Binding ExcludeMatchCommand}" />
+                    <atom:Button SizeType="Small" IsEnabled="False" Content="Disabled" />
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Button"
+                    Category="Int UI · General"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Default Button (Primary &amp; Secondary), Split Button, and Slim Button (24px) across Light and Dark."
+                    Description="Dual-theme Light/Dark interactive state matrices plus Tip of the Day, Push Commits, and Search &amp; Replace examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Default Button (Light &amp; Dark)"
+                                 Description="28 DIP flat buttons: Primary (#3574F0 -> #3369D6 -> #315FBD) vs Secondary (#FFFFFF/#C9CCD6 in Light, #2B2D30/#4E5157 in Dark)."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Vertical"
+                                                ShowcaseTemplate="{StaticResource DefaultButtonsTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Color &amp; Variant Matrix"
+                                 Description="Color and Variant combinations across Default, Primary, Danger, Pink, Purple, and Cyan."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="76,Auto,Auto,Auto,Auto,Auto,Auto"
+                          RowSpacing="10"
+                          ColumnSpacing="10">
+                        <atom:TextBlock Grid.Row="0" Grid.Column="0" Text="Default" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="0" Grid.Column="1" Color="Default" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="0" Grid.Column="2" Color="Default" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="0" Grid.Column="3" Color="Default" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="0" Grid.Column="4" Color="Default" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="0" Grid.Column="5" Color="Default" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="0" Grid.Column="6" Color="Default" Variant="Link" Content="Link" MinWidth="56" />
+
+                        <atom:TextBlock Grid.Row="1" Grid.Column="0" Text="Primary" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="1" Grid.Column="1" Color="Primary" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="1" Grid.Column="2" Color="Primary" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="1" Grid.Column="3" Color="Primary" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="1" Grid.Column="4" Color="Primary" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="1" Grid.Column="5" Color="Primary" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="1" Grid.Column="6" Color="Primary" Variant="Link" Content="Link" MinWidth="56" />
+
+                        <atom:TextBlock Grid.Row="2" Grid.Column="0" Text="Danger" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="2" Grid.Column="1" Color="Danger" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="2" Grid.Column="2" Color="Danger" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="2" Grid.Column="3" Color="Danger" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="2" Grid.Column="4" Color="Danger" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="2" Grid.Column="5" Color="Danger" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="2" Grid.Column="6" Color="Danger" Variant="Link" Content="Link" MinWidth="56" />
+
+                        <atom:TextBlock Grid.Row="3" Grid.Column="0" Text="Pink" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="3" Grid.Column="1" Color="Pink" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="3" Grid.Column="2" Color="Pink" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="3" Grid.Column="3" Color="Pink" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="3" Grid.Column="4" Color="Pink" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="3" Grid.Column="5" Color="Pink" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="3" Grid.Column="6" Color="Pink" Variant="Link" Content="Link" MinWidth="56" />
+
+                        <atom:TextBlock Grid.Row="4" Grid.Column="0" Text="Purple" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="4" Grid.Column="1" Color="Purple" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="4" Grid.Column="2" Color="Purple" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="4" Grid.Column="3" Color="Purple" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="4" Grid.Column="4" Color="Purple" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="4" Grid.Column="5" Color="Purple" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="4" Grid.Column="6" Color="Purple" Variant="Link" Content="Link" MinWidth="56" />
+
+                        <atom:TextBlock Grid.Row="5" Grid.Column="0" Text="Cyan" VerticalAlignment="Center" />
+                        <atom:Button Grid.Row="5" Grid.Column="1" Color="Cyan" Variant="Solid" Content="Solid" MinWidth="68" />
+                        <atom:Button Grid.Row="5" Grid.Column="2" Color="Cyan" Variant="Outlined" Content="Outlined" MinWidth="82" />
+                        <atom:Button Grid.Row="5" Grid.Column="3" Color="Cyan" Variant="Dashed" Content="Dashed" MinWidth="78" />
+                        <atom:Button Grid.Row="5" Grid.Column="4" Color="Cyan" Variant="Filled" Content="Filled" MinWidth="68" />
+                        <atom:Button Grid.Row="5" Grid.Column="5" Color="Cyan" Variant="Text" Content="Text" MinWidth="56" />
+                        <atom:Button Grid.Row="5" Grid.Column="6" Color="Cyan" Variant="Link" Content="Link" MinWidth="56" />
+                    </Grid>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Split Button &amp; Slim Button (Light &amp; Dark)"
+                                 Description="Dual-action SplitButton and 24px Slim Button for inline toolbars and Search &amp; Replace."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource SplitAndSlimButtonsTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Interactive Loading, Shapes &amp; Icons"
+                                 Description="Click Toggle Loading to test busy transition; inspect 2px keyboard focus ring via Tab."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:Button Name="LoadingToggleButton"
+                                     ButtonType="Primary"
+                                     Content="Toggle Loading"
+                                     IsLoading="{Binding IsLoadingButtonActive}"
+                                     Command="{Binding ToggleLoadingCommand}" />
+                        <atom:Button ButtonType="Primary" Icon="{inticons:IntIconProvider Kind=RunRun}" Content="Run" Command="{Binding RecordActionCommand}" CommandParameter="Run" />
+                        <atom:Button Icon="{inticons:IntIconProvider Kind=GeneralRefresh}" IconPlacement="End" Content="Refresh" Command="{Binding RecordActionCommand}" CommandParameter="Refresh" />
+                        <atom:Button Shape="Round" Content="Round Action" Command="{Binding RecordActionCommand}" CommandParameter="Round Action" />
+                        <atom:Button Shape="Circle" Icon="{inticons:IntIconProvider Kind=GeneralAdd}" AutomationProperties.Name="Add Item" Command="{Binding RecordActionCommand}" CommandParameter="Add Item" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Examples (Tip of the Day &amp; Search/Replace)"
+                                 Description="Interactive IDE button compositions following Int UI guidelines."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <Border IsVisible="{Binding IsTipCardVisible}"
+                                Background="{atom:SharedTokenResource ColorBgElevated}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="14">
+                            <StackPanel Spacing="10">
+                                <atom:TextBlock Text="{Binding CurrentTipText}" TextWrapping="Wrap" />
+                                <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                                    <atom:CheckBox Content="Don't show tips on startup" IsChecked="{Binding DontShowTipsOnStartup, Mode=TwoWay}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                                        <atom:Button Content="Close" Command="{Binding CloseTipCommand}" />
+                                        <atom:Button Content="Back" Command="{Binding PreviousTipCommand}" />
+                                        <atom:Button ButtonType="Primary" Content="Next" Command="{Binding NextTipCommand}" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <atom:Button IsVisible="{Binding !IsTipCardVisible}"
+                                     SizeType="Small"
+                                     HorizontalAlignment="Left"
+                                     Content="Show Tip of the Day"
+                                     Command="{Binding RestoreTipCommand}" />
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <atom:LineEdit Width="150" SizeType="Small" Text="{Binding ReplaceQuery, Mode=TwoWay}" PlaceholderText="Replace" />
+                                <atom:Button SizeType="Small" Content="Replace" Command="{Binding ReplaceOneCommand}" />
+                                <atom:Button SizeType="Small" Content="Replace All" Command="{Binding ReplaceAllCommand}" />
+                                <atom:Button SizeType="Small" Content="Exclude" Command="{Binding ExcludeMatchCommand}" />
+                            </StackPanel>
+                        </Border>
+                        <atom:TextBlock Text="{Binding ExampleStatus}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

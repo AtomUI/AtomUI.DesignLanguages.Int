@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:showcases="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.SelectPage"
+             x:DataType="showcases:SelectPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Dropdown (Select)"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Default Dropdown &amp; Toolbar Dropdown across Active, Validated, Focused, Disabled, and Multi-select modes."
+                    Description="Dual-theme Default dropdown States, interactive Toolbar dropdown, Content variations, and Examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Default Dropdown (Light &amp; Dark)"
+                                 Description="28 DIP Dropdown across Int UI Light and Dark themes covering Default, Error, Warning, and Disabled states."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                LightDataContext="{Binding LightDropdown}"
+                                                DarkDataContext="{Binding DarkDropdown}">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate x:DataType="showcases:SelectThemeSpecimen">
+                                <StackPanel Spacing="10">
+                                    <atom:Select PlaceholderText="{Binding ThemeLabel}">
+                                        <atom:SelectOption Header="Int UI Light" />
+                                        <atom:SelectOption Header="Int UI Dark" />
+                                        <atom:SelectOption Header="High Contrast" />
+                                    </atom:Select>
+                                    <atom:Select Status="Error" PlaceholderText="Missing required SDK">
+                                        <atom:SelectOption Header="Missing required SDK" />
+                                        <atom:SelectOption Header="JDK 21" />
+                                    </atom:Select>
+                                    <atom:Select IsEnabled="False" PlaceholderText="Disabled dropdown">
+                                        <atom:SelectOption Header="Disabled dropdown" />
+                                    </atom:Select>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Toolbar Dropdown (Light &amp; Dark)"
+                                 Description="Compact borderless toolbar dropdowns across Int UI Light and Dark themes. Choose a branch to update the active label."
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Vertical"
+                                                PanePadding="14"
+                                                LightDataContext="{Binding LightBranchToolbar}"
+                                                DarkDataContext="{Binding DarkBranchToolbar}">
+                        <controls:DualThemeShowcase.ShowcaseTemplate>
+                            <DataTemplate x:DataType="showcases:ToolbarBranchDropdownViewModel">
+                                <WrapPanel ItemSpacing="10" LineSpacing="8">
+                                    <atom:DropdownButton SizeType="Small" ButtonType="Text" Content="{Binding ButtonText}">
+                                        <atom:DropdownButton.DropdownFlyout>
+                                            <atom:MenuFlyout>
+                                                <atom:MenuItem Header="release/6.0" Command="{Binding SelectBranchCommand}" CommandParameter="release/6.0" />
+                                                <atom:MenuItem Header="main" Command="{Binding SelectBranchCommand}" CommandParameter="main" />
+                                                <atom:MenuItem Header="feature/int-ui" Command="{Binding SelectBranchCommand}" CommandParameter="feature/int-ui" />
+                                            </atom:MenuFlyout>
+                                        </atom:DropdownButton.DropdownFlyout>
+                                    </atom:DropdownButton>
+                                    <atom:DropdownButton SizeType="Small" ButtonType="Text" Content="All Files" IsEnabled="False" />
+                                </WrapPanel>
+                            </DataTemplate>
+                        </controls:DualThemeShowcase.ShowcaseTemplate>
+                    </controls:DualThemeShowcase>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Multi-Select &amp; Searchable Dropdown"
+                                 Description="Filterable single-select and multi-tag Select controls sharing Int 28/24 DIP field height."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <atom:Select IsFilterEnabled="True" IsAllowClear="True" PlaceholderText="Filter packages...">
+                            <atom:SelectOption Header="AtomUI.DesignLanguages.Int" />
+                            <atom:SelectOption Header="AtomUI.Desktop.Controls.Themes.Int" />
+                            <atom:SelectOption Header="AtomUI.Desktop.Controls.DataGrid.Themes.Int" />
+                            <atom:SelectOption Header="AtomUI.Icons.Int" />
+                        </atom:Select>
+                        <atom:Select Mode="Multiple" PlaceholderText="Select target frameworks...">
+                            <atom:SelectOption Header="net8.0" />
+                            <atom:SelectOption Header="net10.0" />
+                            <atom:SelectOption Header="net11.0" />
+                        </atom:Select>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

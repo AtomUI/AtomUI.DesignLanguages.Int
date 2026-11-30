@@ -1,0 +1,208 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.PopupPage"
+             x:DataType="local:PopupPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="RunPopupTemplate" x:DataType="local:RunPopupViewModel">
+            <controls:RoundedFrame Background="{atom:SharedTokenResource ColorBgElevated}"
+                                   BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1"
+                                   BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}"
+                                   CornerRadius="8">
+                <StackPanel>
+                    <Border Padding="12,8" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,0,0,1">
+                        <atom:TextBlock Text="Run" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </Border>
+                    <atom:ListBox IsBorderless="True"
+                                  Margin="4"
+                                  ItemsSource="{Binding Actions}"
+                                  SelectedItem="{Binding SelectedAction, Mode=TwoWay}">
+                        <atom:ListBox.Styles>
+                            <Style Selector="atom|ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </atom:ListBox.Styles>
+                        <atom:ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="local:RunActionItem">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <atom:IconPresenter Width="16"
+                                                        Height="16"
+                                                        Icon="{Binding IconKind, Converter={x:Static controls:IntIconKindToIconConverter.Instance}}" />
+                                    <atom:TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" />
+                                    <atom:TextBlock Grid.Column="2" Text="{Binding Shortcut}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextTertiary}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </atom:ListBox.ItemTemplate>
+                    </atom:ListBox>
+                    <Border Background="{atom:SharedTokenResource ColorBgLayout}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,1,0,0" Padding="12,6">
+                        <atom:TextBlock Text="{Binding FooterText}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </Border>
+                </StackPanel>
+            </controls:RoundedFrame>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Popup"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Floating 8px elevated popups with 1px Int border, search header, shortcuts, and advertiser footer."
+                    Description="Interactive Light/Dark action popups, live FlyoutHost placements, and real Search Everywhere filtering."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes (Light &amp; Dark Action Popup)"
+                                 Description="Interactive Run action popups using real AtomUI ListBox rows with active blue selection, shortcuts, and dynamic footer."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource RunPopupTemplate}"
+                                                LightDataContext="{Binding LightRunPopup}"
+                                                DarkDataContext="{Binding DarkRunPopup}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Interactive Flyout &amp; PopupConfirm"
+                                 Description="Click triggers to inspect real AtomUI Flyout anchoring, Esc dismissal, and confirmation popovers."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <WrapPanel ItemSpacing="10" LineSpacing="10">
+                            <atom:FlyoutHost Placement="Bottom" Trigger="Click">
+                                <atom:FlyoutHost.Flyout>
+                                    <atom:Flyout>
+                                        <StackPanel Width="240" Spacing="8">
+                                            <atom:TextBlock Text="Git Branches" FontWeight="SemiBold" />
+                                            <atom:SearchEdit PlaceholderText="Search branches..."
+                                                             IsAllowClear="True"
+                                                             Text="{Binding BranchQuery, Mode=TwoWay}" />
+                                            <atom:ListBox ItemsSource="{Binding FilteredBranches}"
+                                                          SelectedItem="{Binding SelectedBranch, Mode=TwoWay}">
+                                                <atom:ListBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <atom:TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                                    </DataTemplate>
+                                                </atom:ListBox.ItemTemplate>
+                                            </atom:ListBox>
+                                        </StackPanel>
+                                    </atom:Flyout>
+                                </atom:FlyoutHost.Flyout>
+                                <atom:Button ButtonType="Primary" Content="Branches Popup" />
+                            </atom:FlyoutHost>
+
+                            <atom:FlyoutHost Placement="Bottom" Trigger="Click">
+                                <atom:FlyoutHost.Flyout>
+                                    <atom:Flyout>
+                                        <StackPanel Width="220" Spacing="6">
+                                            <atom:TextBlock Text="Generate (⌘N)" FontWeight="SemiBold" />
+                                            <atom:ListBox IsBorderless="True"
+                                                          SizeType="Small"
+                                                          ItemsSource="{Binding GenerateActions}"
+                                                          SelectedItem="{Binding SelectedGenerateAction, Mode=TwoWay}">
+                                                <atom:ListBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <atom:TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                                    </DataTemplate>
+                                                </atom:ListBox.ItemTemplate>
+                                            </atom:ListBox>
+                                        </StackPanel>
+                                    </atom:Flyout>
+                                </atom:FlyoutHost.Flyout>
+                                <atom:Button Content="Generate Action" />
+                            </atom:FlyoutHost>
+
+                            <atom:PopupConfirm Title="Force Push Branch?"
+                                               ConfirmContent="Remote history on feature/int-ui will be rewritten."
+                                               ConfirmStatus="Warning"
+                                               OkText="Push"
+                                               CancelText="Cancel"
+                                               Confirmed="HandleForcePushConfirmed"
+                                               Cancelled="HandleForcePushCancelled">
+                                <atom:Button Content="Confirm Popup" />
+                            </atom:PopupConfirm>
+                        </WrapPanel>
+                        <atom:TextBlock Name="FlyoutFeedbackText"
+                                        Text="{Binding FlyoutFeedbackText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Search Everywhere Popup"
+                                 Description="Interactive navigation popup with real TabStrip scopes, live SearchEdit filtering, and selectable ListBox rows."
+                                 IsZoomEnabled="True">
+                    <controls:RoundedFrame Background="{atom:SharedTokenResource ColorBgElevated}"
+                                           BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                           BorderThickness="1"
+                                           BoxShadow="{atom:SharedTokenResource BoxShadowsTertiary}"
+                                           CornerRadius="8">
+                        <StackPanel>
+                            <Border Padding="8,2,8,0">
+                                <atom:TabStrip Name="SearchScopeTabs"
+                                               SizeType="Small"
+                                               SelectedIndex="{Binding SelectedSearchScopeIndex, Mode=TwoWay}">
+                                    <atom:TabStripItem Content="All" />
+                                    <atom:TabStripItem Content="Classes" />
+                                    <atom:TabStripItem Content="Files" />
+                                    <atom:TabStripItem Content="Symbols" />
+                                    <atom:TabStripItem Content="Actions" />
+                                </atom:TabStrip>
+                            </Border>
+                            <Border Padding="8,6" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,1,0,1">
+                                <atom:SearchEdit Name="SearchEverywhereInput"
+                                                 Text="{Binding SearchQuery, Mode=TwoWay}"
+                                                 PlaceholderText="Search everywhere..."
+                                                 IsAllowClear="True" />
+                            </Border>
+                            <atom:ListBox Name="SearchResultsList"
+                                          IsBorderless="True"
+                                          Height="132"
+                                          Margin="4"
+                                          ItemsSource="{Binding FilteredSearchResults}"
+                                          SelectedItem="{Binding SelectedSearchResult, Mode=TwoWay}">
+                                <atom:ListBox.Styles>
+                                    <Style Selector="atom|ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </atom:ListBox.Styles>
+                                <atom:ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:SearchEverywhereItem">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                            <atom:IconPresenter Width="16"
+                                                                Height="16"
+                                                                Icon="{Binding IconKind, Converter={x:Static controls:IntIconKindToIconConverter.Instance}}" />
+                                            <atom:TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" />
+                                            <atom:TextBlock Grid.Column="2" Text="{Binding Location}" FontSize="12" Foreground="{atom:SharedTokenResource ColorTextSecondary}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </atom:ListBox.ItemTemplate>
+                            </atom:ListBox>
+                            <Border Background="{atom:SharedTokenResource ColorBgLayout}"
+                                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                    BorderThickness="0,1,0,0"
+                                    Padding="10,5">
+                                <atom:TextBlock Name="SearchStatusText"
+                                                Text="{Binding SearchStatusText}"
+                                                FontSize="12"
+                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </Border>
+                        </StackPanel>
+                    </controls:RoundedFrame>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

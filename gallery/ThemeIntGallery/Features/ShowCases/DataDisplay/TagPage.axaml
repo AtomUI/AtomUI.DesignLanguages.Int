@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.TagPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Tag"
+                    Category="Int UI · Data Display"
+                    Status="Int UI"
+                    StatusTagColor="purple"
+                    Subtitle="Semantic tags, closable and variant tags, checkable filter tags, count badges, and dot status badges."
+                    Description="Verify semantic palette fills, borderless vs outlined tag contrast, toggleable filter tags, and compact status badges."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Semantic Tags"
+                                 Description="Default neutral and semantic palette tags including closable and icon tags."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                            <atom:Tag Text="Default" />
+                            <atom:Tag Text="Int UI" TagColor="blue" />
+                            <atom:Tag Text="Verified" TagColor="green" />
+                            <atom:Tag Text="Warning" TagColor="orange" />
+                            <atom:Tag Text="Error" TagColor="red" />
+                            <atom:Tag Text="Extension" TagColor="purple" />
+                        </WrapPanel>
+                        <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                            <atom:Tag Text="Solid Accent" TagColor="blue" Variant="Solid" />
+                            <atom:Tag Text="Outlined" TagColor="geekblue" Variant="Outlined" />
+                            <atom:Tag Text="Closable" TagColor="blue" IsClosable="True" />
+                            <atom:Tag Text="Search" Icon="{inticons:IntIconProvider Kind=GeneralSearch}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Checkable Tags"
+                                 Description="Interactive filter chips that toggle between neutral and active primary accent."
+                                 BadgeText="CheckableTag"
+                                 BadgeColor="geekblue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                        <atom:CheckableTag Content="Desktop.Controls" IsChecked="True" />
+                        <atom:CheckableTag Content="DataGrid" IsChecked="True" />
+                        <atom:CheckableTag Content="ColorPicker" IsChecked="False" />
+                        <atom:CheckableTag Content="Icons.Int" IsChecked="False" />
+                        <atom:CheckableTag Content="Disabled" IsChecked="True" IsEnabled="False" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Count Badges"
+                                 Description="Numeric count indicators with overflow thresholds and zero-visibility options."
+                                 BadgeText="CountBadge"
+                                 BadgeColor="blue"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="14" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:CountBadge Count="5" />
+                        <atom:CountBadge Count="12" />
+                        <atom:CountBadge Count="128" OverflowCount="99" />
+                        <atom:CountBadge Count="0" IsZeroVisible="True" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Dot Status Badges"
+                                 Description="Semantic status dots paired with concise inspection labels."
+                                 BadgeText="DotBadge"
+                                 BadgeColor="purple"
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="16" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:DotBadge Status="Default" Text="Idle" />
+                        <atom:DotBadge Status="Processing" Text="Indexing" />
+                        <atom:DotBadge Status="Success" Text="Passed" />
+                        <atom:DotBadge Status="Warning" Text="Warning" />
+                        <atom:DotBadge Status="Error" Text="Failed" />
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

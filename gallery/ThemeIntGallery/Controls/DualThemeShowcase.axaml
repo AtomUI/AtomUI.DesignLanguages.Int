@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Name="Root"
+             x:Class="ThemeIntGallery.Controls.DualThemeShowcase">
+    <controls:RoundedFrame BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                           BorderThickness="1"
+                           CornerRadius="{atom:SharedTokenResource BorderRadiusLG}">
+        <Grid Name="PaneGrid">
+            <atom:ThemeConfigProvider Name="LightProvider">
+                <Border Name="LightPane"
+                        Background="{atom:SharedTokenResource ColorBgContainer}"
+                        Padding="{Binding #Root.PanePadding}">
+                    <ContentPresenter Name="LightPresenter"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Center" />
+                </Border>
+            </atom:ThemeConfigProvider>
+            <atom:ThemeConfigProvider Name="DarkProvider">
+                <Border Name="DarkPane"
+                        Background="{atom:SharedTokenResource ColorBgContainer}"
+                        Padding="{Binding #Root.PanePadding}">
+                    <ContentPresenter Name="DarkPresenter"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Center" />
+                </Border>
+            </atom:ThemeConfigProvider>
+        </Grid>
+    </controls:RoundedFrame>
+</UserControl>

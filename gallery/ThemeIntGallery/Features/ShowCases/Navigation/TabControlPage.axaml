@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.TabControlPage">
+    <UserControl.Resources>
+        <DataTemplate x:Key="RegularTabsTemplate">
+            <atom:TabControl>
+                <atom:TabItem Header="General">
+                    <atom:TextBlock Text="General preferences content pane." Margin="0,10,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </atom:TabItem>
+                <atom:TabItem Header="Appearance">
+                    <atom:TextBlock Text="Appearance and Int UI density configuration." Margin="0,10,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </atom:TabItem>
+                <atom:TabItem Header="Keymap">
+                    <atom:TextBlock Text="macOS and Windows/Linux keymap bindings." Margin="0,10,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </atom:TabItem>
+                <atom:TabItem Header="Disabled" IsEnabled="False" />
+            </atom:TabControl>
+        </DataTemplate>
+
+        <DataTemplate x:Key="EditorTabsTemplate">
+            <atom:TabControl>
+                <atom:TabItem Header="IntLanguage.cs" Icon="{inticons:IntIconProvider Kind=FileTypesJava}" IsClosable="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="10,8" Margin="0,6,0,0" CornerRadius="4">
+                        <atom:TextBlock Text="public sealed class IntLanguage : DesignLanguage&lt;IntToken&gt;" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                    </Border>
+                </atom:TabItem>
+                <atom:TabItem Header="IntToken.cs" Icon="{inticons:IntIconProvider Kind=FileTypesText}" IsClosable="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="10,8" Margin="0,6,0,0" CornerRadius="4">
+                        <atom:TextBlock Text="public partial Color BlueSelectionBg { get; set; }" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                    </Border>
+                </atom:TabItem>
+                <atom:TabItem Header="README.md" Icon="{inticons:IntIconProvider Kind=FileTypesText}" IsClosable="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="10,8" Margin="0,6,0,0" CornerRadius="4">
+                        <atom:TextBlock Text="# AtomUI.DesignLanguages.Int" FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace" FontSize="12" />
+                    </Border>
+                </atom:TabItem>
+            </atom:TabControl>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Tab"
+                    Category="Int UI · Navigation"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Regular tabs and Editor tabs with 3px #3574F0 active underline, file icons, and closable pills."
+                    Description="Dual-theme Regular tabs &amp; Editor tabs plus Preferences / Editor Examples."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Regular Tabs (Light &amp; Dark)"
+                                 Description="3px #3574F0 active underline indicator and dense Int tab spacing across Light and Dark."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource RegularTabsTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Editor Tabs (Light &amp; Dark)"
+                                 Description="Closable file tabs with Int file-type icons across Int UI Light and Dark themes."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource EditorTabsTemplate}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Card Tabs &amp; Vertical Placement"
+                                 Description="CardTabControl variant and left-docked vertical tabs."
+                                 BadgeText="CardTabControl"
+                                 BadgeColor="purple"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <atom:CardTabControl IsShowAddTabButton="True">
+                        <atom:TabItem Header="Debug Console" IsClosable="True">
+                            <atom:TextBlock Text="Debugger attached to ThemeIntGallery.Desktop." Margin="0,8,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </atom:TabItem>
+                        <atom:TabItem Header="Build Output" IsClosable="True">
+                            <atom:TextBlock Text="Build succeeded. 0 Warning(s), 0 Error(s)." Margin="0,8,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </atom:TabItem>
+                        <atom:TabItem Header="Problems" IsClosable="True">
+                            <atom:TextBlock Text="No issues found in current workspace." Margin="0,8,0,0" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </atom:TabItem>
+                    </atom:CardTabControl>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

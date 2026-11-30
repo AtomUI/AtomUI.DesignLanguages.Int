@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../build/Output.App.props" />
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <IsPackable>false</IsPackable>
+        <AtomUILanguageContractVersion>2</AtomUILanguageContractVersion>
+        <AtomUIRegistrationPackageId>$(AssemblyName)</AtomUIRegistrationPackageId>
+    </PropertyGroup>
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/**/*.*" Exclude="Assets/atomui-int-banner.png" />
+        <AvaloniaResource Include="../../resources/logo.png" Link="Assets/gallery-logo.png" />
+    </ItemGroup>
+    <ItemGroup>
+        <AssemblyMetadata Include="IntVersion" Value="$(IntVersion)" />
+        <AssemblyMetadata Include="AtomUIVersion" Value="$(AtomUIVersion)" />
+        <AssemblyMetadata Include="AvaloniaVersion" Value="$(AvaloniaVersion)" />
+        <InternalsVisibleTo Include="ThemeIntGallery.Tests" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" />
+        <PackageReference Include="AtomUI.Desktop.Controls" />
+        <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker" />
+        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid" />
+        <PackageReference Include="AtomUI.Icons.AntDesign" />
+        <PackageReference Include="AtomUI.Toolkits.GalleryBase" />
+        <PackageReference Include="AtomUI.Generator"
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"
+                          PrivateAssets="all" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(UsePublishedIntPackages)' != 'true'">
+        <ProjectReference Include="../../src/AtomUI.Icons.Int/AtomUI.Icons.Int.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Fonts.Inter/AtomUI.Fonts.Inter.csproj" />
+        <ProjectReference Include="../../src/AtomUI.Fonts.JetBrainsMono/AtomUI.Fonts.JetBrainsMono.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(UsePublishedIntPackages)' == 'true'">
+        <PackageReference Include="AtomUI.Icons.Int" />
+        <PackageReference Include="AtomUI.Fonts.Inter" />
+        <PackageReference Include="AtomUI.Fonts.JetBrainsMono" />
+    </ItemGroup>
+</Project>

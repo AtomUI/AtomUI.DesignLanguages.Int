@@ -22,7 +22,7 @@
 在仓库根目录运行桌面 Gallery。
 
 ```sh
-dotnet run --project gallery/IntGallery.Desktop
+dotnet run --project gallery/ThemeIntGallery.Desktop
 ```
 
 Gallery 提供概览、3 个设计基础页（色彩、排版与字体、间距与 Token）、12 个严格锚定 Figma Int UI Kit（`6222:73687`）的精炼组件 Showcase 页、完全对标 `MaterialIconsPackages` 的分类图标目录（`955:20814`）以及社区与合规声明。Int 语言与取值待实现期间，演示默认使用已发布的 AtomUI Ant Design 主题。

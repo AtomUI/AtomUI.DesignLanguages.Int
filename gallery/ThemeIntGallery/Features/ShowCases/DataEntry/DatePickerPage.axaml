@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             x:Class="ThemeIntGallery.Features.ShowCases.DatePickerPage">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="DatePicker"
+                    Category="Int UI · Data Entry"
+                    Status="Int UI"
+                    StatusTagColor="geekblue"
+                    Subtitle="DatePicker, TimePicker, and embedded Calendar preview harmonized with Int input height, borders, and surface elevation."
+                    Description="Verify picker trigger height alignment with LineEdit, popup surface tokens, validation states, and Calendar cell contrast."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="DatePicker and TimePicker"
+                                 Description="Standard date, date-time, and time picker inputs aligned to Int control height."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <WrapPanel ItemSpacing="10" LineSpacing="8">
+                            <atom:DatePicker Width="180" PlaceholderText="Select date" />
+                            <atom:TimePicker Width="140" PlaceholderText="Select time" />
+                        </WrapPanel>
+                        <atom:DatePicker Width="220" IsShowTime="True" PlaceholderText="Select date and time" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Validation, Sizes, and Disabled"
+                                 Description="Error, Warning, Small, and Disabled states for date and time pickers."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <WrapPanel ItemSpacing="10" LineSpacing="8">
+                            <atom:DatePicker Width="170" Status="Error" PlaceholderText="Invalid date" />
+                            <atom:DatePicker Width="170" Status="Warning" PlaceholderText="Expiring date" />
+                        </WrapPanel>
+                        <WrapPanel ItemSpacing="10" LineSpacing="8">
+                            <atom:DatePicker Width="150" SizeType="Small" PlaceholderText="Small date" />
+                            <atom:DatePicker Width="150" IsEnabled="False" PlaceholderText="Disabled date" />
+                            <atom:TimePicker Width="150" IsEnabled="False" PlaceholderText="Disabled time" />
+                        </WrapPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Calendar Preview"
+                                 Description="Compact embedded Calendar card demonstrating month header, today outline, and active selection."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:RoundedFrame BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                           BorderThickness="1"
+                                           CornerRadius="8"
+                                           Background="{atom:SharedTokenResource ColorBgContainer}"
+                                           HorizontalAlignment="Left">
+                        <atom:Calendar Fullscreen="False" Width="268" />
+                    </controls:RoundedFrame>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

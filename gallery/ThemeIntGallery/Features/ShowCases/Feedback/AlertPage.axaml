@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.AlertPage"
+             x:DataType="local:AlertPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="AlertStatesBoardTemplate" x:DataType="local:AlertThemeBoardViewModel">
+            <StackPanel Spacing="14">
+                <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}" Padding="18">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <inticons:GeneralQuestionDialog Width="28" Height="28" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <atom:TextBlock Text="Confirm Exit" FontSize="14" FontWeight="SemiBold" />
+                            <atom:TextBlock Text="Are you sure you want to exit?" TextWrapping="Wrap" />
+                            <atom:CheckBox Content="Do not ask again" IsChecked="{Binding DontAskAgain, Mode=TwoWay}" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+                                <atom:Button Content="Cancel" Command="{Binding RecordInlineActionCommand}" CommandParameter="Confirm Exit · Cancel" />
+                                <atom:Button ButtonType="Primary" Content="OK" Command="{Binding ConfirmExitOkCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}" Padding="18">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <inticons:GeneralErrorDialog Width="28" Height="28" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <atom:TextBlock Text="Select Home Directory for JDK" FontSize="14" FontWeight="SemiBold" />
+                            <atom:TextBlock Text="The selected directory is not a valid home for JDK." TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+                                <atom:Button ButtonType="Primary" Content="OK" Command="{Binding RecordInlineActionCommand}" CommandParameter="JDK Error · Acknowledged" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}" Padding="18">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <inticons:GeneralWarningDialog Width="28" Height="28" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <atom:TextBlock Text="Install Required Plugins" FontSize="14" FontWeight="SemiBold" />
+                            <atom:TextBlock Text="The selected plugin requires dependencies to be installed." TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+                                <atom:Button Content="Cancel" Command="{Binding RecordInlineActionCommand}" CommandParameter="Plugin Dependencies · Cancel" />
+                                <atom:Button ButtonType="Primary" Content="Install" Command="{Binding RecordInlineActionCommand}" CommandParameter="Plugin Dependencies · Install started" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Alert"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Modal confirmation alerts informing users about Question, Error, and Warning operations."
+                    Description="Live AtomUI MessageBox modal launchers plus interactive Light (#F7F8FA) &amp; Dark (#2B2D30) alert cards."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Live Modal Alerts (AtomUI MessageBox)"
+                                 Description="Launch real modal AtomUI MessageBox overlays for Question/Confirm, Error, Warning, and Information states."
+                                 BadgeText="MessageBox"
+                                 BadgeColor="geekblue"
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <WrapPanel ItemSpacing="10" LineSpacing="10">
+                            <atom:Button ButtonType="Primary" Content="Confirm Exit (Question)" Command="{Binding LaunchConfirmModalCommand}" />
+                            <atom:Button IsDanger="True" Content="Invalid JDK (Error)" Command="{Binding LaunchErrorModalCommand}" />
+                            <atom:Button Content="Required Plugins (Warning)" Command="{Binding LaunchWarningModalCommand}" />
+                            <atom:Button Content="Project Synced (Info)" Command="{Binding LaunchInfoModalCommand}" />
+                        </WrapPanel>
+                        <atom:TextBlock Name="AlertResultText"
+                                        Text="{Binding ResultText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="States (Light &amp; Dark)"
+                                 Description="Question, Error, and Warning alerts in Light and Dark with working actions and checkbox state."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <controls:DualThemeShowcase Orientation="Horizontal"
+                                                ShowcaseTemplate="{StaticResource AlertStatesBoardTemplate}"
+                                                LightDataContext="{Binding LightBoard}"
+                                                DarkDataContext="{Binding DarkBoard}" />
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Width &amp; Button Rules"
+                                 Description="Default 370px width, 440px for long copy (&gt;130 chars) with optional Help button, or auto-expanded for 4 actions."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" Padding="18" MaxWidth="440" HorizontalAlignment="Left">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <inticons:GeneralWarningDialog Width="28" Height="28" VerticalAlignment="Top" />
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <atom:TextBlock Text="Trust Project?" FontSize="14" FontWeight="SemiBold" />
+                                <atom:TextBlock Text="Opening this folder may execute build scripts. If you don't trust the source, preview in Safe Mode to browse code without executing tasks." TextWrapping="Wrap" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <Grid ColumnDefinitions="Auto,*" Margin="0,8,0,0">
+                                    <atom:Button SizeType="Small" ButtonType="Text" Icon="{inticons:IntIconProvider Kind=GeneralHelp}" AutomationProperties.Name="Help" atom:ToolTip.Tip="Learn about Safe Mode" Command="{Binding RecordInlineActionCommand}" CommandParameter="Trust Project · Opened Safe Mode help" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                                        <atom:Button Content="Stay in Safe Mode" Command="{Binding RecordInlineActionCommand}" CommandParameter="Trust Project · Staying in Safe Mode" />
+                                        <atom:Button ButtonType="Primary" Content="Trust Project" Command="{Binding RecordInlineActionCommand}" CommandParameter="Trust Project · Project trusted" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Multi-Action Alert (4 Buttons)"
+                                 Description="Expand the alert width automatically when 3–4 actions exceed 348px."
+                                 IsZoomEnabled="True">
+                    <Border Background="{atom:SharedTokenResource ColorBgElevated}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" Padding="18">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <inticons:GeneralQuestionDialog Width="28" Height="28" VerticalAlignment="Top" />
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <atom:TextBlock Text="Copy Files" FontSize="14" FontWeight="SemiBold" />
+                                <atom:TextBlock Text="File 'readme.md' already exists in directory '~/Projects/AtomUI.DesignLanguages.Int/docs'." TextWrapping="Wrap" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <WrapPanel HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8" Margin="0,8,0,0">
+                                    <atom:Button Content="Skip for All" Command="{Binding RecordInlineActionCommand}" CommandParameter="Copy Files · Skip for All" />
+                                    <atom:Button Content="Overwrite for All" Command="{Binding RecordInlineActionCommand}" CommandParameter="Copy Files · Overwrite for All" />
+                                    <atom:Button Content="Skip" Command="{Binding RecordInlineActionCommand}" CommandParameter="Copy Files · Skipped readme.md" />
+                                    <atom:Button ButtonType="Primary" Content="Overwrite" Command="{Binding RecordInlineActionCommand}" CommandParameter="Copy Files · Overwrote readme.md" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

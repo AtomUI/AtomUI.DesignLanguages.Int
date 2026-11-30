@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.BreadcrumbPage"
+             x:DataType="local:BreadcrumbPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Breadcrumb"
+                    Category="Int UI · Navigation"
+                    Status="Int UI"
+                    StatusTagColor="purple"
+                    Subtitle="Hierarchical path navigation with secondary ancestors, crisp primary leaf, and Int ToolbarHoverBg hover pills."
+                    Description="Verify ancestor/leaf text contrast, separator tone, icon alignment, custom chevron separators, and interactive click feedback."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="File Path Hierarchy"
+                                 Description="Compact project path breadcrumb showing muted ancestors and high-contrast active file leaf."
+                                 IsZoomEnabled="True">
+                    <atom:Breadcrumb>
+                        <atom:BreadcrumbItem Content="AtomUI.DesignLanguages.Int" Command="{Binding SelectSegmentCommand}" CommandParameter="AtomUI.DesignLanguages.Int" />
+                        <atom:BreadcrumbItem Content="src" Command="{Binding SelectSegmentCommand}" CommandParameter="src" />
+                        <atom:BreadcrumbItem Content="AtomUI.Desktop.Controls.Themes.Int" Command="{Binding SelectSegmentCommand}" CommandParameter="AtomUI.Desktop.Controls.Themes.Int" />
+                        <atom:BreadcrumbItem Content="ButtonTokenRule.cs" Command="{Binding SelectSegmentCommand}" CommandParameter="ButtonTokenRule.cs" />
+                    </atom:Breadcrumb>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Icons &amp; Custom Separator"
+                                 Description="IDE navigation-bar style breadcrumbs with Int folder/module/code icons and custom '>' separator."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <atom:Breadcrumb>
+                            <atom:BreadcrumbItem Content="Workspace" Icon="{inticons:IntIconProvider Kind=NodesFolder}" Command="{Binding SelectSegmentCommand}" CommandParameter="Workspace" />
+                            <atom:BreadcrumbItem Content="Themes.Int" Icon="{inticons:IntIconProvider Kind=NodesModule}" Command="{Binding SelectSegmentCommand}" CommandParameter="Themes.Int" />
+                            <atom:BreadcrumbItem Content="BreadcrumbTokenRule.cs" Icon="{inticons:IntIconProvider Kind=ActionsReformatCode}" Command="{Binding SelectSegmentCommand}" CommandParameter="BreadcrumbTokenRule.cs" />
+                        </atom:Breadcrumb>
+                        <atom:Breadcrumb Separator="&gt;">
+                            <atom:BreadcrumbItem Content="Settings" Icon="{inticons:IntIconProvider Kind=GeneralSettings}" Command="{Binding SelectSegmentCommand}" CommandParameter="Settings" />
+                            <atom:BreadcrumbItem Content="Appearance" Command="{Binding SelectSegmentCommand}" CommandParameter="Appearance" />
+                            <atom:BreadcrumbItem Content="Int UI" Command="{Binding SelectSegmentCommand}" CommandParameter="Int UI" />
+                        </atom:Breadcrumb>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Interactive Navigation Segments"
+                                 Description="Hover segments to inspect ToolbarHoverBg pill highlight and click to verify segment selection."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <Border Background="{atom:SharedTokenResource ColorBgContainer}"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12,8">
+                            <atom:Breadcrumb Separator="&gt;">
+                                <atom:BreadcrumbItem Content="AtomUI.DesignLanguages.Int" Icon="{inticons:IntIconProvider Kind=NodesFolder}" Command="{Binding SelectSegmentCommand}" CommandParameter="AtomUI.DesignLanguages.Int" />
+                                <atom:BreadcrumbItem Content="gallery" Icon="{inticons:IntIconProvider Kind=NodesFolder}" Command="{Binding SelectSegmentCommand}" CommandParameter="gallery" />
+                                <atom:BreadcrumbItem Content="ThemeIntGallery" Icon="{inticons:IntIconProvider Kind=NodesModule}" Command="{Binding SelectSegmentCommand}" CommandParameter="ThemeIntGallery" />
+                                <atom:BreadcrumbItem Content="Navigation" Icon="{inticons:IntIconProvider Kind=NodesFolder}" Command="{Binding SelectSegmentCommand}" CommandParameter="Navigation" />
+                                <atom:BreadcrumbItem Content="BreadcrumbPage.axaml" Icon="{inticons:IntIconProvider Kind=FileTypesText}" Command="{Binding SelectSegmentCommand}" CommandParameter="BreadcrumbPage.axaml" />
+                            </atom:Breadcrumb>
+                        </Border>
+                        <atom:TextBlock Name="SelectedSegmentText"
+                                        Text="{Binding SelectedSegmentText}"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

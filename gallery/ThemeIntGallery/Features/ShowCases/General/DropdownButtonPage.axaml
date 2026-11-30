@@ -1,0 +1,144 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.DropdownButtonPage"
+             x:DataType="local:DropdownButtonPageViewModel"
+             x:CompileBindings="True">
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="DropdownButton"
+                    Category="Int UI · General"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Single-target action button opening an attached Int MenuFlyout."
+                    Description="Verify dropdown chevron alignment, anchor gap, button hierarchy variants, trigger modes, and disabled states."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Button Hierarchy &amp; Menus"
+                                 Description="Default, Primary, Text, and Danger dropdown triggers with anchored MenuFlyout."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10">
+                        <atom:DropdownButton Name="DropdownButtonSample" Content="Run Target">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Debug · net10.0" Command="{Binding SelectActionCommand}" CommandParameter="Debug · net10.0" />
+                                    <atom:MenuItem Header="Release · net10.0" Command="{Binding SelectActionCommand}" CommandParameter="Release · net10.0" />
+                                    <atom:MenuSeparator />
+                                    <atom:MenuItem Header="NativeAOT Profile" Command="{Binding SelectActionCommand}" CommandParameter="NativeAOT Profile" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                        <atom:DropdownButton ButtonType="Primary" Content="New Artifact">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="NuGet Package" Command="{Binding SelectActionCommand}" CommandParameter="NuGet Package" />
+                                    <atom:MenuItem Header="Token Snapshot" Command="{Binding SelectActionCommand}" CommandParameter="Token Snapshot" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                        <atom:DropdownButton ButtonType="Text" Content="More Actions">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Export Diagnostics" Command="{Binding SelectActionCommand}" CommandParameter="Export Diagnostics" />
+                                    <atom:MenuItem Header="Copy Diagnostic Path" Command="{Binding SelectActionCommand}" CommandParameter="Copy Diagnostic Path" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                        <atom:DropdownButton IsDanger="True" Content="Reset">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Reset Layout" Command="{Binding SelectActionCommand}" CommandParameter="Reset Layout" />
+                                    <atom:MenuItem Header="Reset All Preferences" IsDanger="True" Command="{Binding SelectActionCommand}" CommandParameter="Reset All Preferences" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Sizes, Icons &amp; Hover Trigger"
+                                 Description="Large, Middle, and Small (Slim) dropdown buttons plus hover-triggered flyout."
+                                 IsZoomEnabled="True">
+                    <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+                        <atom:DropdownButton SizeType="Large"
+                                             Icon="{inticons:IntIconProvider Kind=GeneralVcs}"
+                                             Content="{Binding ActiveBranch}">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="main" Command="{Binding SelectBranchCommand}" CommandParameter="main" />
+                                    <atom:MenuItem Header="release/6.0" Command="{Binding SelectBranchCommand}" CommandParameter="release/6.0" />
+                                    <atom:MenuItem Header="feature/gallery-split" Command="{Binding SelectBranchCommand}" CommandParameter="feature/gallery-split" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                        <atom:DropdownButton SizeType="Small"
+                                             Icon="{inticons:IntIconProvider Kind=GeneralFilter}"
+                                             Content="Filter">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Core Controls Only" ToggleType="CheckBox" IsChecked="True" Command="{Binding SelectActionCommand}" CommandParameter="Filter: Core Controls Only" />
+                                    <atom:MenuItem Header="Show Deprecated" ToggleType="CheckBox" Command="{Binding SelectActionCommand}" CommandParameter="Filter: Show Deprecated" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                        <atom:DropdownButton TriggerType="Hover" Content="Hover Menu">
+                            <atom:DropdownButton.DropdownFlyout>
+                                <atom:MenuFlyout>
+                                    <atom:MenuItem Header="Quick Inspect" Command="{Binding SelectActionCommand}" CommandParameter="Quick Inspect" />
+                                    <atom:MenuItem Header="View Token Rule" Command="{Binding SelectActionCommand}" CommandParameter="View Token Rule" />
+                                </atom:MenuFlyout>
+                            </atom:DropdownButton.DropdownFlyout>
+                        </atom:DropdownButton>
+                    </WrapPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Placement, Indicator &amp; States"
+                                 Description="Custom flyout placement, hidden open indicator for icon menus, loading, and disabled states."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="12">
+                        <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+                            <atom:DropdownButton Placement="TopEdgeAlignedLeft" Content="Open Above">
+                                <atom:DropdownButton.DropdownFlyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="Top Option A" Command="{Binding SelectActionCommand}" CommandParameter="Top Option A" />
+                                        <atom:MenuItem Header="Top Option B" Command="{Binding SelectActionCommand}" CommandParameter="Top Option B" />
+                                    </atom:MenuFlyout>
+                                </atom:DropdownButton.DropdownFlyout>
+                            </atom:DropdownButton>
+                            <atom:DropdownButton ButtonType="Text"
+                                                 SizeType="Small"
+                                                 IsShowOpenIndicator="False"
+                                                 Icon="{inticons:IntIconProvider Kind=GeneralSettings}"
+                                                 AutomationProperties.Name="Settings menu">
+                                <atom:DropdownButton.DropdownFlyout>
+                                    <atom:MenuFlyout>
+                                        <atom:MenuItem Header="Compact Density" Command="{Binding SelectActionCommand}" CommandParameter="Compact Density" />
+                                        <atom:MenuItem Header="Theme Preferences" Command="{Binding SelectActionCommand}" CommandParameter="Theme Preferences" />
+                                    </atom:MenuFlyout>
+                                </atom:DropdownButton.DropdownFlyout>
+                            </atom:DropdownButton>
+                            <atom:DropdownButton ButtonType="Primary" IsLoading="True" Content="Loading..." />
+                            <atom:DropdownButton Content="Disabled" IsEnabled="False" />
+                            <atom:DropdownButton ButtonType="Primary" Content="Primary Disabled" IsEnabled="False" />
+                        </WrapPanel>
+                        <atom:TextBlock Text="{Binding SelectedActionText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+    </Grid>
+</UserControl>

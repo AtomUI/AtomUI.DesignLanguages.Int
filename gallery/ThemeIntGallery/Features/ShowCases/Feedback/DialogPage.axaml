@@ -1,0 +1,217 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:inticons="https://atomui.net/icons/int"
+             xmlns:gb="using:AtomUI.Toolkits.GalleryBase.Controls"
+             xmlns:controls="using:ThemeIntGallery.Controls"
+             xmlns:local="using:ThemeIntGallery.Features.ShowCases"
+             x:Class="ThemeIntGallery.Features.ShowCases.DialogPage"
+             x:DataType="local:DialogPageViewModel"
+             x:CompileBindings="True">
+    <UserControl.Resources>
+        <DataTemplate x:Key="PreferencesDialogTemplate" x:DataType="local:PreferencesDialogViewModel">
+            <controls:RoundedFrame Background="{atom:SharedTokenResource ColorBgElevated}"
+                                   BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1"
+                                   CornerRadius="8"
+                                   BoxShadow="{atom:SharedTokenResource BoxShadowsSecondary}">
+                <StackPanel>
+                    <Border Height="33" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,0,0,1" Padding="12,0">
+                        <atom:TextBlock Text="Preferences" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="20,16" Spacing="8">
+                        <atom:TextBlock Text="Dialog body area with 1px header and footer dividers when hosting full-height split panes."
+                                        TextWrapping="Wrap"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        <atom:CheckBox Content="Enable split-pane border lines"
+                                       IsChecked="{Binding EnableSplitDividers, Mode=TwoWay}" />
+                    </StackPanel>
+                    <Border BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,1,0,0" Padding="14,10">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <atom:Button SizeType="Small"
+                                         ButtonType="Text"
+                                         VerticalAlignment="Center"
+                                         Icon="{inticons:IntIconProvider Kind=GeneralHelp}"
+                                         AutomationProperties.Name="Help"
+                                         atom:ToolTip.Tip="Open Preferences help"
+                                         Command="{Binding HelpCommand}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" VerticalAlignment="Center">
+                                <atom:Button Content="Cancel" VerticalAlignment="Center" Command="{Binding CancelCommand}" />
+                                <atom:Button Content="Apply" VerticalAlignment="Center" Command="{Binding ApplyCommand}" />
+                                <atom:Button ButtonType="Primary" Content="OK" VerticalAlignment="Center" Command="{Binding OkCommand}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </controls:RoundedFrame>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
+        <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
+            <gb:GalleryShowCaseHost.Header>
+                <gb:GalleryShowCaseHeader
+                    Title="Dialog"
+                    Category="Int UI · Feedback"
+                    Status="Int UI"
+                    StatusTagColor="blue"
+                    Subtitle="Modal dialogs with Light (#F7F8FA) &amp; Dark (#2B2D30) surfaces, 8px corners, header/footer rules, and Settings / New Project examples."
+                    Description="Interactive Dual-theme Preferences dialogs, Move File &amp; live overlay Dialog/Drawer, and real TreeView Settings sidebar."
+                    Package="AtomUI.Desktop.Controls + Themes.Int" />
+            </gb:GalleryShowCaseHost.Header>
+
+            <gb:ShowCasePanel Name="ExamplesContent"
+                              MaxColumns="2"
+                              ColumnGap="16"
+                              RowGap="16"
+                              IsScrollEnabled="False"
+                              ContentMargin="28,10,28,28">
+                <gb:ShowCaseItem Title="Themes (Light &amp; Dark)"
+                                 Description="Standard Int dialog surface (#F7F8FA Light / #2B2D30 Dark), 33px centered title header, and interactive Help + Cancel + Apply + OK footer."
+                                 IsOccupyEntireRow="True"
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="10">
+                        <controls:DualThemeShowcase Orientation="Horizontal"
+                                                    ShowcaseTemplate="{StaticResource PreferencesDialogTemplate}"
+                                                    LightDataContext="{Binding LightPreferences}"
+                                                    DarkDataContext="{Binding DarkPreferences}" />
+                        <atom:TextBlock Name="DialogFeedbackText"
+                                        Text="{Binding DialogFeedbackText}"
+                                        FontSize="12"
+                                        Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Content: Borderless &amp; Footer with Checkbox"
+                                 Description="When there is no vertical split section, omit header/footer borders; launch real overlay Dialog or Drawer below."
+                                 IsZoomEnabled="True">
+                    <StackPanel Spacing="14">
+                        <Border Background="{atom:SharedTokenResource ColorBgLayout}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8" Padding="18">
+                            <StackPanel Spacing="12">
+                                <atom:TextBlock Text="Move File" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                <atom:TextBlock Text="Move file /src/AtomUI.DesignLanguages.Int/IntToken.cs to target directory:" TextWrapping="Wrap" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                                <atom:LineEdit Text="{Binding MoveTargetPath, Mode=TwoWay}" />
+                                <Grid ColumnDefinitions="Auto,*" Margin="0,6,0,0">
+                                    <atom:CheckBox Content="Open moved file in editor" IsChecked="{Binding OpenMovedFileInEditor, Mode=TwoWay}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                                        <atom:Button Content="Cancel" Command="{Binding CancelMoveCommand}" />
+                                        <atom:Button ButtonType="Primary" Content="Refactor" Command="{Binding RefactorMoveCommand}" />
+                                    </StackPanel>
+                                </Grid>
+                                <atom:TextBlock Text="{Binding MoveFileStatusText}"
+                                                TextWrapping="Wrap"
+                                                FontSize="12"
+                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </StackPanel>
+                        </Border>
+                        <WrapPanel ItemSpacing="10" LineSpacing="10">
+                            <atom:Button ButtonType="Primary" Content="Open Overlay Dialog" Command="{Binding OpenOverlayDialogCommand}" />
+                            <atom:Button Content="Open Slide-Over Drawer" Command="{Binding OpenDrawerCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </gb:ShowCaseItem>
+
+                <gb:ShowCaseItem Title="Example: Settings Dialog &amp; Drawer"
+                                 Description="Split-sidebar Settings dialog with live SearchEdit filtering, real AtomUI TreeView navigation, Select, and CheckBox controls."
+                                 IsZoomEnabled="True">
+                    <controls:RoundedFrame Background="{atom:SharedTokenResource ColorBgContainer}" BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1" CornerRadius="8">
+                        <Grid ColumnDefinitions="180,*">
+                            <Border Background="{atom:SharedTokenResource ColorBgLayout}" BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}" BorderThickness="0,0,1,0" Padding="8">
+                                <StackPanel Spacing="6">
+                                    <atom:SearchEdit Name="SettingsSearchInput"
+                                                     SizeType="Small"
+                                                     PlaceholderText="Search"
+                                                     IsAllowClear="True"
+                                                     Text="{Binding SettingsSearchQuery, Mode=TwoWay}" />
+                                    <atom:TreeView Name="SettingsCategoryTree"
+                                                   Height="170"
+                                                   ItemsSource="{Binding FilteredCategories}"
+                                                   SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14" Spacing="10">
+                                <atom:TextBlock Name="SettingsPaneTitle" Text="{Binding SettingsPaneTitle}" FontWeight="SemiBold" />
+
+                                <StackPanel Name="AppearanceSettingsPane" Spacing="10" IsVisible="{Binding IsAppearanceVisible}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Theme:" VerticalAlignment="Center" />
+                                        <atom:Select Width="140" PlaceholderText="Int UI Light">
+                                            <atom:SelectOption Header="Int UI Light" />
+                                            <atom:SelectOption Header="Int UI Dark" />
+                                        </atom:Select>
+                                    </StackPanel>
+                                    <atom:CheckBox Content="Sync with OS theme" IsChecked="True" />
+                                    <atom:CheckBox Content="Use compact mode (24 DIP)" />
+                                </StackPanel>
+
+                                <StackPanel Name="KeymapSettingsPane" Spacing="8" IsVisible="{Binding IsKeymapVisible}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Keymap:" VerticalAlignment="Center" />
+                                        <atom:ComboBox Width="150" SelectedIndex="0">
+                                            <atom:ComboBoxItem Content="macOS (Int UI)" />
+                                            <atom:ComboBoxItem Content="Windows / Linux" />
+                                        </atom:ComboBox>
+                                    </StackPanel>
+                                    <atom:CheckBox Content="Use national keyboard layouts" IsChecked="False" />
+                                </StackPanel>
+
+                                <StackPanel Name="EditorSettingsPane" Spacing="8" IsVisible="{Binding IsEditorVisible}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <atom:TextBlock Text="Font:" VerticalAlignment="Center" />
+                                        <atom:ComboBox Width="150" SelectedIndex="0">
+                                            <atom:ComboBoxItem Content="JetBrains Mono" />
+                                            <atom:ComboBoxItem Content="Inter" />
+                                        </atom:ComboBox>
+                                    </StackPanel>
+                                    <atom:CheckBox Content="Enable font ligatures" IsChecked="True" />
+                                    <atom:CheckBox Content="Show soft wraps in editor" IsChecked="False" />
+                                </StackPanel>
+
+                                <StackPanel Name="PluginsSettingsPane" Spacing="8" IsVisible="{Binding IsPluginsVisible}">
+                                    <atom:CheckBox Content="AtomUI.DesignLanguages.Int (Bundled)" IsChecked="True" />
+                                    <atom:CheckBox Content="AtomUI.Icons.Int (2,272 icons)" IsChecked="True" />
+                                    <atom:CheckBox Content="AtomUI.Fonts.JetBrainsMono" IsChecked="True" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </controls:RoundedFrame>
+                </gb:ShowCaseItem>
+            </gb:ShowCasePanel>
+        </gb:GalleryShowCaseHost>
+
+        <atom:Dialog Name="SampleOverlayDialog"
+                     Title="Configure Build Target"
+                     DialogHostType="Overlay"
+                     IsOpen="{Binding IsOverlayDialogOpen, Mode=TwoWay}"
+                     IsModal="True"
+                     IsClosable="True"
+                     IsMaskClosable="True"
+                     IsFooterVisible="True"
+                     StandardButtons="Ok, Cancel"
+                     DefaultStandardButton="Ok"
+                     EscapeStandardButton="Cancel"
+                     HostWidth="420">
+            <atom:TextBlock Text="Confirm that Release builds target net8.0, net10.0, and net11.0 before packing."
+                            TextWrapping="Wrap"
+                            Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+        </atom:Dialog>
+
+        <atom:Drawer Name="SampleRightDrawer"
+                     Title="Inspector Settings"
+                     Placement="Right"
+                     SizeType="Small"
+                     IsOpen="{Binding IsDrawerOpen, Mode=TwoWay}"
+                     IsShowMask="True"
+                     IsShowCloseButton="True"
+                     IsCloseOnMaskClick="True">
+            <StackPanel Spacing="12">
+                <atom:TextBlock Text="Drawer panel harmonized with Int overlay border and directional shadow."
+                                TextWrapping="Wrap"
+                                Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                <atom:CheckBox Content="Show token overlay guides" IsChecked="True" />
+                <atom:CheckBox Content="Highlight inactive focus surfaces" IsChecked="False" />
+                <atom:Button HorizontalAlignment="Left" ButtonType="Primary" Content="Done" Command="{Binding CloseDrawerCommand}" />
+            </StackPanel>
+        </atom:Drawer>
+    </Grid>
+</UserControl>
