@@ -1,0 +1,17 @@
+using AtomUI.DesignLanguages.Int;
+using AtomUI.Theme.Languages;
+
+namespace AtomUI.Desktop.Controls.Themes.Int;
+
+/// <summary>Int UI values for <see cref="CircleProgressToken"/> (Grade B harmonized).</summary>
+[ControlTokenRule]
+internal sealed class CircleProgressTokenRule : IControlTokenRule<IntToken, CircleProgressToken>
+{
+    public void Apply(in TokenEvaluationContext<IntToken> context, ControlTokenTarget<CircleProgressToken> target)
+    {
+        var token  = target.Own;
+        var global = target.Global;
+
+        CircleProgressTokenCalculator.Calculate(in context, global, token);
+    }
+}
