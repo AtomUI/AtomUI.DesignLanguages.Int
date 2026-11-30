@@ -8,36 +8,61 @@
   <a href="resources/readme/notification.webp?raw=true"><img src="resources/readme/notification.webp" width="32%" alt="Int UI Gallery 的通知"></a>
 </p>
 
-本项目用于在 AtomUI 桌面应用中实现 Int UI 设计语言。首个目标版本采用 **AtomUI 6.3.0** 及 **Avalonia 12.1.6**。当前已建立工程规范、包工程结构与 Gallery 工程入口，语言与控件取值尚待实现。
+**基于 AtomUI 和 Avalonia 的 JetBrains Int UI 设计语言。** 为跨平台桌面应用提供浅色与深色主题、默认与紧凑密度，以及可自定义的品牌色。配套包包含 2,272 枚 IntelliJ New UI 图标，并内嵌 Inter 和 JetBrains Mono 字体。
 
-| 产品包 | 职责 |
-| --- | --- |
-| `AtomUI.DesignLanguages.Int` | 语言注册、种子、色板与全局 Token 推导 |
-| `AtomUI.Controls.Themes.Int` | 共用控件的 Int 取值 |
-| `AtomUI.Desktop.Controls.Themes.Int` | 桌面控件的 Int 取值 |
-| `AtomUI.Desktop.Controls.ColorPicker.Themes.Int` | 可选的 ColorPicker 取值 |
-| `AtomUI.Desktop.Controls.DataGrid.Themes.Int` | 可选的 DataGrid 取值 |
-| `AtomUI.Icons.Int` | 对标 Figma `955:20814` 的 Int UI 矢量图标包 |
-| `AtomUI.Fonts.Inter` | 嵌入式 Inter UI 静态字体包（SIL OFL 1.1） |
-| `AtomUI.Fonts.JetBrainsMono` | 嵌入式 JetBrains Mono 代码字体包（SIL OFL 1.1） |
+## 启用 Int UI
 
-应用按启用的控件包引用对应取值包，并可独立选用 `AtomUI.Icons.Int`、`AtomUI.Fonts.Inter` 与 `AtomUI.Fonts.JetBrainsMono`。桌面取值包传递引入共用取值包和语言包。
+在 AtomUI 桌面应用中引用 `AtomUI.Desktop.Controls.Themes.Int`，并在启动时配置 `AppBuilder`。
+
+```csharp
+using AtomUI;
+using AtomUI.DesignLanguages.Int;
+using AtomUI.Desktop.Controls;
+using AtomUI.Desktop.Controls.Themes.Int;
+
+appBuilder.UseAtomUI(builder =>
+{
+    builder.UseDesktopControls();
+    builder.UseInt(language => language.AddDesktopControls());
+    builder.WithInitialDesignLanguage<IntLanguage>();
+});
+```
 
 ## Gallery
 
-在仓库根目录运行桌面 Gallery。
+Gallery 默认使用 Int UI，提供可交互的控件示例、明暗主题对照和图标目录。
+
+安装 .NET 11 SDK 和 .NET 10 运行时，配置包含 [build/Version.props](build/Version.props) 所指定 AtomUI 版本的 NuGet 源，再从仓库根目录运行。
 
 ```sh
 dotnet run --project gallery/ThemeIntGallery.Desktop
 ```
 
-Gallery 提供概览、3 个设计基础页（色彩、排版与字体、间距与 Token）、12 个严格锚定 Figma Int UI Kit（`6222:73687`）的精炼组件 Showcase 页、完全对标 `MaterialIconsPackages` 的分类图标目录（`955:20814`）以及社区与合规声明。Int 语言与取值待实现期间，演示默认使用已发布的 AtomUI Ant Design 主题。
+## 产品包
 
-- [项目文档总索引](docs/overview.md)
-- [架构与包边界](docs/architecture/overview.md)
-- [逻辑模块设计文档与专项验收标准](docs/modules/overview.md)
-- [跨模块发布总门禁与里程碑（Gate 1 ~ Gate 6）](docs/engineering/release-gates.md)
-- [构建与发布](docs/engineering/build-and-release.md)
-- [契约与视觉验收口径](docs/engineering/validation.md)
+| 产品包 | 职责 |
+| --- | --- |
+| `AtomUI.DesignLanguages.Int` | 语言注册、色板、字阶与间距 |
+| `AtomUI.Controls.Themes.Int` | 共用控件的 Int UI Token 取值 |
+| `AtomUI.Desktop.Controls.Themes.Int` | 桌面控件的 Int UI Token 取值 |
+| `AtomUI.Desktop.Controls.ColorPicker.Themes.Int` | 可选的 ColorPicker 取值 |
+| `AtomUI.Desktop.Controls.DataGrid.Themes.Int` | 可选的 DataGrid 取值 |
+| `AtomUI.Icons.Int` | IntelliJ New UI 矢量图标 |
+| `AtomUI.Fonts.Inter` | 嵌入式 Inter 界面字体 |
+| `AtomUI.Fonts.JetBrainsMono` | 嵌入式 JetBrains Mono 代码字体 |
 
-项目原创代码采用 [Apache 2.0](LICENSE)。[Int UI 来源和第三方声明](THIRD-PARTY-NOTICES.md)记录参考材料及实际复用时的分发条件。
+桌面取值包会引入共用取值包和语言包。应用可按需引用可选控件取值包及配套图标、字体。
+
+## 文档
+
+[项目架构](docs/architecture/overview.md) · [模块设计](docs/modules/overview.md)
+
+## 致谢
+
+感谢 JetBrains 设计团队打造 Int UI，并将这套出色的设计语言及配套资源分享给社区。
+
+[JetBrains 官方 New UI 介绍](https://blog.jetbrains.com/blog/2024/07/08/the-new-ui-becomes-the-default-in-2024-2/) · [Figma 上的 Int UI Kit](https://www.figma.com/community/file/1227732692272811382/int-ui-kit)
+
+## 许可
+
+[Apache 2.0](LICENSE) · [第三方声明](THIRD-PARTY-NOTICES.md)
