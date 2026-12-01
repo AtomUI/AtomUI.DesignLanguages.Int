@@ -1,8 +1,13 @@
 <Project>
     <PropertyGroup>
+        <!-- NuGet paths are evaluated before the SDK sets the default configuration. -->
+        <Configuration Condition="'$(Configuration)' == '' and '$(DefaultProjectConfiguration)' != ''">$(DefaultProjectConfiguration)</Configuration>
+        <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
         <IntArtifactsPath>$(MSBuildThisFileDirectory)../.artifacts/</IntArtifactsPath>
         <BaseOutputPath>$(IntArtifactsPath)bin/$(MSBuildProjectName)/</BaseOutputPath>
         <BaseIntermediateOutputPath>$(IntArtifactsPath)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+        <!-- Package references and target frameworks differ between configurations. -->
+        <MSBuildProjectExtensionsPath Condition="'$(MSBuildProjectExtensionsPath)' == ''">$(BaseIntermediateOutputPath)$(Configuration)/</MSBuildProjectExtensionsPath>
         <PackageOutputPath>$(IntArtifactsPath)Nuget/$(Configuration)/</PackageOutputPath>
     </PropertyGroup>
 </Project>

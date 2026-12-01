@@ -9,7 +9,7 @@
 
 `ThemeIntGalleryModule` 声明路由和导航结构，复用 AtomUI GalleryBase 的外壳和展示控件。`WorkspaceWindow` 承载标题栏和工作区，`CaseNavigation` 将本地化菜单与路由关联。
 
-桌面宿主默认启用 Int UI，Ant Design 可在应用内切换。`DualThemeShowcase` 通过独立的主题作用域并列展示 Int Light 和 Dark。Gallery 提供英语和简体中文界面。
+桌面宿主只注册 Int UI，主题菜单提供明暗外观和密度切换。`DualThemeShowcase` 通过独立的主题作用域并列展示 Int Light 和 Dark。Gallery 提供英语和简体中文界面。
 
 ## 页面结构
 

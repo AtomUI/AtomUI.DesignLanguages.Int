@@ -4,6 +4,8 @@ using AtomUI.Controls;
 using AtomUI.Desktop.Controls;
 using AtomUI.Icons.Int;
 using AtomUI.Localization;
+using AtomUI.Theme;
+using AtomUI.Theme.Languages;
 using AtomUI.Toolkits.GalleryBase.Shell;
 using Avalonia;
 using Avalonia.Automation;
@@ -279,7 +281,7 @@ public class GalleryShellAndShowcaseTests
     }
 
     [Fact]
-    public void All_basics_and_showcase_routes_mount_cleanly_in_int_light_dark_and_compact_and_switch_design_languages()
+    public void All_basics_and_showcase_routes_mount_in_Int_light_and_dark_and_the_shell_can_switch_to_compact()
     {
         AvaloniaTestApp.EnsureInitialized();
         var configuration = ThemeIntGalleryModule.CreateConfiguration();
@@ -289,10 +291,7 @@ public class GalleryShellAndShowcaseTests
             window.Show();
             Dispatcher.UIThread.RunJobs();
 
-            // Verify Int is the initial design language and AntDesign is available for live comparison
             window.ViewModel!.CurrentDesignLanguage.ShouldBe("Int");
-            window.ViewModel.DesignLanguages.ShouldContain("Int");
-            window.ViewModel.DesignLanguages.ShouldContain("AntDesign");
 
             static IEnumerable<string> CollectRouteKeys(IEnumerable<AtomUI.Toolkits.GalleryBase.Navigation.GalleryNavigationNode> nodes)
             {
@@ -340,18 +339,13 @@ public class GalleryShellAndShowcaseTests
                 }
             }
 
-            // Exercise Compact density under Int and live switch to AntDesign & back to Int
             window.ViewModel.ToggleCompactModeCommand.Execute(true).Subscribe();
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
 
-            window.ViewModel.SwitchDesignLanguageCommand.Execute("AntDesign").Subscribe();
-            Dispatcher.UIThread.RunJobs();
-            window.ViewModel.CurrentDesignLanguage.ShouldBe("AntDesign");
-
-            window.ViewModel.SwitchDesignLanguageCommand.Execute("Int").Subscribe();
-            Dispatcher.UIThread.RunJobs();
-            window.ViewModel.CurrentDesignLanguage.ShouldBe("Int");
+            var theme = Application.Current!.GetThemeManager()!.CurrentTheme!;
+            theme.Language.ShouldBe("Int");
+            theme.Variant.Density.ShouldBe(DesignDensity.Compact);
         }
         finally
         {

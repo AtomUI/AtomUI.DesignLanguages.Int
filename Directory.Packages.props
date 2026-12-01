@@ -13,19 +13,15 @@
         <PackageVersion Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="[$(AtomUIVersion)]" />
         <PackageVersion Include="AtomUI.Generator" Version="[$(AtomUIVersion)]" />
         <PackageVersion Include="AtomUI.Icons.AntDesign" Version="[$(AtomUIVersion)]" />
-        <PackageVersion Include="AtomUI.Icons.Shared" Version="[$(AtomUIVersion)]" />
         <PackageVersion Include="AtomUI.Toolkits.GalleryBase" Version="[$(AtomUIVersion)]" />
         <PackageVersion Include="AtomUI.DesignLanguages.Int" Version="[$(IntVersion)]" />
-        <PackageVersion Include="AtomUI.Controls.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Desktop.Controls.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Desktop.Controls.DataGrid.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Icons.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Fonts.Inter" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Fonts.JetBrainsMono" Version="[$(IntVersion)]" />
-        <PackageVersion Include="Avalonia" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="Avalonia.Desktop" Version="[$(AvaloniaVersion)]" />
-        <PackageVersion Include="Avalonia.Fonts.Inter" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="Avalonia.Headless" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="Avalonia.Skia" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1" />

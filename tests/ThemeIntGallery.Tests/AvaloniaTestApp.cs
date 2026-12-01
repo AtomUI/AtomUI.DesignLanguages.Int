@@ -50,6 +50,7 @@ internal static class AvaloniaTestApp
                                  .AddDesktopControls()
                                  .AddDesktopColorPicker()
                                  .AddDesktopDataGrid());
+                             // Provide the upstream baseline for popup size and feedback motion comparisons.
                              builder.UseAntDesign(static ant => ant.WithDefaultTheme(AntDesignThemes.DaybreakBlue));
                              builder.WithInitialDesignLanguage<IntLanguage>();
                          });

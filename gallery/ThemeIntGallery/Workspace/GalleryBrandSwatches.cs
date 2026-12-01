@@ -12,7 +12,6 @@ internal sealed record GalleryBrandSwatch(string Name, Color Color);
 internal static class GalleryBrandSwatches
 {
     public const string IntLanguageId = "Int";
-    public const string AntDesignLanguageId = "AntDesign";
 
     /// <summary>JetBrains Int UI accent colors and AtomUI named colors.</summary>
     public static IReadOnlyList<GalleryBrandSwatch> IntNamed { get; } =

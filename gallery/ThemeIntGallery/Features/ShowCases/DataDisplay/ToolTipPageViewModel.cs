@@ -12,7 +12,7 @@ public sealed class OnboardingWalkthroughViewModel : ReactiveObject
 
     private static readonly StepDefinition[] Steps =
     [
-        new("Try switching Design Language", "Use the top Theme menu to compare Int UI and Ant Design live across every page.", "Got It"),
+        new("Switch Int UI Appearance", "Open Theme → Appearance to switch between Light and Dark.", "Got It"),
         new("Inspect Live Tokens", "Open Design Basics → Tokens to filter resolved GlobalToken values as themes change.", "Next"),
         new("Switch Compact Density", "Enable Compact Mode from the Theme menu to verify 24 DIP fields and compact toolbars.", "Restart")
     ];

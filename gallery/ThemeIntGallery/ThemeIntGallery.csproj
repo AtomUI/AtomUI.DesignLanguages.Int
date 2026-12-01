@@ -17,7 +17,6 @@
         <InternalsVisibleTo Include="ThemeIntGallery.Tests" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" />
         <PackageReference Include="AtomUI.Desktop.Controls" />
         <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker" />
         <PackageReference Include="AtomUI.Desktop.Controls.DataGrid" />

@@ -1,5 +1,4 @@
 using AtomUI;
-using AtomUI.DesignLanguages.AntDesign;
 using AtomUI.DesignLanguages.Int;
 using AtomUI.Desktop.Controls.Themes.Int;
 using AtomUI.Theme;
@@ -24,7 +23,6 @@ public partial class GalleryApplication : BaseGalleryApplication
             .AddDesktopControls()
             .AddDesktopColorPicker()
             .AddDesktopDataGrid());
-        builder.UseAntDesign(static ant => ant.WithDefaultTheme(AntDesignThemes.DaybreakBlue));
         builder.WithInitialDesignLanguage<IntLanguage>();
         builder.UseMainWindow(_ => Task.FromResult<Window>(new WorkspaceWindow(LaunchOptions)));
     }

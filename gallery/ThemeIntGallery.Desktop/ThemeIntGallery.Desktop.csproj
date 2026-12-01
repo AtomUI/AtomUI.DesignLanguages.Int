@@ -11,25 +11,21 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../ThemeIntGallery/ThemeIntGallery.csproj" />
-        <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.AntDesign" />
-        <PackageReference Include="AtomUI.Desktop.Controls.DataGrid.Themes.AntDesign" />
-        <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
         <PackageReference Include="AtomUI.Generator"
                           OutputItemType="Analyzer"
                           ReferenceOutputAssembly="false"
                           PrivateAssets="all" />
         <PackageReference Include="Avalonia.Desktop" />
+        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" />
     </ItemGroup>
     <ItemGroup Condition="'$(UsePublishedIntPackages)' != 'true'">
         <ProjectReference Include="../../src/AtomUI.DesignLanguages.Int/AtomUI.DesignLanguages.Int.csproj" />
-        <ProjectReference Include="../../src/AtomUI.Controls.Themes.Int/AtomUI.Controls.Themes.Int.csproj" />
         <ProjectReference Include="../../src/AtomUI.Desktop.Controls.Themes.Int/AtomUI.Desktop.Controls.Themes.Int.csproj" />
         <ProjectReference Include="../../src/AtomUI.Desktop.Controls.ColorPicker.Themes.Int/AtomUI.Desktop.Controls.ColorPicker.Themes.Int.csproj" />
         <ProjectReference Include="../../src/AtomUI.Desktop.Controls.DataGrid.Themes.Int/AtomUI.Desktop.Controls.DataGrid.Themes.Int.csproj" />
     </ItemGroup>
     <ItemGroup Condition="'$(UsePublishedIntPackages)' == 'true'">
         <PackageReference Include="AtomUI.DesignLanguages.Int" />
-        <PackageReference Include="AtomUI.Controls.Themes.Int" />
         <PackageReference Include="AtomUI.Desktop.Controls.Themes.Int" />
         <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" />
         <PackageReference Include="AtomUI.Desktop.Controls.DataGrid.Themes.Int" />
