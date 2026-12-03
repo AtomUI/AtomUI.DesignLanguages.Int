@@ -1,9 +1,0 @@
-This package contains Apache 2.0 wrapper code and unmodified upstream Inter font files licensed under the SIL Open Font License 1.1.
-
-1. WRAPPER CODE LICENSE
-   Licensed under the Apache License, Version 2.0 (see LICENSE in the package root).
-
-2. FONT SOFTWARE LICENSE
-   Inter is copyright The Inter Project Authors and licensed under the SIL Open Font License, Version 1.1.
-   The complete upstream license text is bundled in FONT-LICENSE.txt in the package root.
-   Upstream release: https://github.com/rsms/inter/releases/tag/v4.1

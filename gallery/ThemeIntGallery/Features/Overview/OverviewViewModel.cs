@@ -84,52 +84,58 @@ public sealed class OverviewViewModel : ReactiveObject, IRoutableViewModel
         HostScreen = hostScreen ?? throw new ArgumentNullException(nameof(hostScreen));
     }
 
-    private IEnumerable<string> SelectedPackages()
+    private IEnumerable<(string Id, string Version)> SelectedPackages()
     {
-        yield return "AtomUI.Desktop.Controls.Themes.Int";
-        if (IncludeColorPicker) yield return "AtomUI.Desktop.Controls.ColorPicker.Themes.Int";
-        if (IncludeDataGrid) yield return "AtomUI.Desktop.Controls.DataGrid.Themes.Int";
-        if (IncludeIcons) yield return "AtomUI.Icons.Int";
+        var intVersion = GalleryVersionInfo.Version;
+        yield return ("AtomUI.Desktop.Controls.Themes.Int", intVersion);
+        if (IncludeColorPicker) yield return ("AtomUI.Desktop.Controls.ColorPicker.Themes.Int", intVersion);
+        if (IncludeDataGrid) yield return ("AtomUI.Desktop.Controls.DataGrid.Themes.Int", intVersion);
+        if (IncludeIcons) yield return ("AtomUI.Icons.Int", intVersion);
         if (IncludeFonts)
         {
-            yield return "AtomUI.Fonts.Inter";
-            yield return "AtomUI.Fonts.JetBrainsMono";
+            var fontsVersion = GalleryVersionInfo.AtomUIFontsVersion;
+            yield return ("AtomUI.Fonts.Inter", fontsVersion);
+            yield return ("AtomUI.Fonts.JetBrainsMono", fontsVersion);
         }
     }
 
     private string BuildDotNetCliCommand()
     {
-        var version = GalleryVersionInfo.Version;
-        return string.Join(Environment.NewLine, SelectedPackages().Select(pkg => $"dotnet add package {pkg} --version {version}"));
+        return string.Join(Environment.NewLine, SelectedPackages()
+            .Select(package => $"dotnet add package {package.Id} --version {package.Version}"));
     }
 
     private string BuildPackageReferenceXml()
     {
-        var version = GalleryVersionInfo.Version;
-        return string.Join(Environment.NewLine, SelectedPackages().Select(pkg => $"<PackageReference Include=\"{pkg}\" Version=\"{version}\" />"));
+        return string.Join(Environment.NewLine, SelectedPackages()
+            .Select(package => $"<PackageReference Include=\"{package.Id}\" Version=\"{package.Version}\" />"));
     }
 
     private string BuildPackageManagerCommand()
     {
-        var version = GalleryVersionInfo.Version;
-        return string.Join(Environment.NewLine, SelectedPackages().Select(pkg => $"Install-Package {pkg} -Version {version}"));
+        return string.Join(Environment.NewLine, SelectedPackages()
+            .Select(package => $"Install-Package {package.Id} -Version {package.Version}"));
     }
 
     private string BuildQuickStartSnippet()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("builder.UseDesktopControls();");
-        if (IncludeColorPicker) sb.AppendLine("builder.UseDesktopColorPicker();");
-        if (IncludeDataGrid) sb.AppendLine("builder.UseDesktopDataGrid();");
+        sb.AppendLine("appBuilder");
         if (IncludeFonts)
         {
-            sb.AppendLine("builder.UseAtomUIInterFont();");
-            sb.AppendLine("builder.UseJetBrainsMonoFont();");
+            sb.AppendLine("    .WithFontInter()");
+            sb.AppendLine("    .WithFontJetBrainsMono()");
         }
-        sb.Append("builder.UseInt(intLang => intLang.AddDesktopControls()");
+        sb.AppendLine("    .UseAtomUI(builder =>");
+        sb.AppendLine("    {");
+        sb.AppendLine("        builder.UseDesktopControls();");
+        if (IncludeColorPicker) sb.AppendLine("        builder.UseDesktopColorPicker();");
+        if (IncludeDataGrid) sb.AppendLine("        builder.UseDesktopDataGrid();");
+        sb.Append("        builder.UseInt(intLang => intLang.AddDesktopControls()");
         if (IncludeColorPicker) sb.Append(".AddDesktopColorPicker()");
         if (IncludeDataGrid) sb.Append(".AddDesktopDataGrid()");
-        sb.Append(");");
+        sb.AppendLine(");");
+        sb.Append("    });");
         return sb.ToString();
     }
 

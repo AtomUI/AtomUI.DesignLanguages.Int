@@ -4,6 +4,10 @@
     <unit id="MenuItemSettings"><segment><source>Settings</source></segment></unit>
     <unit id="MenuItemTheme"><segment><source>Theme</source></segment></unit>
     <unit id="MenuItemLanguage"><segment><source>Language</source></segment></unit>
+    <unit id="MenuItemLayoutDirection"><segment><source>Layout direction</source></segment></unit>
+    <unit id="MenuItemLayoutDirectionFollowLanguage"><segment><source>Follow language</source></segment></unit>
+    <unit id="MenuItemLayoutDirectionLeftToRight"><segment><source>Left to right (LTR)</source></segment></unit>
+    <unit id="MenuItemLayoutDirectionRightToLeft"><segment><source>Right to left (RTL)</source></segment></unit>
     <unit id="MenuItemWindowOptions"><segment><source>Window Options</source></segment></unit>
     <unit id="MenuItemEnableFullScreen"><segment><source>Enable FullScreen</source></segment></unit>
     <unit id="MenuItemEnablePin"><segment><source>Enable Pin</source></segment></unit>

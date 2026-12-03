@@ -6,6 +6,20 @@
              x:Class="ThemeIntGallery.Features.Foundations.SpacingPage"
              x:DataType="foundations:SpacingPageViewModel"
              x:CompileBindings="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- Int UI Kit Light Blue 3 keeps white ribbon text legible. -->
+                    <x:String x:Key="SpacingScaleRibbonColor">#3369D6</x:String>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <x:String x:Key="SpacingScaleRibbonColor">blue</x:String>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <Grid Background="{atom:SharedTokenResource ColorBgLayout}">
         <gb:GalleryShowCaseHost StickyContentPadding="28,0,28,0">
             <gb:GalleryShowCaseHost.Header>
@@ -28,7 +42,7 @@
                 <gb:ShowCaseItem Title="Spacing Scale"
                                  Description="Visual rulers for Int spacing steps (4, 8, 12, 16, 20, 24 DIP)."
                                  BadgeText="4px Grid"
-                                 BadgeColor="blue"
+                                 BadgeColor="{DynamicResource SpacingScaleRibbonColor}"
                                  IsZoomEnabled="True">
                     <StackPanel Spacing="8">
                         <Grid ColumnDefinitions="72,Auto" ColumnSpacing="8">

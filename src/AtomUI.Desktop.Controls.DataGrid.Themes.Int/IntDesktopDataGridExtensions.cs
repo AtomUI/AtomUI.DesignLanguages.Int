@@ -2,6 +2,8 @@ using AtomUI.DesignLanguages.Int;
 using AtomUI.Generated.AtomUIDesktopControlsDataGridThemesInt;
 using AtomUI.Theme.Languages;
 
+[assembly: DesignLanguageThemePackage(typeof(IntLanguage))]
+
 namespace AtomUI.Desktop.Controls.Themes.Int;
 
 /// <summary>

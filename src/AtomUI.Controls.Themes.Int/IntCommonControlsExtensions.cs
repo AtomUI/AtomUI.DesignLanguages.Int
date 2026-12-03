@@ -2,6 +2,8 @@ using AtomUI.DesignLanguages.Int;
 using AtomUI.Generated.AtomUIControlsThemesInt;
 using AtomUI.Theme.Languages;
 
+[assembly: DesignLanguageThemePackage(typeof(IntLanguage))]
+
 namespace AtomUI.Controls.Themes.Int;
 
 /// <summary>

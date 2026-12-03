@@ -1,4 +1,5 @@
 using System.Reactive;
+using AtomUI;
 using AtomUI.Desktop.Controls;
 using AtomUI.Theme;
 using AtomUI.Toolkits.GalleryBase.Controls;
@@ -29,7 +30,10 @@ internal enum WindowMenuItemKind
     Motion,
     WaveSpirit,
     LanguageZhCN,
-    LanguageEnUS
+    LanguageEnUS,
+    LayoutDirectionFollowLanguage,
+    LayoutDirectionLeftToRight,
+    LayoutDirectionRightToLeft
 }
 
 public partial class WorkspaceWindow : ReactiveWindow<WorkspaceWindowViewModel>
@@ -250,6 +254,15 @@ public partial class WorkspaceWindow : ReactiveWindow<WorkspaceWindowViewModel>
                 break;
             case WindowMenuItemKind.LanguageEnUS:
                 ViewModel.SwitchToEnUSCommand.Execute(Unit.Default).Subscribe();
+                break;
+            case WindowMenuItemKind.LayoutDirectionFollowLanguage:
+                ViewModel.LayoutDirectionMode = FlowDirectionMode.FollowLanguage;
+                break;
+            case WindowMenuItemKind.LayoutDirectionLeftToRight:
+                ViewModel.LayoutDirectionMode = FlowDirectionMode.LeftToRight;
+                break;
+            case WindowMenuItemKind.LayoutDirectionRightToLeft:
+                ViewModel.LayoutDirectionMode = FlowDirectionMode.RightToLeft;
                 break;
         }
     }

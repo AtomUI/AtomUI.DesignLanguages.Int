@@ -41,8 +41,8 @@ internal static class AvaloniaTestApp
                          .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
                          .UseReactiveUI(build =>
                              build.ConfigureViewLocator(ThemeIntGalleryModule.RegisterViews))
-                         .WithAtomUIInterFont()
-                         .WithJetBrainsMonoFont()
+                         .WithFontInter()
+                         .WithFontJetBrainsMono()
                          .UseAtomUI(builder =>
                          {
                              BaseGalleryApplication.ConfigureCore(builder);

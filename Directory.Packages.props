@@ -19,8 +19,8 @@
         <PackageVersion Include="AtomUI.Desktop.Controls.ColorPicker.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Desktop.Controls.DataGrid.Themes.Int" Version="[$(IntVersion)]" />
         <PackageVersion Include="AtomUI.Icons.Int" Version="[$(IntVersion)]" />
-        <PackageVersion Include="AtomUI.Fonts.Inter" Version="[$(IntVersion)]" />
-        <PackageVersion Include="AtomUI.Fonts.JetBrainsMono" Version="[$(IntVersion)]" />
+        <PackageVersion Include="AtomUI.Fonts.Inter" Version="[$(AtomUIFontsVersion)]" />
+        <PackageVersion Include="AtomUI.Fonts.JetBrainsMono" Version="[$(AtomUIFontsVersion)]" />
         <PackageVersion Include="Avalonia.Desktop" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="Avalonia.Headless" Version="[$(AvaloniaVersion)]" />
         <PackageVersion Include="Avalonia.Skia" Version="[$(AvaloniaVersion)]" />

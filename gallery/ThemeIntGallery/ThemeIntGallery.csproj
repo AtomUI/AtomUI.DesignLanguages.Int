@@ -12,6 +12,7 @@
     </ItemGroup>
     <ItemGroup>
         <AssemblyMetadata Include="IntVersion" Value="$(IntVersion)" />
+        <AssemblyMetadata Include="AtomUIFontsVersion" Value="$(AtomUIFontsVersion)" />
         <AssemblyMetadata Include="AtomUIVersion" Value="$(AtomUIVersion)" />
         <AssemblyMetadata Include="AvaloniaVersion" Value="$(AvaloniaVersion)" />
         <InternalsVisibleTo Include="ThemeIntGallery.Tests" />
@@ -20,6 +21,8 @@
         <PackageReference Include="AtomUI.Desktop.Controls" />
         <PackageReference Include="AtomUI.Desktop.Controls.ColorPicker" />
         <PackageReference Include="AtomUI.Desktop.Controls.DataGrid" />
+        <PackageReference Include="AtomUI.Fonts.Inter" />
+        <PackageReference Include="AtomUI.Fonts.JetBrainsMono" />
         <PackageReference Include="AtomUI.Icons.AntDesign" />
         <PackageReference Include="AtomUI.Toolkits.GalleryBase" />
         <PackageReference Include="AtomUI.Generator"
@@ -29,12 +32,8 @@
     </ItemGroup>
     <ItemGroup Condition="'$(UsePublishedIntPackages)' != 'true'">
         <ProjectReference Include="../../src/AtomUI.Icons.Int/AtomUI.Icons.Int.csproj" />
-        <ProjectReference Include="../../src/AtomUI.Fonts.Inter/AtomUI.Fonts.Inter.csproj" />
-        <ProjectReference Include="../../src/AtomUI.Fonts.JetBrainsMono/AtomUI.Fonts.JetBrainsMono.csproj" />
     </ItemGroup>
     <ItemGroup Condition="'$(UsePublishedIntPackages)' == 'true'">
         <PackageReference Include="AtomUI.Icons.Int" />
-        <PackageReference Include="AtomUI.Fonts.Inter" />
-        <PackageReference Include="AtomUI.Fonts.JetBrainsMono" />
     </ItemGroup>
 </Project>

@@ -7,8 +7,6 @@
     <Project Path="src/AtomUI.Desktop.Controls.DataGrid.Themes.Int/AtomUI.Desktop.Controls.DataGrid.Themes.Int.csproj" />
     <Project Path="src/AtomUI.Icons.Int/AtomUI.Icons.Int.csproj" />
     <Project Path="src/AtomUI.Icons.Int.Generator/AtomUI.Icons.Int.Generator.csproj" />
-    <Project Path="src/AtomUI.Fonts.Inter/AtomUI.Fonts.Inter.csproj" />
-    <Project Path="src/AtomUI.Fonts.JetBrainsMono/AtomUI.Fonts.JetBrainsMono.csproj" />
   </Folder>
   <Folder Name="/gallery/">
     <Project Path="gallery/ThemeIntGallery.Desktop/ThemeIntGallery.Desktop.csproj" />

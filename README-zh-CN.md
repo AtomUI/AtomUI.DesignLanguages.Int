@@ -8,7 +8,7 @@
   <a href="resources/readme/notification.webp?raw=true"><img src="resources/readme/notification.webp" width="32%" alt="Int UI Gallery 的通知"></a>
 </p>
 
-**基于 AtomUI 和 Avalonia 的 JetBrains Int UI 设计语言。** 为跨平台桌面应用提供浅色与深色主题、默认与紧凑密度，以及可自定义的品牌色。配套包包含 2,272 枚 IntelliJ New UI 图标，并内嵌 Inter 和 JetBrains Mono 字体。
+**基于 AtomUI 和 Avalonia 的 JetBrains Int UI 设计语言。** 为跨平台桌面应用提供浅色与深色主题、默认与紧凑密度，以及可自定义的品牌色。配套图标包包含 2,272 枚 IntelliJ New UI 图标，嵌入式 Inter 和 JetBrains Mono 由 AtomUI.Fonts 提供。
 
 ## 启用 Int UI
 
@@ -32,7 +32,7 @@ appBuilder.UseAtomUI(builder =>
 
 Gallery 默认使用 Int UI，提供可交互的控件示例、明暗主题对照和图标目录。
 
-安装 .NET 11 SDK 和 .NET 10 运行时，配置包含 [build/Version.props](build/Version.props) 所指定 AtomUI 版本的 NuGet 源，再从仓库根目录运行。
+安装 .NET 11 SDK 和 .NET 10 运行时，配置包含 [build/Version.props](build/Version.props) 所指定 AtomUI 和 AtomUI.Fonts 版本的 NuGet 源，再从仓库根目录运行。
 
 ```sh
 dotnet run --project gallery/ThemeIntGallery.Desktop
@@ -48,10 +48,8 @@ dotnet run --project gallery/ThemeIntGallery.Desktop
 | `AtomUI.Desktop.Controls.ColorPicker.Themes.Int` | 可选的 ColorPicker 取值 |
 | `AtomUI.Desktop.Controls.DataGrid.Themes.Int` | 可选的 DataGrid 取值 |
 | `AtomUI.Icons.Int` | IntelliJ New UI 矢量图标 |
-| `AtomUI.Fonts.Inter` | 嵌入式 Inter 界面字体 |
-| `AtomUI.Fonts.JetBrainsMono` | 嵌入式 JetBrains Mono 代码字体 |
 
-桌面取值包会引入共用取值包和语言包。应用可按需引用可选控件取值包及配套图标、字体。
+桌面取值包会引入共用取值包和语言包。应用可按需引用可选控件取值包、图标及 `AtomUI.Fonts.Inter` 和 `AtomUI.Fonts.JetBrainsMono`。 [字体注册说明](docs/modules/fonts/design.md)
 
 ## 文档
 

@@ -8,7 +8,7 @@
   <a href="resources/readme/notification.webp?raw=true"><img src="resources/readme/notification.webp" width="32%" alt="Notification in the Int UI Gallery"></a>
 </p>
 
-**JetBrains Int UI for AtomUI on Avalonia.** Build cross-platform desktop applications with light and dark themes, default and compact densities, and customizable accent colors. Companion packages provide 2,272 IntelliJ New UI icons alongside embedded Inter and JetBrains Mono fonts.
+**JetBrains Int UI for AtomUI on Avalonia.** Build cross-platform desktop applications with light and dark themes, default and compact densities, and customizable accent colors. The companion icon package provides 2,272 IntelliJ New UI icons. AtomUI.Fonts provides embedded Inter and JetBrains Mono.
 
 ## Enable Int UI
 
@@ -32,7 +32,7 @@ appBuilder.UseAtomUI(builder =>
 
 The desktop Gallery opens in Int UI and includes interactive control examples, side-by-side light and dark previews, and an icon catalog.
 
-Use the .NET 11 SDK and .NET 10 runtime. Configure a NuGet source that provides the AtomUI version pinned in [build/Version.props](build/Version.props), then run from the repository root.
+Use the .NET 11 SDK and .NET 10 runtime. Configure NuGet sources that provide the AtomUI and AtomUI.Fonts versions pinned in [build/Version.props](build/Version.props), then run from the repository root.
 
 ```sh
 dotnet run --project gallery/ThemeIntGallery.Desktop
@@ -48,10 +48,8 @@ dotnet run --project gallery/ThemeIntGallery.Desktop
 | `AtomUI.Desktop.Controls.ColorPicker.Themes.Int` | Optional Int UI values for ColorPicker |
 | `AtomUI.Desktop.Controls.DataGrid.Themes.Int` | Optional Int UI values for DataGrid |
 | `AtomUI.Icons.Int` | IntelliJ New UI vector icons |
-| `AtomUI.Fonts.Inter` | Embedded Inter for interface text |
-| `AtomUI.Fonts.JetBrainsMono` | Embedded JetBrains Mono for code |
 
-The desktop theme package includes the shared control values and the design language. Add the optional control themes and companion assets as needed.
+The desktop theme package includes the shared control values and the design language. Add the other control themes and icons as needed. For embedded fonts, reference `AtomUI.Fonts.Inter` and `AtomUI.Fonts.JetBrainsMono`. [Font registration guide](docs/modules/fonts/design.md)
 
 ## Documentation
 

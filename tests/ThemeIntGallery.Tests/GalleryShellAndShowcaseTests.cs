@@ -81,10 +81,10 @@ public class GalleryShellAndShowcaseTests
             host.SidebarNavMenu.IsInlineCollapsed.ShouldBeTrue();
             AutomationProperties.GetName(collapseBtn).ShouldBe("Expand navigation");
 
-            // Verify TitleBar menu omits Design Language and provides full Theme menu (Brand Color, Neutral Color, Appearance, Compact, Other Themes, Motion, WaveSpirit)
+            // Verify TitleBar menu omits Design Language and provides full Theme menu plus Layout direction menu
             window.Resources.TryGetValue("WorkspaceTitleBarMenu", out var menuObj).ShouldBeTrue();
             var topMenu = menuObj.ShouldBeOfType<AtomUI.Desktop.Controls.Menu>();
-            topMenu.Items.Count.ShouldBe(3); // Settings, Theme, Language
+            topMenu.Items.Count.ShouldBe(4); // Settings, Theme, Language, Layout direction
 
             var themeRoot = topMenu.Items.OfType<AtomUI.Desktop.Controls.MenuItem>().Single(m => m.Name == "ThemeMenuRoot");
             var themeSubItems = themeRoot.Items.OfType<AtomUI.Desktop.Controls.MenuItem>().ToArray();
@@ -98,6 +98,33 @@ public class GalleryShellAndShowcaseTests
                 "EnableMotionMenuItem",
                 "EnableWaveSpiritMenuItem"
             ]);
+
+            var layoutDirectionRoot = topMenu.Items.OfType<AtomUI.Desktop.Controls.MenuItem>()
+                .Single(m => m.Name == "LayoutDirectionMenuRoot");
+            var layoutDirectionItems = layoutDirectionRoot.Items.OfType<AtomUI.Desktop.Controls.MenuItem>().ToArray();
+            layoutDirectionItems.Select(m => m.Name).ShouldBe(
+            [
+                "LayoutDirectionFollowLanguageMenuItem",
+                "LayoutDirectionLeftToRightMenuItem",
+                "LayoutDirectionRightToLeftMenuItem"
+            ]);
+            window.ViewModel!.LayoutDirectionMode.ShouldBe(FlowDirectionMode.FollowLanguage);
+            window.ViewModel.IsLayoutDirectionFollowingLanguage.ShouldBeTrue();
+
+            window.ViewModel.LayoutDirectionMode = FlowDirectionMode.RightToLeft;
+            Dispatcher.UIThread.RunJobs();
+            window.ViewModel.IsLayoutDirectionRightToLeft.ShouldBeTrue();
+            window.FlowDirection.ShouldBe(Avalonia.Media.FlowDirection.RightToLeft);
+
+            window.ViewModel.LayoutDirectionMode = FlowDirectionMode.LeftToRight;
+            Dispatcher.UIThread.RunJobs();
+            window.ViewModel.IsLayoutDirectionLeftToRight.ShouldBeTrue();
+            window.FlowDirection.ShouldBe(Avalonia.Media.FlowDirection.LeftToRight);
+
+            window.ViewModel.LayoutDirectionMode = FlowDirectionMode.FollowLanguage;
+            Dispatcher.UIThread.RunJobs();
+            window.ViewModel.IsLayoutDirectionFollowingLanguage.ShouldBeTrue();
+            window.FlowDirection.ShouldBe(Avalonia.Media.FlowDirection.LeftToRight);
 
             var brandColorMenu = themeSubItems.Single(m => m.Name == "BrandColorMenuItem");
             brandColorMenu.IsEnabled.ShouldBeTrue();
@@ -135,6 +162,7 @@ public class GalleryShellAndShowcaseTests
         }
         finally
         {
+            Application.Current!.GetFlowDirectionSettings().Mode = FlowDirectionMode.FollowLanguage;
             languageManager.ChangeLanguage(LanguageTags.EnUS);
             window.Close();
             Dispatcher.UIThread.RunJobs();
@@ -150,7 +178,19 @@ public class GalleryShellAndShowcaseTests
 
         var vm = new OverviewViewModel(new TestScreen());
         vm.DotNetCliInstallCommand.ShouldContain("AtomUI.Icons.Int");
-        vm.DotNetCliInstallCommand.ShouldContain("AtomUI.Fonts.JetBrainsMono");
+        var fontsVersion = GalleryVersionInfo.AtomUIFontsVersion;
+        foreach (var package in new[] { "AtomUI.Fonts.Inter", "AtomUI.Fonts.JetBrainsMono" })
+        {
+            vm.DotNetCliInstallCommand.ShouldContain($"dotnet add package {package} --version {fontsVersion}");
+            vm.PackageReferenceInstallCommand.ShouldContain($"Include=\"{package}\" Version=\"{fontsVersion}\"");
+            vm.PackageManagerInstallCommand.ShouldContain($"Install-Package {package} -Version {fontsVersion}");
+        }
+        vm.QuickStartSetupSnippet.ShouldContain(".WithFontInter()");
+        vm.QuickStartSetupSnippet.ShouldContain(".WithFontJetBrainsMono()");
+        vm.IncludeFonts = false;
+        vm.DotNetCliInstallCommand.ShouldNotContain("AtomUI.Fonts.");
+        vm.QuickStartSetupSnippet.ShouldNotContain(".WithFontInter()");
+        vm.QuickStartSetupSnippet.ShouldNotContain(".WithFontJetBrainsMono()");
         vm.IncludeIcons = false;
         vm.DotNetCliInstallCommand.ShouldNotContain("AtomUI.Icons.Int");
 

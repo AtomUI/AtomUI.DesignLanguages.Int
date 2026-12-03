@@ -1,6 +1,6 @@
 # AtomUI.DesignLanguages.Int
 
-JetBrains Int UI for AtomUI on Avalonia. The design language provides light and dark themes, default and compact densities, and customizable accent colors for desktop controls. The companion packages contain 2,272 IntelliJ New UI icons and embedded Inter and JetBrains Mono fonts.
+JetBrains Int UI for AtomUI on Avalonia. The design language provides light and dark themes, default and compact densities, and customizable accent colors for desktop controls. The companion icon package contains 2,272 IntelliJ New UI icons. AtomUI.Fonts provides optional embedded Inter and JetBrains Mono fonts.
 
 ## Enable Int UI
 

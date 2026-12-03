@@ -89,6 +89,18 @@ public sealed class IntDesignLanguageContractTests
     }
 
     [Fact]
+    public void Value_packages_declare_design_language_theme_package_for_IntLanguage()
+    {
+        ValuePackageAssemblies.Length.ShouldBe(4);
+        foreach (var assembly in ValuePackageAssemblies)
+        {
+            var attribute = assembly.GetCustomAttribute<DesignLanguageThemePackageAttribute>();
+            attribute.ShouldNotBeNull($"Assembly '{assembly.GetName().Name}' must declare [DesignLanguageThemePackage(typeof(IntLanguage))].");
+            attribute.LanguageType.ShouldBe(typeof(IntLanguage));
+        }
+    }
+
+    [Fact]
     public void Value_packages_cover_all_119_terminal_control_tokens_with_zero_gaps_or_duplicates()
     {
         var expectedControlTokens = ControlPackageAssemblies

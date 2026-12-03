@@ -85,9 +85,13 @@ public sealed class SplitterPageViewModel : ShowCasePageViewModel
         _programCsNode = new SplitterWorkspaceNode(
             "Program.cs",
             IntIconKind.ActionsReformatCode,
-            "builder.UseDesktopControls();\n" +
-            "builder.UseAtomUIInterFont().UseJetBrainsMonoFont();\n" +
-            "builder.UseInt();");
+            "appBuilder.WithFontInter()\n" +
+            "    .WithFontJetBrainsMono()\n" +
+            "    .UseAtomUI(builder =>\n" +
+            "    {\n" +
+            "        builder.UseDesktopControls();\n" +
+            "        builder.UseInt(language => language.AddDesktopControls());\n" +
+            "    });");
 
         _workspaceRootNode = new SplitterWorkspaceNode(
             "Workspace",

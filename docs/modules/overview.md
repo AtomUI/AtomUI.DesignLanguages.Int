@@ -10,5 +10,5 @@
 | [ColorPicker 取值](colorpicker-themes/design.md) | 提供纯色与渐变拾色器的触发器和面板取值 |
 | [DataGrid 取值](datagrid-themes/design.md) | 将 Int 表格的表面、密度和选中态映射到 DataGrid |
 | [图标包与生成器](icons/design.md) | 将 IntelliJ New UI SVG 转为强类型图标与静态工厂 |
-| [配套字体](fonts/design.md) | 封装 Inter 和 JetBrains Mono 的字体集合与注册入口 |
+| [配套字体](fonts/design.md) | 引用并注册 AtomUI.Fonts 提供的 Inter 和 JetBrains Mono |
 | [Gallery](gallery-and-tests/design.md) | 组织桌面宿主、主题切换和交互式组件展示 |

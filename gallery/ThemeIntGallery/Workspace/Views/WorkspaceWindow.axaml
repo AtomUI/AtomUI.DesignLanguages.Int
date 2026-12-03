@@ -104,6 +104,27 @@
                                IsChecked="{Binding IsZhCN}"
                                Tag="{x:Static workspaceviews:WindowMenuItemKind.LanguageZhCN}" />
             </atom:MenuItem>
+            <atom:MenuItem Name="LayoutDirectionMenuRoot"
+                           Header="{gallery:WorkspaceWindowLangResource MenuItemLayoutDirection}">
+                <atom:MenuItem Name="LayoutDirectionFollowLanguageMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemLayoutDirectionFollowLanguage}"
+                               ToggleType="Radio"
+                               GroupName="LayoutDirection"
+                               IsChecked="{Binding IsLayoutDirectionFollowingLanguage, Mode=OneWay}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.LayoutDirectionFollowLanguage}" />
+                <atom:MenuItem Name="LayoutDirectionLeftToRightMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemLayoutDirectionLeftToRight}"
+                               ToggleType="Radio"
+                               GroupName="LayoutDirection"
+                               IsChecked="{Binding IsLayoutDirectionLeftToRight, Mode=OneWay}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.LayoutDirectionLeftToRight}" />
+                <atom:MenuItem Name="LayoutDirectionRightToLeftMenuItem"
+                               Header="{gallery:WorkspaceWindowLangResource MenuItemLayoutDirectionRightToLeft}"
+                               ToggleType="Radio"
+                               GroupName="LayoutDirection"
+                               IsChecked="{Binding IsLayoutDirectionRightToLeft, Mode=OneWay}"
+                               Tag="{x:Static workspaceviews:WindowMenuItemKind.LayoutDirectionRightToLeft}" />
+            </atom:MenuItem>
         </atom:Menu>
     </atom:Window.Resources>
     <Grid RowDefinitions="Auto,*">

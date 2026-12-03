@@ -14,10 +14,8 @@
 | `AtomUI.Desktop.Controls.ColorPicker.Themes.Int` | ColorPicker Token 取值和静态注册 | `AtomUI.Desktop.Controls.ColorPicker`、桌面取值包 |
 | `AtomUI.Desktop.Controls.DataGrid.Themes.Int` | DataGrid Token 取值和静态注册 | `AtomUI.Desktop.Controls.DataGrid`、桌面取值包 |
 | `AtomUI.Icons.Int` | Int UI 图标集（`IntIcon`、`IntIconKind`、`IntIconProvider`），由 `AtomUI.Icons.Int.Generator` 离线生成 | `AtomUI.Core` |
-| `AtomUI.Fonts.Inter` | Int 界面配套嵌入式字体包（Inter，SIL OFL 1.1） | `AtomUI.Core` |
-| `AtomUI.Fonts.JetBrainsMono` | Int 编辑器/代码配套嵌入式字体包（JetBrains Mono，SIL OFL 1.1） | `AtomUI.Core` |
 
-语言和取值包位于 `src/`。应用可单独启用 ColorPicker、DataGrid、图标包和字体包。Extras 控件沿用 AtomUI 自身的资源契约。Gallery 位于 `gallery/`，通过同样的公开入口消费这些包。 [模块设计](../modules/overview.md)
+语言、取值和图标包位于 `src/`。应用可单独启用 ColorPicker、DataGrid、图标包和 AtomUI.Fonts 提供的字体包。Extras 控件沿用 AtomUI 自身的资源契约。Gallery 位于 `gallery/`，通过同样的公开入口消费这些包。 [模块设计](../modules/overview.md)
 
 ```mermaid
 flowchart TB
@@ -34,8 +32,10 @@ flowchart TB
     DGInt["AtomUI.Desktop.Controls.DataGrid.Themes.Int"]
 
     Icons["AtomUI.Icons.Int"]
-    Inter["AtomUI.Fonts.Inter"]
-    JBMono["AtomUI.Fonts.JetBrainsMono"]
+    subgraph Fonts["AtomUI.Fonts"]
+        Inter["AtomUI.Fonts.Inter"]
+        JBMono["AtomUI.Fonts.JetBrainsMono"]
+    end
     Gallery["ThemeIntGallery + ThemeIntGallery.Desktop"]
 
     IntLang --> Core
@@ -48,8 +48,6 @@ flowchart TB
     DGInt --> DG
     DGInt --> DeskInt
     Icons --> Core
-    Inter --> Core
-    JBMono --> Core
     Gallery --> DeskInt
     Gallery --> CPInt
     Gallery --> DGInt

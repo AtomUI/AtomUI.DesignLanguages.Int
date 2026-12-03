@@ -1,8 +1,6 @@
 using System.Globalization;
 using AtomUI;
 using AtomUI.Desktop.Controls;
-using AtomUI.Fonts.Inter;
-using AtomUI.Fonts.JetBrainsMono;
 using AtomUI.Localization;
 using AtomUI.Theme;
 using AtomUI.Toolkits.GalleryBase;
@@ -23,8 +21,6 @@ public abstract partial class BaseGalleryApplication : Application
         builder.UseLanguages(
             options.InitialLocale ?? GalleryLanguageDefaults.Resolve(CultureInfo.CurrentUICulture),
             [LanguageTags.EnUS, LanguageTags.ZhCN]);
-        builder.UseAtomUIInterFont();
-        builder.UseJetBrainsMonoFont();
         builder.UseDesktopControls();
         builder.UseDesktopColorPicker();
         builder.UseDesktopDataGrid();

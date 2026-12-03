@@ -20,8 +20,8 @@ public class FontContractTests
 
         // Repeated registration via public builder extension must preserve the existing collection instance.
         var dummyBuilder = AppBuilder.Configure<TestApplication>()
-            .WithAtomUIInterFont()
-            .WithJetBrainsMonoFont();
+            .WithFontInter()
+            .WithFontJetBrainsMono();
         dummyBuilder.ShouldNotBeNull();
 
         FontManager.Current.TryGetGlyphTypeface(new Typeface(InterFontConstants.FontFamily), out var interSecond)

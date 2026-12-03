@@ -33,8 +33,8 @@ internal static class Program
                                     build.ConfigureViewLocator(ThemeIntGalleryModule.RegisterViews))
                                 .UseAtomUIPlatformDetect(launchOptions.WindowingPlatform)
                                 .WithAtomUIDefaultOptions()
-                                .WithAtomUIInterFont()
-                                .WithJetBrainsMonoFont()
+                                .WithFontInter()
+                                .WithFontJetBrainsMono()
                                 .UseAtomUI(GalleryApplication.Configure);
 #if DEBUG
         builder = builder.WithDeveloperTools();

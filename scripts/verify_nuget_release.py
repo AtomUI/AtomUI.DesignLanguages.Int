@@ -18,8 +18,6 @@ FRAMEWORKS = {"net8.0", "net10.0", "net11.0"}
 DEPENDENCIES = {
     "AtomUI.DesignLanguages.Int": {"AtomUI.Core"},
     "AtomUI.Icons.Int": {"AtomUI.Core"},
-    "AtomUI.Fonts.Inter": {"AtomUI.Core"},
-    "AtomUI.Fonts.JetBrainsMono": {"AtomUI.Core"},
     "AtomUI.Controls.Themes.Int": {"AtomUI.Controls", "AtomUI.DesignLanguages.Int"},
     "AtomUI.Desktop.Controls.Themes.Int": {"AtomUI.Desktop.Controls", "AtomUI.Controls.Themes.Int"},
     "AtomUI.Desktop.Controls.ColorPicker.Themes.Int": {
@@ -44,10 +42,8 @@ def verify_package(path, package, version, commit):
     with ZipFile(path) as archive:
         names = set(archive.namelist())
         required = {"README.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "logo.png"}
-        if package.startswith(("AtomUI.Fonts.", "AtomUI.Icons.")):
+        if package == "AtomUI.Icons.Int":
             required.add("PACKAGE-LICENSE.txt")
-        if package.startswith("AtomUI.Fonts."):
-            required.update({"FONT-LICENSE.txt", "font-manifest.json"})
         require(required <= names, f"{package}: missing files {sorted(required - names)}")
 
         library = {f"lib/{framework}/{package}.dll" for framework in FRAMEWORKS}

@@ -85,11 +85,11 @@
                                             FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
                                             FontSize="13" LineHeight="22"
                                             Foreground="{atom:SharedTokenResource ColorTextTertiary}" />
-                            <atom:TextBlock Text="public sealed class IntLanguage : DesignLanguage&lt;IntLanguageToken&gt;"
+                            <atom:TextBlock Text="appBuilder.WithFontInter()"
                                             FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
                                             FontSize="13" LineHeight="22" FontWeight="SemiBold"
                                             Foreground="{atom:SharedTokenResource ColorPrimary}" />
-                            <atom:TextBlock Text="    =&gt; builder.UseInt().UseAtomUIInterFont().UseJetBrainsMonoFont();"
+                            <atom:TextBlock Text="    .WithFontJetBrainsMono();"
                                             FontFamily="fonts:JetBrainsMono#JetBrains Mono, Menlo, Consolas, monospace"
                                             FontSize="13" LineHeight="22"
                                             Foreground="{atom:SharedTokenResource ColorText}" />

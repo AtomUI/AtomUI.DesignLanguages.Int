@@ -9,4 +9,5 @@
 TestResults/
 .vs/
 .idea/
+*.DotSettings.user
 .DS_Store
