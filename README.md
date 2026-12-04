@@ -53,7 +53,7 @@ The desktop theme package includes the shared control values and the design lang
 
 ## Documentation
 
-[Architecture](docs/architecture/overview.md) · [Module design](docs/modules/overview.md)
+[Architecture](docs/architecture/overview.md) · [Module design](docs/modules/overview.md) · [Changelog](CHANGELOG.md)
 
 ## Acknowledgments
 

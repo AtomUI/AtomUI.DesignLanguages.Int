@@ -16,9 +16,9 @@ public static class GalleryVersionInfo
     public static string Version =>
         ReadMetadata(IntVersionMetadataKey)
         ?? typeof(GalleryVersionInfo).Assembly.GetName().Version?.ToString(3)
-        ?? "6.3.1";
+        ?? "6.3.2";
 
-    public static string AtomUIVersion => ReadMetadata(AtomUIVersionMetadataKey) ?? "6.3.1";
+    public static string AtomUIVersion => ReadMetadata(AtomUIVersionMetadataKey) ?? "6.3.2";
 
     internal static string AtomUIFontsVersion => ReadMetadata(AtomUIFontsVersionMetadataKey)
         ?? throw new InvalidOperationException("The Gallery is missing its AtomUI.Fonts version metadata.");

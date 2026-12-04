@@ -53,7 +53,7 @@ dotnet run --project gallery/ThemeIntGallery.Desktop
 
 ## 文档
 
-[项目架构](docs/architecture/overview.md) · [模块设计](docs/modules/overview.md)
+[项目架构](docs/architecture/overview.md) · [模块设计](docs/modules/overview.md) · [变更日志](CHANGELOG.zh-CN.md)
 
 ## 致谢
 
